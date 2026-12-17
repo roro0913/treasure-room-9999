@@ -109,7 +109,7 @@
   .scanlines{position:absolute; inset:0; pointer-events:none; opacity:.32; background:repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 1px, transparent 1px 3px);}
   #loot-layer{position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; overflow:hidden;}
   .loot{
-    display:flex; align-items:center; gap:8px; padding:8px 12px 8px 8px;
+    display:flex; align-items:center; gap:8px; padding:8px 12px 8px 8px; line-height:1.35;
     background:rgba(16,10,26,.92); border:2px solid var(--gold);
     box-shadow:0 0 0 2px #0b0713, 0 0 18px rgba(255,208,94,.45);
     animation:lootpop 1.7s ease-out forwards;
@@ -118,6 +118,8 @@
   .loot.r1{border-color:var(--mint); box-shadow:0 0 0 2px #0b0713, 0 0 16px rgba(127,224,176,.45);}
   .loot.r2{border-color:var(--violet); box-shadow:0 0 0 2px #0b0713, 0 0 18px rgba(180,140,224,.5);}
   .loot.r3{border-color:var(--gold); box-shadow:0 0 0 2px #0b0713, 0 0 22px rgba(255,208,94,.65);}
+  .loot.warm{border-color:#ffb3c1; box-shadow:0 0 0 2px #0b0713, 0 0 20px rgba(255,143,163,.5);}
+  .loot.warm .lootrar{color:#ffc2cd;}
   .loottext{display:flex; flex-direction:column; gap:1px; text-align:left;}
   .lootid{font-family:'Press Start 2P',monospace; font-size:8px; color:var(--muted);}
   .lootname{font-size:13px; color:#fff6dd;}
@@ -240,8 +242,14 @@
   .itemview{display:flex; flex-direction:column; gap:10px;}
   .itemhead{display:flex; gap:12px; align-items:center;}
   .iteminfo{display:flex; flex-direction:column; gap:3px; min-width:0;}
+  .iteminfo > .rar{align-self:flex-start;}
   .itemid{font-family:'Press Start 2P',monospace; font-size:9px; color:var(--muted);}
   .itemname{font-size:16px; color:#fff6dd; line-height:1.35; word-break:keep-all;}
+  .itemname-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+  .warmbadge{
+    font-size:10px; color:#ffd8de; border:1px solid #b8455f; background:#4a2030;
+    padding:1px 6px; white-space:nowrap;
+  }
   .gotline{font-size:10.5px; color:var(--muted);}
   .itemdesc{
     margin:0; padding:10px 12px; background:var(--paper); color:var(--paperink);
@@ -254,6 +262,11 @@
   .bookview{display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;}
   .bookrate{font-size:12px; color:#f0e6d4; margin-bottom:5px;}
   .bookrate b{color:var(--gold); font-weight:normal;}
+  .bookrate.warmrate{color:#ffc2cd; margin:3px 0 0; font-size:11.5px;}
+  .bookrate.warmrate b{color:#ffb3c1;}
+  .wstep{padding:6px 2px 2px;}
+  .wstep-line{margin:0 0 7px; font-size:13px; line-height:1.7; color:#ded4c6; word-break:keep-all;}
+  .wstep .itemacts{margin-top:6px;}
   .bookctl{display:flex; gap:6px; flex-wrap:wrap;}
   .bookctl .search{
     flex:1 1 130px; min-width:0; font-family:inherit; font-size:12.5px;
@@ -564,8 +577,145 @@
     toy:'한 번만 더 만지작거리면 부서질 것 같다.',
     cloth:'짝을 잃었다. 그래도 버리지 못했다.',
     flower:'바스러지기 직전인데도 향이 남아 있다.',
-    gem:'왜 이게 여기 있는지는 아무도 모른다.'
+    gem:'왜 이게 여기 있는지는 아무도 모른다.',
+    dog:'이름을 부르면 아직도 어딘가에서 발소리가 날 것 같다.',
+    family:'문을 열면 그 냄새가 아직 남아 있을 것 같다.',
+    food:'한 입만 먹어 보고 싶다. 그때 그 맛이 날 리는 없겠지만.'
   };
+
+  /* ---------------- 추억 조각 120종 (손으로 쓴 아이템) ----------------
+     id는 buildItems()에서 이어 붙인다 → 9880 ~ 9999
+     r: 0 흔한 / 1 반가운 / 2 희귀한 / 3 전설
+  ---------------------------------------------------------------- */
+  var WARM = [
+    /* ── 90년대 · 학교 (40) ── */
+    {n:'아빠의 삐삐', r:1, c:'gadget', d:'허리춤에 차던 작은 기계. 숫자로만 누르던 그 신호를 아빠는 한 번에 맞히곤 했다.'},
+    {n:'01410 전화카드', r:1, c:'paper', d:'공중전화 통에 대고 숫자를 눌러야 했던 그 카드. 50원이 떨어지기 직전에 “자, 끊어!” 하던 목소리.'},
+    {n:'엄마가 싸준 김밥', r:1, c:'food', d:'비닐봉지에 싸여 있던 김밥. 단무지가 유난히 길게 튀어나와 있었지만, 그게 제일 맛있었다.'},
+    {n:'가운데가 톱니인 지우개', r:1, c:'stationery', d:'단짝과 가운데를 톱니처럼 잘라 반으로 나눈 지우개. 맞춰 보면 딱 이어지는데, 그 얼굴은 아직도 그대로다.'},
+    {n:'달고나', r:2, c:'food', d:'국자에 설탕을 녹여 눌러 만든 달고나. 모양이 나오기 직전에 깨져서 아쉬웠던 기억이 먼저 난다.'},
+    {n:'똥땅콩', r:0, c:'food', d:'한 봉지에 몇 알 안 들어 있던 땅콩과자. 손에 묻은 가루를 털면서도 하나씩 아껴 먹었다.'},
+    {n:'뽑기 상자 종이', r:2, c:'paper', d:'뽑기 기계 아래에 쌓여 있던 종이 조각. 몇 번을 뽑아도 같은 게 나왔는데 계속 뽑았다.'},
+    {n:'지하철 종이 토큰', r:1, c:'paper', d:'동그란 종이 토큰을 개찰구에 넣으면 안쪽에서 드르륵 소리가 났다. 손에 쥐면 살짝 두꺼웠다.'},
+    {n:'워크맨', r:2, c:'gadget', d:'테이프를 넣고 뚜껑을 닫을 때 나던 그 소리. 걸으면서도 고개를 끄덕이게 만들던 기계.'},
+    {n:'손으로 쓴 테이프 라벨', r:1, c:'gadget', d:'테이프 옆면에 볼펜으로 눌러 쓴 제목. 지워진 글씨를 기억으로 겨우 읽어 낸다.'},
+    {n:'싸이월드 도토리', r:2, c:'gadget', d:'미니홈피 배경음악을 켜 두려고 아껴 두던 도토리. 한 개에 10원이었던 것 같다.'},
+    {n:'버디버디 아이디 쪽지', r:3, c:'paper', d:'종이에 적어 준 아이디와 비밀번호. 그 옆에는 “삐삐 쳐도 돼”라고 적혀 있었다.'},
+    {n:'PC방 회원 카드', r:1, c:'card', d:'번호를 외우고 다니던 PC방 카드. 1시간에 1,000원, 남은 시간이 3분일 때가 제일 조마조마했다.'},
+    {n:'오락실 동전', r:2, c:'coin', d:'손바닥에 쥐면 차가운 동전. 오락실 문을 열 때 나던 소독약 냄새가 같이 떠오른다.'},
+    {n:'만화방 세 번째 칸', r:1, c:'book', d:'만화방 세 번째 칸에 꽂혀 있던 책. 누가 봐도 접힌 자리가 같은 데서 멈춰 있었다.'},
+    {n:'수학여행 가방 끈', r:0, c:'cloth', d:'버스 짐칸에 넣기 전에 묶어 둔 끈. 이름표를 달아 놓아도 다들 헷갈렸다.'},
+    {n:'수련회 운동화', r:1, c:'cloth', d:'비에 젖은 운동화를 신고 밤새 걸었던 기억. 다음 날 아침 발가락이 다 쭈글쭈글했다.'},
+    {n:'체육복 이름표', r:1, c:'cloth', d:'체육복 등에 붙어 있던 하얀 이름표. 빨래를 할 때마다 조금씩 색이 바랬다.'},
+    {n:'급식표', r:2, c:'paper', d:'이번 주 급식표를 보고 금요일만 세던 기억. 그날 메뉴가 뭐였는지는 아직도 기억난다.'},
+    {n:'청소 당번 장갑', r:0, c:'cloth', d:'빗자루를 들고 청소 당번이 되던 날. 창문을 닦다가 손이 시려서 호호 불었다.'},
+    {n:'학원 셔틀 번호표', r:1, c:'paper', d:'학원 버스 맨 뒷자리를 차지하려고 일찍 나가던 날. 번호표를 손에 쥐고 마음이 조마조마했다.'},
+    {n:'독서록', r:0, c:'book', d:'다 읽지 않고 쓴 독서록. 줄거리는 뒤표지 글을 그대로 옮겨 적었다.'},
+    {n:'일기장 작은 열쇠', r:3, c:'key', d:'일기장 옆에 달린 작은 열쇠. 누가 열어 볼까 봐 책상 서랍 제일 안쪽에 숨겨 두었다.'},
+    {n:'종이 딱지', r:2, c:'card', d:'접어서 만든 딱지. 치는 손이 아프면 더 세게 쳤고, 더 세게 치면 더 아팠다.'},
+    {n:'불량식품 봉지', r:0, c:'food', d:'10원짜리 하나에 살 수 있던 봉지과자. 봉지 채로 입에 털어 넣으면 입가가 빨개졌다.'},
+    {n:'쫀드기', r:0, c:'food', d:'이가 아플 정도로 쫀득했던 쫀드기. 한 봉지에 여러 개가 들어 있어서 친구와 나눠 먹었다.'},
+    {n:'사탕통', r:0, c:'food', d:'뚜껑을 열면 알사탕이 부딪히는 소리. 그 소리만 들어도 기분이 좋아졌다.'},
+    {n:'공중전화 잔액', r:0, c:'coin', d:'공중전화 화면에 뜨던 남은 금액. 100원이 남았을 때가 제일 아쉬웠다.'},
+    {n:'CD플레이어', r:2, c:'gadget', d:'CD를 넣고 뚜껑을 닫으면 돌아가는 소리. 충격을 막아 준다는 말을 몇 번이고 자랑했다.'},
+    {n:'MP3 목록 종이', r:1, c:'gadget', d:'MP3에 넣을 노래를 종이에 먼저 적어 두었다. 20곡이면 꽉 차던 시절이었다.'},
+    {n:'옥상 문 열쇠', r:3, c:'key', d:'옥상에 올라가려면 관리실에 말해야 했던 그 열쇠. 문을 열면 바람이 먼저 들어왔다.'},
+    {n:'급식 줄표', r:1, c:'paper', d:'줄을 서면 앞자리 번호가 적힌 종이를 나눠 주었다. 급식실 문이 열리면 냄새가 먼저 왔다.'},
+    {n:'현장학습 신청서', r:0, c:'paper', d:'부모님 서명을 받아야 했던 종이. 서명 칸을 비워 두고 아침에 등교하며 급하게 받았다.'},
+    {n:'크리스마스 카드', r:1, c:'card', d:'반 친구들에게 돌리던 카드. 봉투에 이름을 쓰고 스티커를 붙이느라 밤늦게까지 앉아 있었다.'},
+    {n:'운동회 계주 배턴', r:1, c:'toy', d:'손에 쥐면 미끄러지던 배턴. 넘겨주는 순간에 손이 같이 부딪혀서 아팠다.'},
+    {n:'받아쓰기 시험지', r:0, c:'paper', d:'틀린 개수만큼 집에 가서 다시 써야 했다. 100점 받은 날에는 종이를 접어서 소중히 넣어 두었다.'},
+    {n:'분필 가루', r:0, c:'stationery', d:'칠판을 지우개로 닦으면 손이 하얗게 됐다. 그 손으로 얼굴을 만지면 다들 웃었다.'},
+    {n:'선생님 도장', r:3, c:'stationery', d:'도장을 찍어 주실 때의 그 소리. 빨간 잉크가 손등에 묻어 하루 종일 지워지지 않았다.'},
+    {n:'교실 사물함 열쇠', r:1, c:'key', d:'작은 자물쇠를 채운 사물함. 쉬는 시간마다 열어 보고 안에 과자를 숨겨 두었다.'},
+    {n:'양호실 밴드', r:0, c:'cloth', d:'무릎이 까져서 받은 밴드. 보건 선생님이 불어 주는 바람이 간지러웠다.'},
+
+    /* ── 가족 (32) ── */
+    {n:'거실 가족사진', r:1, c:'family', d:'거실 벽에 걸린 액자 속 사진. 다들 정면을 안 보고 있어서 더 웃긴 사진이었다.'},
+    {n:'엄마의 재봉틀', r:2, c:'gadget', d:'발판을 밟으면 드르륵 소리가 났다. 줄이 끊어질 때마다 어머니가 혀를 찼다.'},
+    {n:'할머니 세뱃돈 봉투', r:2, c:'heart', d:'절을 하고 받은 봉투. 뒷면에 이름을 적어 두셔서 누구 것이었는지 알았다.'},
+    {n:'아버지의 라디오', r:1, c:'gadget', d:'아침마다 켜지던 라디오. 뉴스가 끝나면 날씨가 나오고, 그다음에 출근 준비가 시작됐다.'},
+    {n:'김치통 뚜껑', r:0, c:'food', d:'냉장고에서 꺼낼 때마다 뚜껑이 뻑뻑했다. 눌러 닫으면 그 소리가 부엌까지 울렸다.'},
+    {n:'식탁보 꽃무늬', r:1, c:'flower', d:'매일 깔려 있던 꽃무늬 식탁보. 국을 쏟은 자국이 꽃잎처럼 번져 있었다.'},
+    {n:'앞치마 주머니', r:1, c:'cloth', d:'어머니 앞치마 주머니에서 나온 영수증과 사탕. 사탕은 늘 하나씩 남아 있었다.'},
+    {n:'할머니 댁 장판 눌린 자리', r:2, c:'family', d:'장판이 살짝 꺼진 자리. 그 위에 앉으면 온기가 올라와서 일어나기 싫었다.'},
+    {n:'새벽 미역국', r:3, c:'food', d:'생일 아침에는 냄새로 먼저 깼다. 아직 어두울 때 부엌 불이 켜져 있었다.'},
+    {n:'우유 배달표', r:2, c:'paper', d:'문고리에 걸린 우유표를 하나씩 떼어 냈다. 겨울에는 우유가 살짝 얼어 있었다.'},
+    {n:'신발장 위 비상금', r:1, c:'coin', d:'신발장 위 낡은 통에 있던 동전. 급할 때 하나씩 꺼내 썼는데 아무도 묻지 않았다.'},
+    {n:'리모컨 비닐', r:0, c:'gadget', d:'리모컨에 씌워 둔 비닐이 다 뿌옇게 됐다. 그래도 벗기지 않고 계속 눌렀다.'},
+    {n:'부모님 방 문 손잡이', r:2, c:'family', d:'밤에 살금살금 지나가며 잡았던 손잡이. 돌리면 소리가 날까 봐 숨을 참았다.'},
+    {n:'세탁기 옆 양말', r:0, c:'cloth', d:'세탁기 옆에 늘 한 짝씩 남아 있던 양말. 짝을 찾다가 포기하고 다른 걸 신었다.'},
+    {n:'깎아준 사과', r:1, c:'food', d:'껍질을 한 번에 길게 깎아 주셨다. 접시에 담긴 사과는 왜 더 달았는지 모르겠다.'},
+    {n:'아버지가 사온 군밤', r:1, c:'food', d:'주머니 속에서 아직 따뜻했던 군밤. 껍질을 벗기다 손톱이 까매졌다.'},
+    {n:'보자기', r:1, c:'cloth', d:'보따리를 풀면 냄새가 먼저 났다. 싸는 사람마다 매듭이 달라서 누가 싼 건지 알았다.'},
+    {n:'도시락 뚜껑', r:0, c:'food', d:'뚜껑을 열면 밥알이 몇 개 붙어 있었다. 그걸 마지막에 먹는 게 이상하게 좋았다.'},
+    {n:'머리 말려주던 수건', r:1, c:'cloth', d:'머리를 감고 나오면 수건으로 문질러 주셨다. 그때는 그게 너무 귀찮았다.'},
+    {n:'현관 열쇠고리', r:1, c:'key', d:'가족 모두가 같은 열쇠고리를 썼다. 하나 잃어버리면 다 같이 찾아 나섰다.'},
+    {n:'할아버지 손수건', r:0, c:'cloth', d:'주머니에서 나온 큼직한 손수건. 접힌 자리마다 다림질한 선이 남아 있었다.'},
+    {n:'김장 고무장갑', r:0, c:'cloth', d:'김장하는 날이면 집이 온통 매운 냄새였다. 고무장갑을 벗으면 손이 빨갛게 됐다.'},
+    {n:'명절 그릇', r:2, c:'food', d:'일 년에 몇 번만 꺼내는 그릇. 꺼낼 때마다 조심조심 닦았다.'},
+    {n:'어머니 손편지', r:2, c:'paper', d:'가방 속에서 나온 짧은 쪽지. “밥 챙겨 먹어”라는 말이 종이 한 장에 다 있었다.'},
+    {n:'가족 여행 가방', r:1, c:'cloth', d:'짐을 싸면 늘 넘쳤던 가방. 지퍼를 닫는 사람은 항상 아버지였다.'},
+    {n:'거실 벽 온도계', r:0, c:'family', d:'겨울이면 거실 온도계를 몇 번이고 들여다봤다. 난방을 켜 달라고 말하기 전에 확인부터 했다.'},
+    {n:'아버지 구두 주걱', r:1, c:'gadget', d:'현관에 세워 둔 구두 주걱. 아버지가 나가실 때마다 그 소리가 났다.'},
+    {n:'어머니 지갑 속 사탕', r:1, c:'food', d:'지갑을 열면 알사탕이 하나씩 들어 있었다. 꺼내 달라고 하면 한참 고민하시다가 주셨다.'},
+    {n:'우편함 열쇠', r:1, c:'key', d:'현관 우편함을 여는 작은 열쇠. 고지서와 전단지 사이에 가끔 엽서가 섞여 있었다.'},
+    {n:'베란다에 널린 이불', r:1, c:'cloth', d:'햇볕에 널린 이불에서는 볕 냄새가 났다. 저녁에 걷어 오면 볼이 따뜻했다.'},
+    {n:'할머니 목소리 남은 전화기', r:3, c:'family', d:'다이얼을 돌려 걸던 전화. 수화기 너머 목소리가 늘 조금 크셨다.'},
+    {n:'아버지 손때 묻은 손목시계', r:3, c:'gadget', d:'줄이 조금 헐거웠던 시계. 시간을 물으면 늘 손목부터 봤다.'},
+
+    /* ── 친구 (24) ── */
+    {n:'짝꿍 쪽지', r:1, c:'paper', d:'수업 중에 몰래 건네던 쪽지. 접는 방법이 정해져 있어서 펴면 바로 모양이 나왔다.'},
+    {n:'반으로 나눈 우정 팔찌', r:2, c:'ring', d:'실을 엮어 만든 팔찌. 하나는 내 손목에, 하나는 그 애 손목에 있었다.'},
+    {n:'같이 맞춘 핸드폰 줄', r:1, c:'gadget', d:'같은 색 줄을 목에 걸고 다녔다. 수업 시간에는 소매 속에 감춰 두었다.'},
+    {n:'친구 집 라면', r:0, c:'food', d:'친구 집에서 끓여 먹던 라면. 집에서 먹는 것과 왜 다른지 다들 이야기했다.'},
+    {n:'같이 산 만화책', r:1, c:'book', d:'둘이 돈을 모아 산 만화책. 한 권씩 번갈아 가며 읽기로 정했다.'},
+    {n:'놀이터 모래 속 구슬', r:0, c:'toy', d:'놀이터 모래에서 나온 구슬. 누가 잃어버린 건지 몰라서 한참 들여다봤다.'},
+    {n:'서로 부른 별명 수첩', r:1, c:'book', d:'서로 부르던 별명을 적어 둔 수첩. 부르면 웃음부터 나왔다.'},
+    {n:'놀이터 즉석사진', r:3, c:'photo', d:'놀이터에서 찍은 즉석사진. 다들 눈을 감고 있어서 다시 찍자고 했는데, 그게 마지막이었다.'},
+    {n:'친구가 빌려 간 우산', r:1, c:'cloth', d:'돌려받지 못한 우산. 다음 날 그 애도 우산을 잃어버렸다고 했다.'},
+    {n:'같이 먹은 아이스크림 봉지', r:0, c:'food', d:'봉지를 찢어 둘이 나눠 먹었다. 마지막 한 조각은 늘 가위바위보였다.'},
+    {n:'생일 초대장', r:1, c:'paper', d:'직접 쓴 초대장. 봉투에 스티커를 붙이느라 손이 끈적해졌다.'},
+    {n:'책 사이에 끼운 쪽지', r:2, c:'paper', d:'책 사이에 끼워 둔 쪽지. 몇 년 뒤에 펴 보니 접힌 자리가 그대로였다.'},
+    {n:'생일 파티 풍선 조각', r:0, c:'toy', d:'터진 풍선 조각이 아직 남아 있다. 부는 것보다 터뜨리는 게 재밌었다.'},
+    {n:'비 오는 날 같이 쓴 우산', r:2, c:'cloth', d:'하나뿐인 우산에 둘이 들어가다 보니 어깨가 다 젖었다. 그날은 젖은 것도 웃겼다.'},
+    {n:'나눠 먹은 붕어빵', r:1, c:'food', d:'겨울에 나눠 먹던 붕어빵. 꼬리 부분을 누가 먹을지가 늘 문제였다.'},
+    {n:'친구가 그려준 내 얼굴', r:2, c:'paper', d:'연필로 그려 준 내 얼굴. 닮지는 않았는데 왜인지 버리지 못했다.'},
+    {n:'버스표 두 장', r:1, c:'paper', d:'같이 앉으려고 두 장을 한꺼번에 냈다. 창가 자리는 늘 가위바위보였다.'},
+    {n:'우정 반지', r:2, c:'ring', d:'은색이 벗겨진 반지. 손가락이 굵어져서 이제는 끼지 않는다.'},
+    {n:'친구네 집 초인종', r:0, c:'family', d:'문 앞에서 누르던 초인종. 한 번 누르면 어머니가, 두 번 누르면 그 애가 나왔다.'},
+    {n:'둘이서 쓴 편지', r:2, c:'heart', d:'한 장에 한 줄씩 번갈아 쓴 편지. 글씨체가 바뀌는 자리가 아직 남아 있다.'},
+    {n:'운동장에서 주운 볼펜', r:0, c:'stationery', d:'운동장에서 주운 볼펜. 이름이 적혀 있었지만 돌려주지 못했다.'},
+    {n:'단체 티셔츠', r:1, c:'cloth', d:'같은 색 티셔츠를 맞춰 입던 날. 사이즈가 다 달라서 다들 어색했다.'},
+    {n:'친구가 준 손난로', r:1, c:'gadget', d:'손이 시리다니까 쥐여 준 손난로. 흔들면 소리가 나는 것이었다.'},
+    {n:'졸업식 꽃다발', r:3, c:'flower', d:'졸업식 날 받은 꽃. 그날 이후로 그 애와는 몇 번 만나지 못했다.'},
+
+    /* ── 반려견 (24) ── */
+    {n:'첫 강아지 이름표', r:2, c:'dog', d:'은색 이름표에는 살짝 까진 이름. 부르면 현관 쪽에서 발소리가 달려오던 날들.'},
+    {n:'목줄', r:2, c:'dog', d:'가죽 목줄에 이름이 새겨져 있다. 채울 때마다 목을 쭉 내밀었다.'},
+    {n:'산책줄', r:2, c:'dog', d:'현관 문고리에 걸어 두었던 산책줄. 소리만 나도 벌써 문 앞에 서 있었다.'},
+    {n:'밥그릇', r:0, c:'dog', d:'밥그릇 가장자리가 이빨 자국으로 거칠다. 사료를 붓는 소리만 나도 달려왔다.'},
+    {n:'물그릇', r:0, c:'dog', d:'물그릇을 놓을 때마다 물이 출렁였다. 마시고 나면 바닥에 자국이 남았다.'},
+    {n:'배변패드', r:0, c:'dog', d:'패드를 깔면 그 위에 정확히 앉았다. 잘했을 때는 간식이 따라왔다.'},
+    {n:'예방접종 수첩', r:1, c:'dog', d:'페이지마다 스티커가 붙어 있는 수첩. 주사를 맞고 나오면 유난히 얌전해졌다.'},
+    {n:'동물병원 영수증', r:1, c:'dog', d:'진찰료가 3만 원쯤이었다. 맨 위에는 몸무게가 적혀 있고, 그 숫자가 쑥 늘었다.'},
+    {n:'물어뜯긴 슬리퍼', r:1, c:'dog', d:'한쪽이 다 물려서 못 신게 된 슬리퍼. 혼내도 다음 날 또 물어뜯었다.'},
+    {n:'삑삑이 공', r:0, c:'dog', d:'삑 소리 한 번에 온 집안이 깼다. 밤늦게 물어뜯지 말라고 몇 번을 말했다.'},
+    {n:'개껌 반쪽', r:0, c:'dog', d:'한 개를 반으로 쪼개 주면 금방 먹어 치웠다. 더 달라는 눈으로 계속 쳐다봤다.'},
+    {n:'빗질한 털', r:1, c:'dog', d:'빗에 한 움큼씩 모인 털. 버리려고 하면 왜 아까운 생각이 들었는지 모르겠다.'},
+    {n:'발바닥 자국', r:2, c:'dog', d:'물 묻은 발바닥이 마룻바닥에 찍혔다. 닦아도 몇 개는 남아 있었다.'},
+    {n:'현관에서 기다리던 발소리', r:3, c:'dog', d:'문고리를 돌리면 현관 안쪽에서 발톱 소리가 났다. 문을 열면 늘 같은 자리에 있었다.'},
+    {n:'강아지 옷', r:1, c:'dog', d:'겨울에 입히던 작은 옷. 입히면 굳어서 몇 발짝도 못 걸었다.'},
+    {n:'목욕 수건', r:1, c:'dog', d:'목욕하고 나오면 흔들어서 물이 다 튀었다. 수건으로 감싸면 그제야 가만히 있었다.'},
+    {n:'간식 봉지', r:0, c:'dog', d:'봉지를 흔들면 어디서든 달려왔다. 결국 봉지째로 들고 다녔다.'},
+    {n:'산책길 은행잎', r:1, c:'dog', d:'산책하다 주워서 손에 쥔 은행잎. 냄새가 나서도 자꾸 쥐고 있었다.'},
+    {n:'사료 통', r:2, c:'dog', d:'뚜껑을 여는 소리만으로도 알아들었다. 계량컵에 한 번 채울 때마다 꼬리가 흔들렸다.'},
+    {n:'쿠션 이빨 자국', r:2, c:'dog', d:'소파 쿠션에 난 자국. 새로 산 쿠션은 이틀을 못 갔다.'},
+    {n:'벌써 잠든 사진', r:2, c:'dog', d:'놀다가 기절하듯 잠든 사진. 다리를 뻗은 모양이 아직도 우습다.'},
+    {n:'고개 갸웃하던 얼굴', r:3, c:'dog', d:'무슨 말을 하면 고개를 기울였다. 알아듣는 것 같은 순간에 특히 그랬다.'},
+    {n:'손바닥 핥던 온도', r:3, c:'dog', d:'장난감을 쥐고 있으면 손바닥을 핥았다. 축축하고 따뜻한 감촉이 아직 기억난다.'},
+    {n:'자기 자리 방석', r:2, c:'dog', d:'한쪽이 꺼진 방석. 자기 자리에서만 자던 습관 때문에 지금도 그대로 두고 있다.'}
+  ];
 
   var ITEMS = [];
   function buildItems(){
@@ -587,7 +737,7 @@
     for(var p=0;p<PLACES.length;p++) for(var n4=0;n4<NOUNS.length;n4++) add(PLACES[p]+'에서 찾은 '+NOUNS[n4]);
     shuffleArr(pool, mulberry32(20261218));
     for(i=0;i<pool.length;i++){
-      if(ITEMS.length >= 9999) break;
+      if(ITEMS.length >= 9999 - WARM.length) break;
       var id = ITEMS.length + 1;
       var it = {id:id, name:pool[i], rarity:rarityOf(id), cat:catOf(pool[i]), desc:''};
       var h = hash32(Math.imul(id, 97) + 13);
@@ -597,11 +747,26 @@
       it.desc = extra ? (base + ' ' + extra) : base;
       ITEMS.push(it);
     }
+    /* 손으로 쓴 120종은 맨 뒤에 붙는다 (id 9880 ~ 9999 → 기존 id는 그대로) */
+    for(i=0;i<WARM.length;i++){
+      var w = WARM[i];
+      ITEMS.push({id:ITEMS.length+1, name:w.n, rarity:w.r, cat:w.c, desc:w.d, warm:true});
+    }
   }
   buildItems();
 
   var POOL = [[],[],[],[]];
   for(var pi=0; pi<ITEMS.length; pi++) POOL[ITEMS[pi].rarity].push(ITEMS[pi].id);
+
+  var WARM_IDS = [], WARM_SET = {};
+  for(var wi=0; wi<ITEMS.length; wi++){
+    if(ITEMS[wi].warm){ WARM_IDS.push(ITEMS[wi].id); WARM_SET[ITEMS[wi].id] = 1; }
+  }
+  function warmCount(){
+    var n = 0;
+    for(var i=0;i<WARM_IDS.length;i++) if(COLLECTED.has(WARM_IDS[i])) n++;
+    return n;
+  }
 
   /* ---------------- pixel icons ---------------- */
   var ICON = {
@@ -655,7 +820,16 @@
       '..14433441..','...144341...','....1111....','............','............','............'],
     stationery: [
       '.........11.','........1551','.......1551.','......1221..','.....1221...','....1221....',
-      '...1221.....','..1221......','.1111.......','............','............','............']
+      '...1221.....','..1221......','.1111.......','............','............','............'],
+    dog: [
+      '............','..1......1..','.1221..1221.','.1221..1221.','.1222222221.','.1221221221.',
+      '.1222222221.','.1244114421.','.1224444221.','..12222221..','...111111...','............'],
+    family: [
+      '............','.....11.....','....1221....','...122221...','..12222221..','.1222222221.',
+      '.1111111111.','.1222222221.','.1442222221.','.1442233221.','.1222233221.','.1111111111.'],
+    food: [
+      '............','....4444....','...144441...','..14444441..','.1111111111.','.1222222221.',
+      '.1233333321.','..12222221..','..12222221..','...122221...','....1111....','............']
   };
   var RAR_PAL = [
     [['#241a2e','#93a7bd','#5f7288','#d3e0ef','#ffffff'],
@@ -777,7 +951,15 @@
     {name:'부모님 방', line:'들어가면 안 된다고 배웠는데, 문이 열려 있다.',
       wall:'#5a4a63', wallLight:'#4a3d52', wallStripe:'#76618c', wallDark:'#3a2f42',
       floor:'#b08a63', floor2:'#a47f59', floorLine:'#8c6a48', floorDark:'#5f4830',
-      accent:'#c96a83', accent2:'#e88fa3'}
+      accent:'#c96a83', accent2:'#e88fa3'},
+    {name:'그 시절 거실', line:'저녁 일곱 시, TV 소리. 엄마가 밥 먹으라고 부른다.',
+      wall:'#6a5a44', wallLight:'#5a4c3a', wallStripe:'#8a7660', wallDark:'#453a2c',
+      floor:'#b58f63', floor2:'#a98259', floorLine:'#8c6a48', floorDark:'#5f4830',
+      accent:'#c96a83', accent2:'#e88fa3'},
+    {name:'동네 골목', line:'골목 끝까지 뛰면 숨이 차서 웃음이 났다.',
+      wall:'#565660', wallLight:'#494952', wallStripe:'#727280', wallDark:'#383840',
+      floor:'#8f8b80', floor2:'#84807a', floorLine:'#6e6b64', floorDark:'#4e4c46',
+      accent:'#7fa86a', accent2:'#a9d494'}
   ];
   THEMES[11].wallLight = '#344a3c';
 
@@ -1200,6 +1382,7 @@
     modalRoot.hidden = true;
     modalBody.replaceChildren();
     views.length = 0;
+    if(milestonePending){ milestoneTries = 0; setTimeout(flushMilestone, 420); }
   }
   function openView(fn){
     views.push(fn);
@@ -1217,6 +1400,49 @@
   modalRoot.addEventListener('click', function(e){
     if(e.target === modalRoot) backView();
   });
+
+  /* =========================================================
+     추억 조각 milestone (5·15·30·50·80·120)
+  ========================================================= */
+  var WARM_STEPS = [
+    {n:5,   a:'다섯 개째 추억 조각을 찾았다.', b:'이 방에는 아직 이런 게 남아 있었다.'},
+    {n:15,  a:'열다섯 개째.', b:'찾을수록 쓸데없이 자주 웃게 된다. 이유는 잘 모르겠다.'},
+    {n:30,  a:'서른 개째 추억 조각.', b:'어릴 적 하루는 이렇게 길었는데, 하고 문득 생각했다.'},
+    {n:50,  a:'쉰 개째.', b:'반은 찾았고 반은 남았다. 남은 반이 조금 궁금하다.'},
+    {n:80,  a:'여든 개째 추억 조각.', b:'방 안의 공기가 조금 따뜻해진 것 같다.'},
+    {n:120, a:'백이십 개. 전부 찾았다.', b:'이 방의 추억을 다 꺼내 봤다. 이제는 그냥 저녁을 먹으러 가자.'}
+  ];
+  var milestonePending = null, milestoneTries = 0;
+
+  function checkWarmMilestone(){
+    var n = warmCount();
+    for(var i=0;i<WARM_STEPS.length;i++){
+      if(n === WARM_STEPS[i].n){ milestonePending = WARM_STEPS[i]; break; }
+    }
+    if(milestonePending){ milestoneTries = 0; setTimeout(flushMilestone, 900); }
+  }
+
+  function flushMilestone(){
+    if(!milestonePending) return;
+    /* 다른 창이 떠 있거나 타이틀 화면이면 잠깐 미룬다 (최대 24번 ≈ 17초, 이후엔 화면 전환 때 다시) */
+    if(screenGame.hidden || !modalRoot.hidden){
+      if(milestoneTries++ > 24) return;
+      setTimeout(flushMilestone, 700);
+      return;
+    }
+    var step = milestonePending;
+    milestonePending = null;
+    openView(function(){
+      var w = el('div', 'wstep');
+      w.appendChild(el('p', 'wstep-line', step.a));
+      w.appendChild(el('p', 'wstep-line', step.b));
+      var acts = el('div', 'itemacts');
+      acts.appendChild(btn('계속', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('추억 조각 ' + step.n + '개', w);
+    });
+    beep(660, 0.1, 'triangle');
+  }
 
   /* =========================================================
      HUD
@@ -1529,6 +1755,14 @@
   }
 
   function rollItem(){
+    /* 22% 확률로 아직 못 모은 추억 조각부터 */
+    if(WARM_IDS.length && Math.random() < 0.22){
+      var missing = [];
+      for(var wi=0; wi<WARM_IDS.length; wi++) if(!COLLECTED.has(WARM_IDS[wi])) missing.push(WARM_IDS[wi]);
+      if(missing.length){
+        return ITEMS[missing[Math.floor(Math.random()*missing.length)]-1];
+      }
+    }
     var rar = rollRarity();
     var poolIds = POOL[rar];
     if(!poolIds.length){ rar = 0; poolIds = POOL[0]; }
@@ -1543,6 +1777,7 @@
       var stamp = new Date().toISOString();
       COLLECTED.set(it.id, stamp);
       lsSet(K_COL + it.id, stamp);
+      if(it.warm) checkWarmMilestone();
     }
     S.inv.push(it.id);
     if(S.inv.length > 240) S.inv.shift();
@@ -1552,16 +1787,16 @@
     showLoot(it, isNew);
     beep(520 + it.rarity*140, 0.08, 'square');
     if(it.rarity >= 2) setTimeout(function(){ beep(760 + it.rarity*120, 0.1, 'square'); }, 90);
-    say('#' + pad4(it.id) + ' ' + josa(it.name, '을/를') + ' 주웠다!' + (isNew ? '  (도감 신규!)' : '  (이미 가진 물건)'), {r: it.rarity});
+    say('#' + pad4(it.id) + ' ' + josa(it.name, '을/를') + ' 주웠다!' + (isNew ? (it.warm ? '  (추억 조각!)' : '  (도감 신규!)') : '  (이미 가진 물건)'), {r: it.rarity});
   }
 
   function showLoot(it, isNew){
-    var box = el('div', 'loot r' + it.rarity);
+    var box = el('div', 'loot r' + it.rarity + (it.warm ? ' warm' : ''));
     box.appendChild(iconCanvas(it, 40));
     var t = el('div', 'loottext');
     t.appendChild(el('span', 'lootid', '#' + pad4(it.id)));
     t.appendChild(el('span', 'lootname', it.name));
-    t.appendChild(el('span', 'lootrar', RARITY[it.rarity].label + (isNew ? ' · NEW' : '')));
+    t.appendChild(el('span', 'lootrar', (it.warm ? '추억 조각' : RARITY[it.rarity].label) + (isNew ? ' · NEW' : '')));
     box.appendChild(t);
     lootLayer.appendChild(box);
     setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); }, 1750);
@@ -1602,12 +1837,22 @@
     toy: ['한 번 굴렸다. 벽에 부딪히고 돌아왔다.','손에 쥐고 흔들었다. 소리가 난다.'],
     cloth: ['코에 대고 냄새를 맡았다. 세제 냄새가 났다.','목에 둘렀다. 따뜻하다.'],
     flower: ['말린 꽃잎을 하나 떼어 봤다. 아직 향이 남아 있다.','꽃을 책 사이에 끼웠다. 다음에 또 찾을 수 있게.'],
-    gem: ['빛에 비춰 봤다. 방금 전보다 조금 더 반짝이는 것 같다.','손안에서 굴렸다. 시원하다.']
+    gem: ['빛에 비춰 봤다. 방금 전보다 조금 더 반짝이는 것 같다.','손안에서 굴렸다. 시원하다.'],
+    dog: ['이름을 한 번 불러 봤다. 방이 조용해졌다.','손등으로 묻은 먼지를 닦아 주었다.'],
+    family: ['손으로 한 번 쓸어 보았다. 온기가 남아 있는 것 같다.','조용히 내려놓았다. 놓을 자리부터 정했다.'],
+    food: ['냄새를 맡았다. 아무 냄새도 안 나는데 배가 고파졌다.','한 번 만지작거렸다. 그때 그 맛이 떠올랐다.']
   };
   var LEGEND_LEAD = [
     '전설의 보물을 손에 쥐었다. 방이 잠깐 조용해진다.',
     '이건 그냥 쓰면 안 될 것 같지만, 써 봤다.',
     '9,999개 중 하나. 그것도 이런 걸 쓰다니.'
+  ];
+  var WARM_USE_LINES = [
+    '한참 들여다봤다. 그때 그 마음이 잠깐 돌아왔다.',
+    '손에 쥔 채로 아무 말도 하지 않았다. 방이 잠깐 조용해졌다.',
+    '쓰다가 만 채로 내려놓았다. 지금은 그게 맞는 것 같다.',
+    '몇 번이고 고쳐 잡았다. 그러다 그냥 웃었다.',
+    '이걸 보면 떠오르는 얼굴이 하나 있다. 이름은 부르지 않았다.'
   ];
 
   function useHeld(){
@@ -1622,13 +1867,13 @@
 
   function useItem(it){
     var poolE = EFFECTS[it.cat] || EFFECTS.gem;
-    var msg = pick(poolE);
+    var msg = it.warm ? pick(WARM_USE_LINES) : pick(poolE);
     if(it.rarity === 3) msg = pick(LEGEND_LEAD) + '\n' + msg;
     S.used[it.id] = (S.used[it.id] || 0) + 1;
     var n = S.used[it.id];
     save();
     beep(420, 0.06, 'triangle');
-    say('[' + it.name + '] ' + msg + '\n— ' + RARITY[it.rarity].label + ' · ' + n + '번째 사용', {r: it.rarity});
+    say('[' + it.name + '] ' + msg + '\n— ' + (it.warm ? '추억 조각' : RARITY[it.rarity].label) + ' · ' + n + '번째 사용', {r: it.rarity});
   }
 
   function discardItem(it){
@@ -1688,6 +1933,9 @@
       });
       w.appendChild(ul3);
 
+      w.appendChild(el('h3', null, '추억 조각'));
+      w.appendChild(el('p', 'muted', '가끔 희귀도 대신 🧡 추억 조각이 나옵니다. 손으로 쓴 120가지라 도감에서 따로 모아 볼 수 있어요. 다섯 개, 열다섯 개… 모을 때마다 방이 조금씩 따뜻해집니다.'));
+
       w.appendChild(el('h3', null, '도감'));
       w.appendChild(el('p', 'muted', '주운 물건은 자동으로 도감에 등록돼요. 도감은 저장되지만 아이템 박스는 새 게임에서 비워집니다.\n[쓰기]로 물건을 써도 사라지지 않아요. 편하게 써 보세요.'));
       showModal('도움말', w);
@@ -1697,7 +1945,7 @@
   var ALL_IDS = [];
   for(var ai=1; ai<=9999; ai++) ALL_IDS.push(ai);
 
-  var bookState = {q:'', rar:-1, only:false, page:0};
+  var bookState = {q:'', rar:-1, only:false, onlyWarm:false, page:0};
   function openBook(){
     var state = bookState;
     openView(function(){
@@ -1713,6 +1961,11 @@
       fill.style.width = Math.max(COLLECTED.size/9999*100, 0.4) + '%';
       bar.appendChild(fill);
       top.appendChild(bar);
+      var wrate = el('div', 'bookrate warmrate');
+      wrate.appendChild(document.createTextNode('🧡 추억 조각 '));
+      wrate.appendChild(el('b', null, String(warmCount())));
+      wrate.appendChild(document.createTextNode(' / ' + WARM_IDS.length));
+      top.appendChild(wrate);
       w.appendChild(top);
 
       var ctl = el('div', 'bookctl');
@@ -1735,6 +1988,12 @@
       chkWrap.appendChild(chk);
       chkWrap.appendChild(el('span', null, '수집한 것만'));
       ctl.appendChild(chkWrap);
+      var chkWrap2 = el('label', 'chk');
+      var chkWarm = el('input'); chkWarm.type = 'checkbox';
+      chkWarm.checked = state.onlyWarm;
+      chkWrap2.appendChild(chkWarm);
+      chkWrap2.appendChild(el('span', null, '🧡 추억 조각만'));
+      ctl.appendChild(chkWrap2);
       w.appendChild(ctl);
 
       var gridWrap = el('div', 'gridwrap');
@@ -1750,6 +2009,7 @@
       function compute(){
         var arr = ALL_IDS;
         if(state.only) arr = Array.from(COLLECTED.keys()).sort(function(a,b){ return a-b; });
+        if(state.onlyWarm) arr = arr.filter(function(id){ return WARM_SET[id] === 1; });
         if(state.rar >= 0) arr = arr.filter(function(id){ return ITEMS[id-1].rarity === state.rar; });
         if(state.q){
           var q = state.q.toLowerCase();
@@ -1827,6 +2087,11 @@
         state.page = 0;
         renderGrid();
       });
+      chkWarm.addEventListener('change', function(){
+        state.onlyWarm = chkWarm.checked;
+        state.page = 0;
+        renderGrid();
+      });
 
       renderGrid();
       showModal('컬렉션 도감', w, {tall:true});
@@ -1871,7 +2136,10 @@
       head.appendChild(iconCanvas(it, 96));
       var info = el('div', 'iteminfo');
       info.appendChild(el('div', 'itemid', '#' + pad4(it.id)));
-      info.appendChild(el('div', 'itemname', it.name));
+      var nameRow = el('div', 'itemname-row');
+      nameRow.appendChild(el('div', 'itemname', it.name));
+      if(it.warm) nameRow.appendChild(el('span', 'warmbadge', '🧡 추억 조각'));
+      info.appendChild(nameRow);
       info.appendChild(el('span', 'rar r' + it.rarity, RARITY[it.rarity].label));
       var has = COLLECTED.has(it.id);
       var gl = el('div', 'gotline', has ? ('도감 등록 · ' + fmtDate(COLLECTED.get(it.id))) : '아직 도감에 없음');
@@ -2014,6 +2282,7 @@
       requestAnimationFrame(loop);
     }
     stopTitleArt();
+    if(milestonePending){ milestoneTries = 0; setTimeout(flushMilestone, 600); }
   }
   function toTitle(){
     running = false;
