@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150d22">
+<title>추억 보물방 9999</title>
+<style>
+  :root{
+    --ink:#150d22;
+    --ink2:#241736;
+    --ink3:#33224a;
+    --edge:#0b0713;
+    --paper:#f6e8c8;
+    --paper2:#dcc79c;
+    --paperink:#2a1c10;
+    --gold:#ffd05e;
+    --mint:#7fe0b0;
+    --violet:#b48ce0;
+    --rose:#ff8fa3;
+    --bg:#0e0918;
+    --text:#f2ead9;
+    --muted:#a99ec2;
+    --rate:#cfe0f2;
+    --font:'Galmuri11','Press Start 2P','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+    color-scheme:dark light;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#e9dcc2; --text:#291d33; --muted:#6b5f7d; --ink:#f4ead2; --ink2:#e6d8ba; --ink3:#d8c8a6;
+           --gold:#9a5410; --mint:#2f7d5b; --violet:#6d4aa8; --rate:#37456b; }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:var(--font); font-size:14px; line-height:1.5;
+    min-height:100dvh; display:flex; justify-content:center;
+    -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:4px 4px;
+  }
+  @media (prefers-color-scheme: light){
+    body::before{background-image:radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px);}
+  }
+  [hidden]{display:none !important;}
+  .shell{
+    position:relative; z-index:1; width:100%; max-width:520px;
+    min-height:100dvh; display:flex; flex-direction:column;
+    padding:calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+    gap:8px;
+  }
+  button{
+    font-family:inherit; font-size:14px; color:var(--text);
+    background:var(--ink2); border:2px solid var(--edge); border-radius:0;
+    padding:10px 12px; cursor:pointer;
+    box-shadow:inset -2px -2px 0 rgba(0,0,0,.42), inset 2px 2px 0 rgba(255,255,255,.10), 0 3px 0 var(--edge);
+    transition:transform .05s, box-shadow .05s, background .15s;
+    touch-action:manipulation; user-select:none;
+  }
+  button:active{transform:translateY(2px); box-shadow:inset -2px -2px 0 rgba(0,0,0,.42), inset 2px 2px 0 rgba(255,255,255,.10), 0 1px 0 var(--edge);}
+  button:disabled{opacity:.42; cursor:default; box-shadow:inset 0 0 0 999px rgba(0,0,0,.12);}
+  .num{font-family:'Press Start 2P','Galmuri11',monospace; font-size:10px; letter-spacing:.5px; line-height:1.4;}
+  canvas.px{image-rendering:pixelated; image-rendering:crisp-edges; display:block;}
+
+  /* ---------- title ---------- */
+  #screen-title{display:flex; flex-direction:column; gap:12px; flex:1; justify-content:center; padding:6px 0 2px;}
+  .title-art{border:3px solid var(--edge); box-shadow:0 0 0 2px #4a3550, 0 6px 0 rgba(0,0,0,.35); background:#0b0713; overflow:hidden; line-height:0;}
+  #title-canvas{width:100%; height:auto; display:block;}
+  .title-wrap{text-align:center;}
+  h1.title{
+    margin:0; font-size:30px; letter-spacing:-.5px; line-height:1.15;
+    color:var(--gold); text-shadow:2px 2px 0 #7a3a12, 4px 4px 0 rgba(0,0,0,.45);
+  }
+  h1.title .t9999{display:block; font-family:'Press Start 2P',monospace; font-size:20px; color:#fff3c4; text-shadow:2px 2px 0 #a35b16; letter-spacing:1px; margin-top:4px;}
+  .subtitle{margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.6;}
+  .menu{display:flex; flex-direction:column; gap:8px; margin-top:4px;}
+  .menu button.big{font-size:16px; padding:13px 12px;}
+  #btn-new{background:#3b6f4f; color:#e8fff1;}
+  #btn-continue{background:#3d4d86; color:#e9eeff;}
+  .menu-row{display:flex; gap:8px;}
+  .menu-row button{flex:1; background:var(--ink3);}
+  .foot{margin:2px 0 0; text-align:center; font-size:11px; color:var(--muted);}
+  .title-stat{text-align:center; font-size:11px; color:var(--muted);}
+  .title-stat b{color:var(--gold); font-weight:normal;}
+
+  /* ---------- game ---------- */
+  #screen-game{display:flex; flex-direction:column; gap:6px; flex:1; min-height:0; justify-content:center;}
+  .hud{
+    background:var(--ink2); border:2px solid var(--edge);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 3px 0 rgba(0,0,0,.35);
+    padding:6px 8px 5px; display:flex; flex-direction:column; gap:2px;
+  }
+  .hud-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .room-label{font-size:13px; color:var(--gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rate{color:var(--rate); white-space:nowrap;}
+  .hud-bot{display:flex; align-items:center; justify-content:space-between; gap:6px;}
+  .held{font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1;}
+  .hud-btns{display:flex; gap:4px; flex:0 0 auto;}
+  .hud-btns button{font-size:11px; padding:4px 7px; background:var(--ink3); box-shadow:inset -1px -1px 0 rgba(0,0,0,.4), 0 2px 0 var(--edge);}
+  .bar{height:5px; background:#120a1e; border:1px solid #0b0713; overflow:hidden;}
+  .barfill{height:100%; width:0; background:linear-gradient(90deg,#4a9a72,#7fe0b0,#ffd05e); transition:width .35s;}
+
+  .stage-wrap{position:relative; line-height:0; background:#0b0713; border:3px solid var(--edge); box-shadow:0 0 0 2px #4a3550, 0 5px 0 rgba(0,0,0,.35); overflow:hidden;}
+  #game{display:block; width:100%; height:auto; image-rendering:pixelated; image-rendering:crisp-edges;}
+  .scanlines{position:absolute; inset:0; pointer-events:none; opacity:.32; background:repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 1px, transparent 1px 3px);}
+  #loot-layer{position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .loot{
+    display:flex; align-items:center; gap:8px; padding:8px 12px 8px 8px;
+    background:rgba(16,10,26,.92); border:2px solid var(--gold);
+    box-shadow:0 0 0 2px #0b0713, 0 0 18px rgba(255,208,94,.45);
+    animation:lootpop 1.7s ease-out forwards;
+  }
+  .loot.r0{border-color:#9fb6cf; box-shadow:0 0 0 2px #0b0713, 0 0 14px rgba(159,182,207,.4);}
+  .loot.r1{border-color:var(--mint); box-shadow:0 0 0 2px #0b0713, 0 0 16px rgba(127,224,176,.45);}
+  .loot.r2{border-color:var(--violet); box-shadow:0 0 0 2px #0b0713, 0 0 18px rgba(180,140,224,.5);}
+  .loot.r3{border-color:var(--gold); box-shadow:0 0 0 2px #0b0713, 0 0 22px rgba(255,208,94,.65);}
+  .loottext{display:flex; flex-direction:column; gap:1px; text-align:left;}
+  .lootid{font-family:'Press Start 2P',monospace; font-size:8px; color:var(--muted);}
+  .lootname{font-size:13px; color:#fff6dd;}
+  .lootrar{font-size:9px; color:var(--gold);}
+  @keyframes lootpop{
+    0%{transform:translateY(16px) scale(.9); opacity:0;}
+    18%{transform:translateY(0) scale(1); opacity:1;}
+    75%{transform:translateY(-2px) scale(1); opacity:1;}
+    100%{transform:translateY(-22px) scale(.98); opacity:0;}
+  }
+
+  .dialog{
+    position:relative; min-height:78px; padding:9px 26px 9px 11px;
+    background:var(--paper); color:var(--paperink);
+    border:2px solid var(--edge); border-left-width:5px;
+    box-shadow:inset 0 -3px 0 var(--paper2), 0 3px 0 rgba(0,0,0,.35);
+    font-size:13.5px; line-height:1.55; overflow:hidden;
+  }
+  .dialog.show #dialog-text{animation:fadein .12s;}
+  @keyframes fadein{from{opacity:.4}to{opacity:1}}
+  #dialog-text{margin:0; white-space:pre-line; word-break:keep-all;}
+  .dialog .next{position:absolute; right:9px; bottom:5px; font-size:10px; color:#7a5f3a; opacity:0;}
+  .dialog .next.on{opacity:1; animation:bob .9s steps(2,end) infinite;}
+  @keyframes bob{0%,60%{transform:translateY(0)}61%,100%{transform:translateY(2px)}}
+  .dialog.r0{border-left-color:#7f93ab;}
+  .dialog.r1{border-left-color:#3f9a6e;}
+  .dialog.r2{border-left-color:#7d5aa8;}
+  .dialog.r3{border-left-color:#c99422; background:#fff4cd;}
+  .dialog.room{border-left-color:#b8455f;}
+
+  .controls{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 0 0;}
+  .dpad{position:relative; width:132px; height:132px; flex:0 0 auto;}
+  .dpad button{
+    position:absolute; width:44px; height:44px; padding:0; font-size:14px;
+    background:var(--ink3); display:flex; align-items:center; justify-content:center;
+    box-shadow:inset -2px -2px 0 rgba(0,0,0,.45), inset 2px 2px 0 rgba(255,255,255,.1), 0 3px 0 var(--edge);
+  }
+  .dpad .up{left:44px; top:0;}
+  .dpad .left{left:0; top:44px;}
+  .dpad .right{left:88px; top:44px;}
+  .dpad .down{left:44px; top:88px;}
+  .dpad .dcenter{
+    position:absolute; left:44px; top:44px; width:44px; height:44px;
+    background:#1a1128; border:2px solid var(--edge);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .acts{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:8px; flex:1; max-width:212px; min-width:0;}
+  .acts button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:9px 4px;}
+  .acts b{font-weight:normal; font-size:14px;}
+  .acts small{font-size:9px; opacity:.55; font-family:'Press Start 2P',monospace;}
+  .act.pick{background:#2f6f4f; color:#e2fff0; grid-column:1; grid-row:1;}
+  .act.use{background:#7a4b2a; color:#ffeede; grid-column:2; grid-row:1;}
+  .act.box{background:#443467; color:#efe6ff; grid-column:1 / span 2; grid-row:2;}
+
+  @media (max-width:390px){
+    .dpad{width:118px; height:118px;}
+    .dpad button{width:39px; height:39px; font-size:12px;}
+    .dpad .up{left:39px; top:0;}
+    .dpad .left{left:0; top:39px;}
+    .dpad .right{left:79px; top:39px;}
+    .dpad .down{left:39px; top:79px;}
+    .dpad .dcenter{left:39px; top:39px; width:39px; height:39px;}
+    .acts{max-width:none; gap:6px;}
+    .acts b{font-size:13px;}
+    .acts small{font-size:8px;}
+    .dialog{font-size:13px; min-height:72px;}
+    h1.title{font-size:26px;}
+  }
+
+  /* ---------- modal ---------- */
+  #modal-root{
+    position:fixed; inset:0; z-index:60; background:rgba(8,4,14,.8);
+    display:flex; align-items:flex-end; justify-content:center;
+    backdrop-filter:blur(2px);
+    /* 모달 안쪽은 밤색 톤 고정 (라이트 모드에서도 같은 색감) */
+    --text:#f2ead9; --muted:#a99ec2; --ink2:#241736; --ink3:#33224a;
+    --gold:#ffd05e; --mint:#7fe0b0; --violet:#b48ce0; --edge:#0b0713;
+  }
+  @media (min-width:620px){ #modal-root{align-items:center; padding:18px;} }
+  .modal{
+    width:100%; max-width:520px; max-height:92dvh; display:flex; flex-direction:column;
+    background:#1b1229; border:3px solid var(--edge); box-shadow:0 0 0 2px #4a3550;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  }
+  .modal-head{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:9px 10px; background:#241736; border-bottom:2px solid var(--edge);
+    position:sticky; top:0;
+  }
+  .modal-head h2{margin:0; font-size:15px; font-weight:normal; color:var(--gold);}
+  .modal-head .x{width:32px; height:32px; padding:0; font-size:14px; background:#3a2a4a;}
+  .modal-body{padding:10px; overflow-y:auto; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column; min-height:0;}
+  .modal.tall .modal-body{overflow:hidden;}
+  .modal.tall{height:92dvh;}
+
+  .muted{color:var(--muted); font-size:11.5px; margin:0 0 8px;}
+  .help h3{margin:12px 0 5px; font-size:13px; color:var(--gold); font-weight:normal;}
+  .help h3:first-child{margin-top:0;}
+  .help ul{margin:0; padding-left:16px; font-size:12.5px; line-height:1.75; color:#ded4c6;}
+  .help li b{color:#fff3c4; font-weight:normal;}
+  .keycap{display:inline-block; padding:0 4px; border:1px solid #6b5f7d; background:#2a1f3a; font-family:'Press Start 2P',monospace; font-size:8px; line-height:14px; color:#e6dcff;}
+  .rar{border:1px solid currentColor; padding:1px 5px; font-size:10px; display:inline-block;}
+  .rar.r0{color:#9fb6cf;}
+  .rar.r1{color:var(--mint);}
+  .rar.r2{color:var(--violet);}
+  .rar.r3{color:var(--gold);}
+
+  .boxlist{display:flex; flex-direction:column; gap:6px;}
+  .boxrow{
+    display:flex; align-items:center; gap:9px; padding:6px 8px; text-align:left;
+    background:#241736; border:2px solid var(--edge);
+    box-shadow:inset -1px -1px 0 rgba(0,0,0,.4), 0 2px 0 var(--edge);
+  }
+  .boxrow.held{outline:2px solid var(--gold); outline-offset:-2px;}
+  .boxmeta{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .idtag{font-family:'Press Start 2P',monospace; font-size:8px; color:var(--muted);}
+  .itname{font-size:13px; color:#f6efdf; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .boxmeta .rar{align-self:flex-start; margin-top:2px;}
+
+  .itemview{display:flex; flex-direction:column; gap:10px;}
+  .itemhead{display:flex; gap:12px; align-items:center;}
+  .iteminfo{display:flex; flex-direction:column; gap:3px; min-width:0;}
+  .itemid{font-family:'Press Start 2P',monospace; font-size:9px; color:var(--muted);}
+  .itemname{font-size:16px; color:#fff6dd; line-height:1.35; word-break:keep-all;}
+  .gotline{font-size:10.5px; color:var(--muted);}
+  .itemdesc{
+    margin:0; padding:10px 12px; background:var(--paper); color:var(--paperink);
+    border:2px solid var(--edge); font-size:13px; line-height:1.65;
+  }
+  .itemacts{display:flex; flex-wrap:wrap; gap:8px;}
+  .itemacts button{flex:1 1 40%;}
+  button.danger{background:#6d2a35; color:#ffe3e8;}
+
+  .bookview{display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;}
+  .bookrate{font-size:12px; color:#f0e6d4; margin-bottom:5px;}
+  .bookrate b{color:var(--gold); font-weight:normal;}
+  .bookctl{display:flex; gap:6px; flex-wrap:wrap;}
+  .bookctl .search{
+    flex:1 1 130px; min-width:0; font-family:inherit; font-size:12.5px;
+    padding:8px 9px; background:#120a1e; color:#f2ead9;
+    border:2px solid var(--edge); border-radius:0; outline:none;
+  }
+  .bookctl .search:focus{border-color:var(--gold);}
+  .bookctl .sel{
+    flex:0 0 auto; font-family:inherit; font-size:12px; padding:8px 6px;
+    background:#241736; color:#f2ead9; border:2px solid var(--edge); border-radius:0;
+  }
+  .chk{display:flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); padding:0 2px;}
+  .chk input{accent-color:var(--gold); width:16px; height:16px;}
+  .gridwrap{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; border-top:1px solid #3a2a4a; padding-top:8px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(88px,1fr)); gap:6px; min-width:0;}
+  .cell{
+    display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 3px 5px;
+    background:#241736; border:2px solid var(--edge); min-width:0;
+    box-shadow:0 2px 0 var(--edge);
+  }
+  .cell.has{background:#2c1f45;}
+  .cell.miss{opacity:.42;}
+  .cell.miss canvas{filter:grayscale(1) brightness(.55);}
+  .cellid{font-family:'Press Start 2P',monospace; font-size:7px; color:var(--muted);}
+  .cellname{font-size:9.5px; color:#e6dcc8; text-align:center; line-height:1.25; max-width:100%; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:keep-all;}
+  .cell.has .cellname{color:#fff6dd;}
+  .pager{display:flex; align-items:center; justify-content:center; gap:8px; padding-top:8px;}
+  .pager button{padding:7px 10px; font-size:12px; background:var(--ink3);}
+  .pager .pinfo{font-family:'Press Start 2P',monospace; font-size:9px; color:var(--muted);}
+  .empty{padding:24px 10px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.8;}
+  .statgrid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:4px 0 8px;}
+  .statbox{background:#241736; border:2px solid var(--edge); padding:7px 9px;}
+  .statbox span{display:block; font-size:10px; color:var(--muted);}
+  .statbox b{font-family:'Press Start 2P',monospace; font-size:12px; color:var(--gold); font-weight:normal;}
+  .menulist{display:flex; flex-direction:column; gap:8px;}
+  .menulist button{background:var(--ink3);}
+  .confirm{padding:4px 0;}
+  .confirm p{font-size:13px; line-height:1.7; margin:0 0 12px; color:#e6dcc8;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ TITLE ============ -->
+  <main id="screen-title">
+    <div class="title-art"><canvas id="title-canvas" width="240" height="112"></canvas></div>
+    <div class="title-wrap">
+      <h1 class="title">추억 보물방<span class="t9999">9999</span></h1>
+      <p class="subtitle">먼지 쌓인 방에서 쓸데없는 보물 9,999개를 찾는 게임</p>
+    </div>
+    <div class="menu">
+      <button id="btn-new" class="big">새 게임</button>
+      <button id="btn-continue" class="big">이어하기</button>
+      <div class="menu-row">
+        <button id="btn-help">도움말</button>
+        <button id="btn-book">컬렉션 도감</button>
+      </div>
+    </div>
+    <p class="title-stat" id="title-stat">도감 <b>0</b> / 9,999</p>
+    <p class="foot">자동 저장 · 진행과 도감은 이 미니앱에 남아요</p>
+  </main>
+
+  <!-- ============ GAME ============ -->
+  <main id="screen-game" hidden>
+    <header class="hud">
+      <div class="hud-top">
+        <span class="room-label" id="room-label">1번 방</span>
+        <span class="rate num" id="rate-label">0 / 9,999</span>
+      </div>
+      <div class="hud-bot">
+        <span class="held" id="held-label">손에 든 것 없음</span>
+        <div class="hud-btns">
+          <button id="btn-hud-help" aria-label="도움말">?</button>
+          <button id="btn-hud-book">도감</button>
+          <button id="btn-hud-menu">메뉴</button>
+        </div>
+      </div>
+      <div class="bar"><div class="barfill" id="rate-bar"></div></div>
+    </header>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <canvas id="game" width="240" height="176"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div id="loot-layer" aria-hidden="true"></div>
+    </div>
+
+    <div class="dialog show" id="dialog" role="status" aria-live="polite">
+      <p id="dialog-text">먼지 쌓인 방에 도착했다.</p>
+      <span class="next" id="dialog-next">▼</span>
+    </div>
+
+    <div class="controls">
+      <div class="dpad" aria-label="방향키">
+        <button class="d up" data-dir="up" aria-label="위">▲</button>
+        <button class="d left" data-dir="left" aria-label="왼쪽">◀</button>
+        <button class="d right" data-dir="right" aria-label="오른쪽">▶</button>
+        <button class="d down" data-dir="down" aria-label="아래">▼</button>
+        <span class="dcenter" aria-hidden="true"></span>
+      </div>
+      <div class="acts">
+        <button class="act pick" id="btn-pick"><b>줍기</b><small>SPACE</small></button>
+        <button class="act use" id="btn-use"><b>쓰기</b><small>X</small></button>
+        <button class="act box" id="btn-box"><b>아이템 박스</b><small>I</small></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modal-root" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title">제목</h2>
+      <button class="x" id="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     helpers
+  ========================================================= */
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt !== undefined && txt !== null) n.textContent = txt;
+    return n;
+  }
+  function btn(label, cls, fn){
+    var b = el('button', cls||null, label);
+    b.type = 'button';
+    if(fn) b.addEventListener('click', fn);
+    return b;
+  }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function pad4(n){ var s=''+n; while(s.length<4) s='0'+s; return s; }
+  function fmt(n){ return Number(n).toLocaleString('en-US'); }
+  function hasJong(w){
+    if(!w) return false;
+    var c = w.charCodeAt(w.length-1);
+    if(c<0xAC00 || c>0xD7A3) return false;
+    return (c-0xAC00)%28 !== 0;
+  }
+  function josa(w, pair){
+    var p = pair.split('/');
+    return w + (hasJong(w) ? p[0] : p[1]);
+  }
+  function hash32(n){
+    n = n|0;
+    n = Math.imul(n ^ (n>>>16), 2246822507);
+    n = Math.imul(n ^ (n>>>13), 3266489909);
+    return (n ^ (n>>>16)) >>> 0;
+  }
+  function mulberry32(a){
+    a = a>>>0;
+    return function(){
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t>>>15), t | 1);
+      t ^= t + Math.imul(t ^ (t>>>7), t | 61);
+      return ((t ^ (t>>>14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffleArr(arr, rnd){
+    for(var i=arr.length-1;i>0;i--){
+      var j = Math.floor(rnd()*(i+1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  /* =========================================================
+     storage
+  ========================================================= */
+  var K_SAVE='tr.save', K_COL='tr.c.', K_OPT='tr.opt';
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function readCollected(){
+    var m = new Map();
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(K_COL)===0){
+          var id = parseInt(k.slice(K_COL.length),10);
+          if(id>=1 && id<=9999) m.set(id, localStorage.getItem(k)||'');
+        }
+      }
+    }catch(e){}
+    return m;
+  }
+  var COLLECTED = readCollected();
+
+  /* =========================================================
+     item data : 1 ~ 9,999 deterministic
+  ========================================================= */
+  var ADJ = [
+    '먼지 쌓인','빛바랜','손때 묻은','누군가의','이상하게 반가운','몰래 숨겨둔','세상에 하나뿐인',
+    '엄마가 버리라던','친구가 두고 간','이삿짐에서 나온','책 사이에 끼어 있던','서랍 깊숙한',
+    '찌그러진','너덜너덜한','말랑말랑한','딱딱해진','투명한','무지개빛','겨울 냄새 나는',
+    '여름 냄새 나는','1mm 어긋난','지우개로 지운','볼펜 낙서가 있는','스티커 붙은','모서리 접힌',
+    '햇빛에 바랜','주머니 속','책상 밑에서 나온','침대 밑의','창틀에 놓인','형광색','반짝반짝한',
+    '삐뚤빼뚤한','낡은','새것처럼 반짝이는','웃음 나는','슬쩍 접힌','물얼룩 진','살짝 그을린',
+    '누렇게 뜬','반쯤 찢긴','색이 바랜','종이 냄새 나는','먼지 냄새 나는','달콤한 냄새 나는',
+    '한 번도 못 쓴','두 번 접힌','손으로 만든','할머니가 주신','형이 물려준','짝을 잃은',
+    '이름이 지워진','아주 작은','생각보다 무거운','생각보다 가벼운','누가 봐도 쓸모없는',
+    '지금 보면 웃긴','그때는 최신이던','반짝이 떨어진','냄새가 남은','구겨진','납작해진'
+  ];
+  var NOUNS = [
+    '옛날 사진','즉석사진','단체 사진','증명사진','폴라로이드','필름 통','포켓몬 카드','딱지',
+    '은박 스티커','스티커','야구 카드','띠부띠부씰','포토카드','잃어버린 반지','은반지','커플링',
+    '귀걸이 한 짝','목걸이','비즈 팔찌','팔찌','백원','십원','오백원','동전','외국 동전','엽전',
+    '게임장 동전','딱풀','지우개','볼펜 뚜껑','연필','색연필','크레파스','붓','30cm 자','각도기',
+    '가위','테이프','수정 테이프','볼펜 심','컴퍼스','풀','샤프심','형광펜','만년필','잉크병',
+    '열쇠','자물쇠','미니 자물쇠','자전거 열쇠','사물함 열쇠','다이어리 자물쇠','유리병','꽃병',
+    '말린 꽃','유리구슬','조개껍데기','향수병','별 스티커','반짝이 가루','은박 별','별사탕',
+    '야광 별','리본','머리끈','하트 스티커','봉투','손편지','공책','일기장','다이어리','스프링 노트',
+    '독서 노트','만화책','참고서','포스트잇','책갈피','이름표','명찰','학생증','편의점 영수증',
+    '버스표','영화 티켓','쪽지','학습지 조각','전화 카드','공중전화 카드','우표','엽서','학원 시간표',
+    '시험지 조각','종이 비행기','영수증','CD','카세트테이프','게임팩','플로피디스크','MP3 플레이어',
+    '이어폰','휴대폰 스트랩','건전지','리모컨','미니 카메라','탁상시계','휴대용 게임기','전자사전',
+    '삐삐','인형 눈알','뽑기 장난감','곰인형','미니 자동차','종이학','요요','양말 한 짝',
+    '한 쪽 장갑','목도리','수건','손수건','앞치마','교복 단추','체육복','도토리','나뭇잎','은행잎',
+    '돌멩이','단추','옷 핀','캔 뚜껑','손거울','필통','핸드크림','구급 밴드','실패','남은 실',
+    '옷핀','비녀','손목시계','운동화 끈','책받침','색종이','종이컵','나무젓가락','장난감 열쇠'
+  ];
+  var YEARS = []; for(var yy=1985; yy<=2015; yy++) YEARS.push(String(yy));
+  var PLACES = [
+    '구의동','건대입구','놀이터','문방구','학교 매점','PC방','야자실','수학여행','할머니 댁',
+    '이모네 집','옥상','지하철역','버스 정류장','체육관','도서관','미용실','분식집','독서실',
+    '학원','수영장','캠핑장','바닷가','계곡','휴게소','친구 집','동아리방','축제','운동장',
+    '도매상가','시장','할인마트','대형서점','공원','영화관','노래방','만화방'
+  ];
+
+  var CAT_WORDS = [
+    ['photo',['사진','필름','폴라로이드','네거티브']],
+    ['card',['카드','딱지','스티커','띠부','씰']],
+    ['ring',['반지','귀걸이','목걸이','팔찌','커플링','펜던트','비녀']],
+    ['coin',['백원','십원','오백원','동전','엽전']],
+    ['key',['열쇠','자물쇠']],
+    ['bottle',['병','꽃병','유리','조개','향수']],
+    ['star',['별','반짝이','야광']],
+    ['heart',['하트','리본','머리끈','봉투','편지']],
+    ['book',['공책','일기장','다이어리','노트','책','참고서','갈피','이름표','명찰','학생증','수첩','받침']],
+    ['paper',['영수증','버스표','티켓','쪽지','학습지','전화 카드','우표','엽서','시간표','시험지','종이']],
+    ['gadget',['CD','테이프','게임팩','플로피','MP3','이어폰','스트랩','건전지','리모컨','카메라','시계','게임기','전자사전','삐삐']],
+    ['toy',['인형','뽑기','구슬','자동차','장난감','요요','돌멩이','종이학','밴드']],
+    ['cloth',['양말','장갑','목도리','수건','손수건','앞치마','체육복','단추','끈']],
+    ['flower',['꽃','도토리','나뭇잎','은행잎','잎']],
+    ['stationery',['딱풀','지우개','볼펜','연필','크레파스','붓','자','각도기','가위','테이프','샤프','형광펜','만년필','잉크','풀','필통','컴퍼스']],
+    ['gem',['보석','수정','캔','거울']]
+  ];
+  function catOf(name){
+    for(var i=0;i<CAT_WORDS.length;i++){
+      var words = CAT_WORDS[i][1];
+      for(var j=0;j<words.length;j++){
+        if(name.indexOf(words[j]) >= 0) return CAT_WORDS[i][0];
+      }
+    }
+    return 'gem';
+  }
+
+  var RARITY = [
+    { label:'흔한 추억',   color:'#9fb6cf', p:0.62 },
+    { label:'반가운 추억', color:'#7fe0b0', p:0.88 },
+    { label:'희귀한 추억', color:'#b48ce0', p:0.975 },
+    { label:'전설의 보물', color:'#ffd05e', p:1 }
+  ];
+  function rollRarity(){
+    var r = Math.random();
+    for(var i=0;i<RARITY.length;i++) if(r < RARITY[i].p) return i;
+    return 0;
+  }
+  function rarityOf(id){
+    var r = (hash32(Math.imul(id, 2654435761)) >>> 8) / 16777216;
+    if(r < 0.62) return 0;
+    if(r < 0.88) return 1;
+    if(r < 0.975) return 2;
+    return 3;
+  }
+
+  var RAR_LINES = [
+    ['누구 집에나 하나씩은 있는 물건.','값은 없지만 버리기는 아깝다.','먼지 한 겹이 추억 한 겹.','이걸 왜 주웠냐고 묻는다면 나도 모른다.','손에 쥐면 왠지 하루가 조금 나아진다.','3초쯤 과거로 돌아갔다 왔다.'],
+    ['아, 이거.','한참 잊고 있던 얼굴이 떠오른다.','이걸 본 순간만큼은 마음이 그때로 돌아간다.','조용히 웃게 되는 종류의 물건.','그때 그 자리가 갑자기 떠오른다.','누군가에게 보여주고 싶어진다.'],
+    ['이게 아직 남아 있었다고?','같은 걸 가진 사람을 만나면 친구가 될 것 같다.','이 방의 주인도 이걸 다시 못 볼 줄 알았을 것이다.','도감이 조용히 박수를 친다.','흔한 방에서 나오면 안 되는 물건이다.'],
+    ['이 방의 주인이 마지막으로 크게 웃던 날의 물건이라고 한다.','빛이 조금 다르다. 진짜로.','9,999개 중에서도 손에 꼽는 물건.','이걸 주운 사람은 오늘 운이 좋다.','팔지 말고 그냥 간직하라고 어딘가에서 속삭인다.']
+  ];
+  var CAT_LINES = {
+    photo:'사진 속 얼굴은 아직 웃고 있다.',
+    card:'모서리가 해져서 등급은 이미 포기했다.',
+    ring:'누구의 손가락에 맞았던 걸까.',
+    coin:'지금은 이걸로 살 수 있는 게 거의 없다.',
+    stationery:'뚜껑을 잃어버린 지 오래다.',
+    key:'무엇을 열던 열쇠인지는 아무도 모른다.',
+    bottle:'흔들면 아주 작은 소리가 난다.',
+    star:'아직도 어둠 속에서 희미하게 빛난다.',
+    heart:'묶었다 풀었다를 백 번쯤 반복한 흔적.',
+    book:'마지막 장은 비어 있다.',
+    paper:'글씨가 절반쯤 지워져 있다.',
+    gadget:'충전기만 있으면 될지도 모른다.',
+    toy:'한 번만 더 만지작거리면 부서질 것 같다.',
+    cloth:'짝을 잃었다. 그래도 버리지 못했다.',
+    flower:'바스러지기 직전인데도 향이 남아 있다.',
+    gem:'왜 이게 여기 있는지는 아무도 모른다.'
+  };
+
+  var ITEMS = [];
+  function buildItems(){
+    var fixed = [
+      {n:'옛날 사진', r:1, c:'photo', d:'모서리가 하얗게 바랜 3x4 사진. 뒤에 누군가의 필체로 날짜가 적혀 있다.'},
+      {n:'포켓몬 카드', r:1, c:'card', d:'번쩍이는 홀로그램. 아직도 이 카드의 체력은 기억난다.'},
+      {n:'잃어버린 반지', r:2, c:'ring', d:'어디서 잃어버렸는지 10년째 고민 중이던 그 반지. 여기 있었다.'},
+      {n:'백원', r:0, c:'coin', d:'주머니에서 나온 백원. 지금은 슈퍼에서도 잘 안 받아준다.'},
+      {n:'딱풀', r:0, c:'stationery', d:'뚜껑이 안 닫혀서 살짝 말랐다. 그래도 아직 붙는다.'}
+    ];
+    for(var i=0;i<fixed.length;i++){
+      ITEMS.push({id:i+1, name:fixed[i].n, rarity:fixed[i].r, cat:fixed[i].c, desc:fixed[i].d});
+    }
+    var seen = {}, pool = [];
+    for(i=0;i<fixed.length;i++) seen[fixed[i].n] = 1;
+    function add(n){ if(seen[n]) return; seen[n]=1; pool.push(n); }
+    for(var a=0;a<ADJ.length;a++) for(var n2=0;n2<NOUNS.length;n2++) add(ADJ[a]+' '+NOUNS[n2]);
+    for(var y=0;y<YEARS.length;y++) for(var n3=0;n3<NOUNS.length;n3++) add(YEARS[y]+'년 '+NOUNS[n3]);
+    for(var p=0;p<PLACES.length;p++) for(var n4=0;n4<NOUNS.length;n4++) add(PLACES[p]+'에서 찾은 '+NOUNS[n4]);
+    shuffleArr(pool, mulberry32(20261218));
+    for(i=0;i<pool.length;i++){
+      if(ITEMS.length >= 9999) break;
+      var id = ITEMS.length + 1;
+      var it = {id:id, name:pool[i], rarity:rarityOf(id), cat:catOf(pool[i]), desc:''};
+      var h = hash32(Math.imul(id, 97) + 13);
+      var lines = RAR_LINES[it.rarity];
+      var base = lines[h % lines.length];
+      var extra = ((h>>>3) % 3 === 0) ? (CAT_LINES[it.cat] || '') : '';
+      it.desc = extra ? (base + ' ' + extra) : base;
+      ITEMS.push(it);
+    }
+  }
+  buildItems();
+
+  var POOL = [[],[],[],[]];
+  for(var pi=0; pi<ITEMS.length; pi++) POOL[ITEMS[pi].rarity].push(ITEMS[pi].id);
+
+  /* ---------------- pixel icons ---------------- */
+  var ICON = {
+    photo: [
+      '............','..11111111..','..14444441..','..14222241..','..14233241..','..14233241..',
+      '..14444441..','..11111111..','............','............','............','............'],
+    card: [
+      '............','...111111...','..14444441..','..14222241..','..14233241..','..14222241..',
+      '..14233241..','..14444441..','...111111...','............','............','............'],
+    ring: [
+      '............','....1111....','...144441...','..14....41..','..14....41..','...144441...',
+      '....1221....','....1221....','....1111....','............','............','............'],
+    coin: [
+      '............','....1111....','..11144111..','.1444444441.','.1442334441.','.1442334441.',
+      '.1444444441.','..11144111..','....1111....','............','............','............'],
+    glue: [
+      '............','....1111....','....1551....','...115511...','...122221...','...122221...',
+      '...122221...','...122221...','...122221...','....1111....','............','............'],
+    key: [
+      '....111.....','...14441....','...14.41....','...14441....','....141.....','....141.....',
+      '....1411....','....141.....','....1411....','....111.....','............','............'],
+    bottle: [
+      '............','....1111....','....1551....','....1551....','...122221...','..12222221..',
+      '..12333321..','..12222221..','...111111...','............','............','............'],
+    star: [
+      '.....11.....','....1441....','....1441....','..11144111..','.1444444441.','..14444441..',
+      '...144441...','..14411441..','..11....11..','............','............','............'],
+    heart: [
+      '............','..11....11..','.1441..1441.','.1444114441.','.1444444441.','..14444441..',
+      '...144441...','....1441....','.....11.....','............','............','............'],
+    book: [
+      '............','..11111111..','..12222221..','..12444421..','..12222221..','..12333321..',
+      '..12222221..','..12444421..','..11111111..','............','............','............'],
+    gadget: [
+      '............','..11111111..','..14444441..','..14222241..','..14233241..','..14222241..',
+      '..14444441..','..11111111..','...1......1.','............','............','............'],
+    paper: [
+      '............','..11111111..','..12222221..','..12333321..','..12222221..','..12333321..',
+      '..12222221..','..12444421..','..11111111..','............','............','............'],
+    toy: [
+      '............','....1111....','..11444411..','.1444444441.','.1442334441.','.1444444441.',
+      '..11444111..','....1111....','............','............','............','............'],
+    cloth: [
+      '............','......11....','.....1441...','.....1441...','.....1441...','....144441..',
+      '...1444441..','...1444441..','....11111...','............','............','............'],
+    flower: [
+      '.....11.....','....1441....','...144441...','....1441....','.....11.....','....1111....',
+      '....1221....','....1221....','.....22.....','............','............','............'],
+    gem: [
+      '............','....1111....','...144441...','..14444441..','.1444444441.','.1442333441.',
+      '..14433441..','...144341...','....1111....','............','............','............'],
+    stationery: [
+      '.........11.','........1551','.......1551.','......1221..','.....1221...','....1221....',
+      '...1221.....','..1221......','.1111.......','............','............','............']
+  };
+  var RAR_PAL = [
+    [['#241a2e','#93a7bd','#5f7288','#d3e0ef','#ffffff'],
+     ['#241a2e','#a9b39a','#7a8468','#e2e9d5','#ffffff'],
+     ['#241a2e','#b9a893','#8b7a63','#efe6d6','#ffffff']],
+    [['#241a2e','#7fd6a8','#4a9a72','#c9f5dd','#ffffff'],
+     ['#241a2e','#76c6d8','#3f90a3','#c6eefa','#ffffff'],
+     ['#241a2e','#e8b07c','#b57b48','#ffe0c4','#ffffff']],
+    [['#241a2e','#b48ce0','#7d5aa8','#e6d4ff','#ffffff'],
+     ['#241a2e','#8f9cf0','#5e68b8','#d6dcff','#ffffff'],
+     ['#241a2e','#e08cc8','#a85a92','#ffd6f2','#ffffff']],
+    [['#3a2408','#ffd05e','#d1982a','#fff4c2','#ffffff'],
+     ['#3a2408','#ffb84d','#d07f1e','#ffe6b8','#ffffff'],
+     ['#3a2408','#ffe08a','#c9a13a','#fffbe0','#ffffff']]
+  ];
+  var ICON_NORM = {};
+  (function(){
+    for(var k in ICON){
+      var rows = ICON[k].slice(0,12);
+      while(rows.length < 12) rows.push('............');
+      for(var i=0;i<rows.length;i++){
+        var r = rows[i];
+        while(r.length < 12) r += '.';
+        rows[i] = r;
+      }
+      ICON_NORM[k] = rows;
+    }
+  })();
+
+  function drawIconPixels(g, it, scale){
+    var rows = ICON_NORM[it.cat] || ICON_NORM.gem;
+    var pal = RAR_PAL[it.rarity][it.id % 3];
+    for(var y=0;y<12;y++){
+      var row = rows[y];
+      for(var x=0;x<12;x++){
+        var ch = row.charAt(x);
+        if(ch === '.' || ch === ' ') continue;
+        var c = null;
+        if(ch === '1') c = pal[0];
+        else if(ch === '2') c = pal[1];
+        else if(ch === '3') c = pal[2];
+        else if(ch === '4') c = pal[3];
+        else if(ch === '5') c = pal[4];
+        if(!c) continue;
+        g.fillStyle = c;
+        g.fillRect(x*scale, y*scale, scale, scale);
+      }
+    }
+  }
+  function iconCanvas(it, cssSize){
+    var scale = Math.max(1, Math.round(cssSize*2/12));
+    var c = document.createElement('canvas');
+    c.width = 12*scale; c.height = 12*scale;
+    c.style.width = cssSize+'px'; c.style.height = cssSize+'px';
+    c.className = 'px';
+    drawIconPixels(c.getContext('2d'), it, scale);
+    return c;
+  }
+
+  /* =========================================================
+     rooms
+  ========================================================= */
+  var TILE=16, COLS=15, ROWS=11, WALL_ROWS=2;
+  var CW = COLS*TILE, CH = ROWS*TILE;
+
+  var THEMES = [
+    {name:'다락방', line:'천장이 낮다. 먼지 냄새가 좋다.',
+      wall:'#4a3550', wallLight:'#3b2a40', wallStripe:'#6b4f70', wallDark:'#2b1d30',
+      floor:'#8a5f3f', floor2:'#7d5537', floorLine:'#6a4630', floorDark:'#4d3222',
+      accent:'#b8455f', accent2:'#e0657c'},
+    {name:'옷장 속', line:'문을 닫으면 세상에서 제일 조용한 곳.',
+      wall:'#3a2b46', wallLight:'#2e2138', wallStripe:'#523a62', wallDark:'#211630',
+      floor:'#c9a06a', floor2:'#bd9260', floorLine:'#a67f4f', floorDark:'#6d5133',
+      accent:'#7a8fd0', accent2:'#a4b6ec'},
+    {name:'문방구', line:'달걀 뽑기 기계 소리가 아직 들리는 것 같다.',
+      wall:'#2f5a5c', wallLight:'#264a4c', wallStripe:'#437e80', wallDark:'#1b3638',
+      floor:'#b9b0a0', floor2:'#aca392', floorLine:'#948b7c', floorDark:'#6a6358',
+      accent:'#e0b34f', accent2:'#ffd47a'},
+    {name:'교실 뒤편', line:'창가 자리, 여름 오후, 선풍기 소리.',
+      wall:'#4c5a40', wallLight:'#3e4a34', wallStripe:'#6b7d5a', wallDark:'#2c3624',
+      floor:'#a98a5e', floor2:'#9c7d52', floorLine:'#84683f', floorDark:'#5d4829',
+      accent:'#4f8fc9', accent2:'#7ab4e8'},
+    {name:'할머니 댁', line:'장판 냄새와 텔레비전 소리.',
+      wall:'#7a6448', wallLight:'#68543c', wallStripe:'#96805e', wallDark:'#4a3b28',
+      floor:'#cbb98e', floor2:'#bfac81', floorLine:'#a8956b', floorDark:'#7a6a48',
+      accent:'#b8455f', accent2:'#d96b83'},
+    {name:'PC방 구석', line:'모니터 불빛만 켜져 있다. 누가 아직 접속 중이다.',
+      wall:'#2a2f4a', wallLight:'#222639', wallStripe:'#3d4468', wallDark:'#181b28',
+      floor:'#3b3b4a', floor2:'#33333f', floorLine:'#4a4a5c', floorDark:'#22222b',
+      accent:'#5fd0c9', accent2:'#8ff0ea'},
+    {name:'이삿짐 창고', line:'박스에 적힌 글씨가 다들 급하게 쓰였다.',
+      wall:'#5b4b3c', wallLight:'#4b3d31', wallStripe:'#7a6653', wallDark:'#3a2e24',
+      floor:'#8f8478', floor2:'#847a6e', floorLine:'#6f665c', floorDark:'#4f483f',
+      accent:'#c9a05e', accent2:'#e8c48c'},
+    {name:'베란다', line:'빨래가 바람에 반쯤 말라 있다.',
+      wall:'#4a5f6b', wallLight:'#3d4f59', wallStripe:'#64808f', wallDark:'#2c3c45',
+      floor:'#9aa3a8', floor2:'#8e979c', floorLine:'#7a8388', floorDark:'#5a6266',
+      accent:'#7fa8c9', accent2:'#a9cbe3'},
+    {name:'도서관 서고', line:'먼지와 종이 냄새. 발소리가 유난히 크다.',
+      wall:'#3f4a3a', wallLight:'#343e30', wallStripe:'#59684f', wallDark:'#28301f',
+      floor:'#7a6a52', floor2:'#6f6049', floorLine:'#5c4f3b', floorDark:'#413626',
+      accent:'#8f6a3a', accent2:'#b58a52'},
+    {name:'옥탑방', line:'비 오는 날엔 양철 지붕 소리가 노래가 된다.',
+      wall:'#5e4a5f', wallLight:'#4d3c4e', wallStripe:'#7d637e', wallDark:'#3b2d3c',
+      floor:'#a08668', floor2:'#947b5e', floorLine:'#806a51', floorDark:'#5a4835',
+      accent:'#7fae6a', accent2:'#a9d494'},
+    {name:'작은 서점', line:'누군가 책을 꽂아둔 순서대로 시간이 흐른다.',
+      wall:'#6b4a3a', wallLight:'#5a3e30', wallStripe:'#8a6049', wallDark:'#452e23',
+      floor:'#9c7a58', floor2:'#90704f', floorLine:'#7a5d41', floorDark:'#543f2b',
+      accent:'#4f8fc9', accent2:'#7ab4e8'},
+    {name:'캠핑 텐트', line:'밀폐된 공기와 랜턴, 옆자리 코 고는 소리.',
+      wall:'#3f5648', wallLight:'#344a3c', wallStripe:'#557460', wallDark:'#2a3a30',
+      floor:'#6e7a52', floor2:'#647048', floorLine:'#525c3a', floorDark:'#3a4228',
+      accent:'#e0b34f', accent2:'#ffd47a'},
+    {name:'학원 자습실', line:'시계 초침만 크게 들린다.',
+      wall:'#48506b', wallLight:'#3c4359', wallStripe:'#5f6b8f', wallDark:'#2c3346',
+      floor:'#8f9099', floor2:'#84858e', floorLine:'#6f707a', floorDark:'#4f5058',
+      accent:'#e0e0e8', accent2:'#ffffff'},
+    {name:'부모님 방', line:'들어가면 안 된다고 배웠는데, 문이 열려 있다.',
+      wall:'#5a4a63', wallLight:'#4a3d52', wallStripe:'#76618c', wallDark:'#3a2f42',
+      floor:'#b08a63', floor2:'#a47f59', floorLine:'#8c6a48', floorDark:'#5f4830',
+      accent:'#c96a83', accent2:'#e88fa3'}
+  ];
+  THEMES[11].wallLight = '#344a3c';
+
+  var TYPES = [
+    {key:'bed', name:'침대', w:2, h:2},
+    {key:'desk', name:'책상', w:2, h:1},
+    {key:'shelf', name:'책장', w:2, h:1},
+    {key:'drawer', name:'서랍장', w:1, h:1},
+    {key:'wardrobe', name:'옷장', w:1, h:2},
+    {key:'plant', name:'화분', w:1, h:1},
+    {key:'box', name:'상자', w:1, h:1},
+    {key:'chair', name:'의자', w:1, h:1},
+    {key:'tv', name:'낡은 TV', w:1, h:1},
+    {key:'stack', name:'책 더미', w:1, h:1},
+    {key:'laundry', name:'옷더미', w:1, h:1},
+    {key:'rug', name:'러그', w:2, h:2, walkable:true}
+  ];
+  var FURN_NAME = {};
+  TYPES.forEach(function(t){ FURN_NAME[t.key] = t.name; });
+
+  function genRoom(seed, roomNo){
+    var rnd = mulberry32(hash32(Math.imul(seed,1009) + Math.imul(roomNo,7919) + roomNo*31));
+    var theme = THEMES[Math.floor(rnd()*THEMES.length)];
+    var doorX = 2 + Math.floor(rnd()*(COLS-5));
+    var furn=[], blocked=new Set(), used=new Set(), tileMap=new Map();
+    var SPX=7, SPY=8;
+
+    function free(x,y){
+      if(x<0 || y<WALL_ROWS || x>=COLS || y>=ROWS) return false;
+      var k = x+','+y;
+      if(blocked.has(k) || used.has(k)) return false;
+      if(y===WALL_ROWS && (x===doorX || x===doorX+1)) return false;
+      if(Math.abs(x-SPX)<=1 && Math.abs(y-SPY)<=1) return false;
+      return true;
+    }
+    function fits(x,y,w,h){
+      for(var j=0;j<h;j++) for(var i=0;i<w;i++) if(!free(x+i,y+j)) return false;
+      return true;
+    }
+
+    var rugN = 1 + (rnd()<0.55?1:0);
+    for(var n=0;n<rugN;n++){
+      for(var a=0;a<40;a++){
+        var rx = Math.floor(rnd()*COLS), ry = WALL_ROWS+Math.floor(rnd()*(ROWS-WALL_ROWS));
+        if(!fits(rx,ry,2,2)) continue;
+        furn.push({key:'rug', name:'러그', x:rx, y:ry, w:2, h:2, i:furn.length, walkable:true});
+        for(var j2=0;j2<2;j2++) for(var i2=0;i2<2;i2++) used.add((rx+i2)+','+(ry+j2));
+        break;
+      }
+    }
+
+    var pool = shuffleArr(TYPES.filter(function(t){ return t.key!=='rug'; }).slice(), rnd);
+    var want = 6 + Math.floor(rnd()*4);
+    var count = 0;
+    for(var p=0;p<pool.length && count<want;p++){
+      var t = pool[p];
+      for(var att=0; att<70; att++){
+        var x = Math.floor(rnd()*(COLS-t.w+1));
+        var y = WALL_ROWS + Math.floor(rnd()*(ROWS-WALL_ROWS-t.h+1));
+        if(!fits(x,y,t.w,t.h)) continue;
+        var f = {key:t.key, name:t.name, x:x, y:y, w:t.w, h:t.h, i:furn.length};
+        furn.push(f); count++;
+        for(var jj=0;jj<t.h;jj++) for(var ii=0;ii<t.w;ii++){
+          var kk = (x+ii)+','+(y+jj);
+          used.add(kk); blocked.add(kk); tileMap.set(kk, f);
+        }
+        break;
+      }
+    }
+
+    var wallItems = [];
+    var wiN = 1 + Math.floor(rnd()*2);
+    for(var wi=0; wi<wiN; wi++){
+      var wx = Math.floor(rnd()*COLS);
+      if(wx >= doorX-1 && wx <= doorX+2) continue;
+      wallItems.push({key: rnd()<0.5 ? 'clock' : 'frame', x:wx, y:1});
+    }
+
+    var sparkles = [], sparkN = 5 + Math.floor(rnd()*4);
+    for(var s=0;s<sparkN;s++){
+      for(var sa=0;sa<60;sa++){
+        var sx = Math.floor(rnd()*COLS);
+        var sy = WALL_ROWS + Math.floor(rnd()*(ROWS-WALL_ROWS));
+        var sk = sx+','+sy;
+        if(blocked.has(sk)) continue;
+        if(Math.abs(sx-SPX)<=1 && Math.abs(sy-SPY)<=1) continue;
+        var dup = false;
+        for(var d=0;d<sparkles.length;d++) if(sparkles[d].x===sx && sparkles[d].y===sy){ dup=true; break; }
+        if(dup) continue;
+        sparkles.push({x:sx,y:sy});
+        break;
+      }
+    }
+
+    return {theme:theme, doorX:doorX, furn:furn, wallItems:wallItems,
+            sparkles:sparkles, blocked:blocked, tileMap:tileMap, room:roomNo};
+  }
+
+  /* ---------------- drawing primitives ---------------- */
+  function rect(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x|0,y|0,w|0,h|0); }
+
+  function drawRug(g, f, th){
+    var X=f.x*TILE, Y=f.y*TILE;
+    rect(g,X+1,Y+1,30,30,th.accent2);
+    rect(g,X+2,Y+2,28,28,th.accent);
+    rect(g,X+5,Y+5,22,22,th.accent2);
+    rect(g,X+6,Y+6,20,20,th.accent);
+    for(var i=0;i<20;i+=4){
+      rect(g,X+8+i,Y+8,2,2,th.accent2);
+      rect(g,X+8,Y+8+i,2,2,th.accent2);
+      rect(g,X+24-i,Y+22,2,2,th.accent2);
+      rect(g,X+22,Y+24-i,2,2,th.accent2);
+    }
+  }
+
+  function drawFurn(g, f, th){
+    var X=f.x*TILE, Y=f.y*TILE;
+    switch(f.key){
+      case 'bed':
+        rect(g,X+1,Y+3,30,28,'#5b3b25');
+        rect(g,X+2,Y+4,28,26,'#efe3c8');
+        rect(g,X+3,Y+5,26,9,'#ffffff');
+        rect(g,X+3,Y+9,26,2,'#e2d9c4');
+        rect(g,X+2,Y+15,28,15,'#c15b6b');
+        rect(g,X+2,Y+15,28,2,'#e0808f');
+        for(var i=0;i<28;i+=5) rect(g,X+3+i,Y+17,1,12,'#a94c5b');
+        break;
+      case 'desk':
+        rect(g,X+1,Y+4,30,8,'#7a4f32');
+        rect(g,X+1,Y+4,30,2,'#a9713f');
+        rect(g,X+2,Y+12,3,4,'#5a3822'); rect(g,X+27,Y+12,3,4,'#5a3822');
+        rect(g,X+5,Y+2,7,2,'#3b7fd4');
+        rect(g,X+18,Y+2,2,2,'#ffd05e');
+        rect(g,X+21,Y+2,3,1,'#e2e2e8');
+        break;
+      case 'shelf':
+        rect(g,X+1,Y+1,30,14,'#5a3822');
+        rect(g,X+2,Y+2,28,12,'#2a1a14');
+        var cols=['#c15b6b','#4f8fc9','#8fbf6a','#e0b34f','#b48ce0','#e08f4f','#7fe0b0'];
+        for(var b=0;b<7;b++) rect(g,X+3+b*4,Y+3,3,5,cols[b%7]);
+        for(var b2=0;b2<7;b2++) rect(g,X+3+b2*4,Y+9,3,4,cols[(b2+3)%7]);
+        break;
+      case 'drawer':
+        rect(g,X+1,Y+3,14,12,'#7a4f32');
+        rect(g,X+2,Y+4,12,4,'#a9713f');
+        rect(g,X+2,Y+9,12,4,'#a9713f');
+        rect(g,X+7,Y+5,2,2,'#3b2a20'); rect(g,X+7,Y+10,2,2,'#3b2a20');
+        break;
+      case 'wardrobe':
+        rect(g,X+1,Y+1,14,30,'#5a3822');
+        rect(g,X+2,Y+2,12,28,'#8a5a38');
+        rect(g,X+8,Y+2,1,28,'#5a3822');
+        rect(g,X+4,Y+15,2,4,'#ffd05e'); rect(g,X+10,Y+15,2,4,'#ffd05e');
+        break;
+      case 'plant':
+        rect(g,X+4,Y+11,8,4,'#a4653f');
+        rect(g,X+3,Y+10,10,2,'#c07d4e');
+        rect(g,X+7,Y+3,2,8,'#3f7a45');
+        rect(g,X+3,Y+6,4,3,'#4f9a55');
+        rect(g,X+9,Y+5,4,3,'#4f9a55');
+        rect(g,X+5,Y+2,3,3,'#5cb063');
+        rect(g,X+9,Y+2,2,2,'#5cb063');
+        break;
+      case 'box':
+        rect(g,X+1,Y+5,14,10,'#9c6b3f');
+        rect(g,X+1,Y+5,14,3,'#c08d55');
+        rect(g,X+7,Y+5,2,10,'#e8c49a');
+        rect(g,X+2,Y+9,12,1,'#6f4a28');
+        rect(g,X+11,Y+7,2,2,'#ffd05e');
+        break;
+      case 'chair':
+        rect(g,X+3,Y+2,10,3,'#5a3822');
+        rect(g,X+2,Y+5,12,7,'#8a5a38');
+        rect(g,X+2,Y+5,12,2,'#a9713f');
+        rect(g,X+3,Y+12,2,3,'#5a3822'); rect(g,X+11,Y+12,2,3,'#5a3822');
+        break;
+      case 'tv':
+        rect(g,X+1,Y+3,14,10,'#2f2f3a');
+        rect(g,X+2,Y+4,12,7,'#5f8fb0');
+        rect(g,X+2,Y+4,12,2,'#9dc7e0');
+        rect(g,X+4,Y+1,1,3,'#8a8a96'); rect(g,X+10,Y+1,1,3,'#8a8a96');
+        rect(g,X+6,Y+12,4,2,'#2f2f3a');
+        break;
+      case 'stack':
+        rect(g,X+2,Y+9,12,4,'#c15b6b');
+        rect(g,X+3,Y+6,10,3,'#4f8fc9');
+        rect(g,X+2,Y+3,11,3,'#e0b34f');
+        rect(g,X+4,Y+2,2,1,'#fff3c4');
+        break;
+      case 'laundry':
+        rect(g,X+2,Y+8,12,6,'#8a7fb0');
+        rect(g,X+3,Y+5,9,4,'#a99ecd');
+        rect(g,X+5,Y+3,6,3,'#c1b7e0');
+        rect(g,X+4,Y+9,3,2,'#6f6590');
+        break;
+      default:
+        rect(g,X+2,Y+2,12,12,'#7a6a8a');
+    }
+  }
+
+  function drawWallItem(g, w, th){
+    var X=w.x*TILE, Y=w.y*TILE;
+    if(w.key==='clock'){
+      rect(g,X+3,Y+2,10,10,'#e8d9b8');
+      rect(g,X+4,Y+3,8,8,'#fff8e6');
+      rect(g,X+7,Y+4,2,3,'#3b2a20');
+      rect(g,X+8,Y+6,3,1,'#3b2a20');
+      rect(g,X+7,Y+3,1,1,'#c15b6b');
+    } else {
+      rect(g,X+2,Y+2,12,12,'#8a5a38');
+      rect(g,X+3,Y+3,10,10,'#7fa8c9');
+      rect(g,X+4,Y+8,8,4,'#7fbf8a');
+      rect(g,X+5,Y+5,2,2,'#fff3c4');
+    }
+  }
+
+  function drawDoor(g, doorX){
+    var X = doorX*TILE;
+    rect(g,X-1,0,2,34,'#211528');
+    rect(g,X+31,0,2,34,'#211528');
+    rect(g,X,0,32,2,'#211528');
+    rect(g,X+1,2,30,30,'#3a2540');
+    rect(g,X+2,3,28,28,'#4a3155');
+    rect(g,X+2,3,28,3,'#5f4169');
+    rect(g,X+5,7,22,1,'#3a2540');
+    rect(g,X+5,24,22,1,'#3a2540');
+    rect(g,X+25,16,2,2,'#ffd05e');
+    rect(g,X+3,30,26,2,'#7a5f3a');
+  }
+
+  /* ---------------- player sprites ---------------- */
+  var PLAYER_PAL = {o:'#241a2e', h:'#3b2a20', s:'#f4c99e', e:'#241a2e', b:'#4b7fd4', p:'#2f3b5c', w:'#20202a'};
+  var SRC = {
+    down: [[
+      '....oooo....','...ohhhho...','..ohhhhhho..','..ohssssho..','..ohseseho..','..ohssssho..',
+      '...osssso...','..obbbbbbo..','.osbbbbbbso.','.osbbbbbbso.','..obbbbbbo..','..oppppppo..',
+      '..opp..ppo..','..oww..wwo..'
+    ],[
+      '....oooo....','...ohhhho...','..ohhhhhho..','..ohssssho..','..ohseseho..','..ohssssho..',
+      '...osssso...','..obbbbbbo..','.osbbbbbbso.','.osbbbbbbso.','..obbbbbbo..','..oppppppo..',
+      '...oppppo...','..oww..wwo..'
+    ]],
+    up: [[
+      '....oooo....','...ohhhho...','..ohhhhhho..','..ohhhhhho..','..ohhhhhho..','..ohhhhhho..',
+      '...ohhhho...','..obbbbbbo..','.osbbbbbbso.','.osbbbbbbso.','..obbbbbbo..','..oppppppo..',
+      '..opp..ppo..','..oww..wwo..'
+    ],[
+      '....oooo....','...ohhhho...','..ohhhhhho..','..ohhhhhho..','..ohhhhhho..','..ohhhhhho..',
+      '...ohhhho...','..obbbbbbo..','.osbbbbbbso.','.osbbbbbbso.','..obbbbbbo..','..oppppppo..',
+      '...oppppo...','..oww..wwo..'
+    ]],
+    side: [[
+      '....oooo....','...ohhhho...','..ohhhhhho..','..ohssssso..','..ohsesso...','..ohsssso...',
+      '...osssso...','...obbbbo...','..obbbbbso..','..obbbbbso..','...obbbbo...','...oppppo...',
+      '..opp.ppo...','..oww..wwo..'
+    ],[
+      '....oooo....','...ohhhho...','..ohhhhhho..','..ohssssso..','..ohsesso...','..ohsssso...',
+      '...osssso...','...obbbbo...','..obbbbbso..','..obbbbbso..','...obbbbo...','...oppppo...',
+      '...oppppo...','..oww..wwo..'
+    ]]
+  };
+  var SPR = {};
+  function spriteCanvas(rows, pal, flip){
+    var c = document.createElement('canvas');
+    c.width = 12; c.height = 14;
+    var g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    if(flip){ g.translate(12,0); g.scale(-1,1); }
+    for(var y=0;y<rows.length;y++){
+      var row = rows[y];
+      for(var x=0;x<row.length;x++){
+        var ch = row.charAt(x);
+        var col = pal[ch];
+        if(!col) continue;
+        g.fillStyle = col;
+        g.fillRect(x,y,1,1);
+      }
+    }
+    return c;
+  }
+  (function buildSprites(){
+    SPR.down = SRC.down.map(function(rows){ return spriteCanvas(rows, PLAYER_PAL, false); });
+    SPR.up = SRC.up.map(function(rows){ return spriteCanvas(rows, PLAYER_PAL, false); });
+    SPR.right = SRC.side.map(function(rows){ return spriteCanvas(rows, PLAYER_PAL, false); });
+    SPR.left = SRC.side.map(function(rows){ return spriteCanvas(rows, PLAYER_PAL, true); });
+  })();
+
+  /* =========================================================
+     state
+  ========================================================= */
+  var S = {
+    seed: 1234, room: 1, px: 7, py: 8, dir: 'down',
+    inv: [], held: null, rs: {s:[], f:{}}, used: {},
+    stats: {found:0, searched:0, rooms:1}, sound: true
+  };
+  var R = null;
+  var roomCanvas = null;
+  var running = false;
+
+  function save(){
+    lsSet(K_SAVE, JSON.stringify({
+      v:1, seed:S.seed, room:S.room, px:S.px, py:S.py, dir:S.dir,
+      inv:S.inv, held:S.held, rs:S.rs, used:S.used, stats:S.stats, sound:S.sound
+    }));
+  }
+  function loadSave(){
+    var raw = lsGet(K_SAVE);
+    if(!raw) return null;
+    try{ var o = JSON.parse(raw); if(o && o.v===1) return o; }catch(e){}
+    return null;
+  }
+  function applySave(o){
+    S.seed = o.seed >>> 0;
+    S.room = o.room || 1;
+    S.px = (typeof o.px === 'number') ? o.px : 7;
+    S.py = (typeof o.py === 'number') ? o.py : 8;
+    S.dir = o.dir || 'down';
+    S.inv = Array.isArray(o.inv) ? o.inv.filter(function(id){ return id>=1 && id<=9999; }) : [];
+    S.held = (typeof o.held === 'number' && o.held>=1) ? o.held : null;
+    S.rs = (o.rs && Array.isArray(o.rs.s)) ? o.rs : {s:[], f:{}};
+    S.used = o.used || {};
+    S.stats = o.stats || {found:0, searched:0, rooms:1};
+    S.sound = (o.sound === undefined) ? true : !!o.sound;
+  }
+
+  /* =========================================================
+     audio (optional)
+  ========================================================= */
+  var actx = null;
+  function beep(freq, dur, type){
+    if(!S.sound) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try{
+      if(!actx) actx = new AC();
+      if(actx.state === 'suspended' && actx.resume) actx.resume();
+      var o = actx.createOscillator(), ga = actx.createGain();
+      o.type = type || 'square';
+      o.frequency.value = freq;
+      ga.gain.value = 0.045;
+      o.connect(ga); ga.connect(actx.destination);
+      var t = actx.currentTime;
+      o.start(t);
+      ga.gain.exponentialRampToValueAtTime(0.0001, t + (dur||0.08));
+      o.stop(t + (dur||0.08) + 0.01);
+    }catch(e){}
+  }
+
+  /* =========================================================
+     DOM refs
+  ========================================================= */
+  var screenTitle = $('#screen-title');
+  var screenGame = $('#screen-game');
+  var cv = $('#game');
+  var ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  var roomLabel = $('#room-label');
+  var rateLabel = $('#rate-label');
+  var rateBar = $('#rate-bar');
+  var heldLabel = $('#held-label');
+  var dialogEl = $('#dialog');
+  var dialogText = $('#dialog-text');
+  var dialogNext = $('#dialog-next');
+  var lootLayer = $('#loot-layer');
+  var modalRoot = $('#modal-root');
+  var modalEl = $('#modal');
+  var modalTitle = $('#modal-title');
+  var modalBody = $('#modal-body');
+  var modalClose = $('#modal-close');
+  var titleStat = $('#title-stat');
+
+  /* =========================================================
+     dialogue
+  ========================================================= */
+  var typingTimer = null;
+  function say(text, opts){
+    opts = opts || {};
+    dialogEl.className = 'dialog show' + (opts.r !== undefined ? ' r'+opts.r : '') + (opts.cls ? ' '+opts.cls : '');
+    dialogText.textContent = '';
+    dialogNext.classList.remove('on');
+    if(typingTimer){ clearInterval(typingTimer); typingTimer = null; }
+    var i = 0, speed = opts.fast ? 4 : 13;
+    typingTimer = setInterval(function(){
+      i += 2;
+      if(i >= text.length){
+        dialogText.textContent = text;
+        clearInterval(typingTimer); typingTimer = null;
+        dialogNext.classList.add('on');
+      } else {
+        dialogText.textContent = text.slice(0, i);
+      }
+    }, speed);
+  }
+  dialogEl.addEventListener('click', function(){
+    if(typingTimer){
+      clearInterval(typingTimer); typingTimer = null;
+      dialogText.textContent = dialogEl.dataset.full || dialogText.textContent;
+    }
+  });
+  var _say = say;
+  say = function(text, opts){
+    dialogEl.dataset.full = text;
+    _say(text, opts);
+  };
+
+  /* =========================================================
+     modal stack
+  ========================================================= */
+  var views = [];
+  function showModal(title, bodyEl, opts){
+    opts = opts || {};
+    modalTitle.textContent = title;
+    modalBody.replaceChildren(bodyEl);
+    modalBody.scrollTop = 0;
+    modalEl.className = 'modal' + (opts.tall ? ' tall' : '');
+    modalRoot.hidden = false;
+    modalClose.hidden = (opts.closable === false);
+  }
+  function hideModal(){
+    modalRoot.hidden = true;
+    modalBody.replaceChildren();
+    views.length = 0;
+  }
+  function openView(fn){
+    views.push(fn);
+    fn();
+  }
+  function backView(){
+    views.pop();
+    if(views.length) views[views.length-1]();
+    else hideModal();
+  }
+  function closeAll(){
+    hideModal();
+  }
+  modalClose.addEventListener('click', backView);
+  modalRoot.addEventListener('click', function(e){
+    if(e.target === modalRoot) backView();
+  });
+
+  /* =========================================================
+     HUD
+  ========================================================= */
+  function updateHud(){
+    if(R) roomLabel.textContent = S.room + '번 방 · ' + R.theme.name;
+    rateLabel.textContent = fmt(COLLECTED.size) + ' / 9,999';
+    var pct = COLLECTED.size / 9999 * 100;
+    rateBar.style.width = Math.max(pct, 0.4) + '%';
+    if(S.held && ITEMS[S.held-1]){
+      heldLabel.textContent = '든 것: #' + pad4(S.held) + ' ' + ITEMS[S.held-1].name;
+    } else {
+      heldLabel.textContent = '손에 든 것 없음';
+    }
+    titleStat.innerHTML = '';
+    titleStat.appendChild(document.createTextNode('도감 '));
+    var b = el('b', null, fmt(COLLECTED.size));
+    titleStat.appendChild(b);
+    titleStat.appendChild(document.createTextNode(' / 9,999'));
+  }
+
+  /* =========================================================
+     room build & static render
+  ========================================================= */
+  function renderRoomStatic(){
+    var c = document.createElement('canvas');
+    c.width = CW; c.height = CH;
+    var g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    var th = R.theme;
+
+    for(var y=0;y<WALL_ROWS;y++){
+      for(var x=0;x<COLS;x++){
+        R2(g, x*TILE, y*TILE, TILE, TILE, y===0 ? th.wall : th.wallLight);
+      }
+    }
+    g.globalAlpha = 0.22;
+    for(var sx=0; sx<COLS; sx+=2) R2(g, sx*TILE+3, 0, 2, WALL_ROWS*TILE, th.wallStripe);
+    g.globalAlpha = 1;
+    R2(g, 0, WALL_ROWS*TILE-4, CW, 4, th.wallDark);
+    R2(g, 0, WALL_ROWS*TILE-1, CW, 1, th.floorDark);
+
+    for(var fy=WALL_ROWS; fy<ROWS; fy++){
+      for(var fx=0; fx<COLS; fx++){
+        var alt = ((fx+fy) & 1) === 0;
+        R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? th.floor : th.floor2);
+        g.globalAlpha = 0.5;
+        R2(g, fx*TILE+2, fy*TILE+7, 5, 1, th.floorLine);
+        R2(g, fx*TILE+9, fy*TILE+12, 4, 1, th.floorLine);
+        g.globalAlpha = 1;
+      }
+    }
+    g.globalAlpha = 0.14;
+    for(var ly=WALL_ROWS; ly<ROWS; ly++) R2(g, 0, ly*TILE, CW, 1, '#000000');
+    g.globalAlpha = 1;
+
+    for(var i=0;i<R.furn.length;i++) if(R.furn[i].key === 'rug') drawRug(g, R.furn[i], th);
+    drawDoor(g, R.doorX);
+    for(var w=0; w<R.wallItems.length; w++) drawWallItem(g, R.wallItems[w], th);
+    for(var f=0; f<R.furn.length; f++) if(R.furn[f].key !== 'rug') drawFurn(g, R.furn[f], th);
+
+    roomCanvas = c;
+  }
+  function R2(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x|0,y|0,w|0,h|0); }
+
+  function spawnPoint(){
+    var cands = [[7,8],[6,8],[8,8],[7,9],[6,9],[8,9],[7,7],[5,8],[9,8],[7,6],[4,8],[10,8],[3,8],[11,8]];
+    for(var i=0;i<cands.length;i++){
+      var x=cands[i][0], y=cands[i][1];
+      if(!R.blocked.has(x+','+y)) return {x:x, y:y};
+    }
+    for(var yy2=ROWS-1; yy2>=WALL_ROWS; yy2--){
+      for(var xx=0; xx<COLS; xx++){
+        if(!R.blocked.has(xx+','+yy2)) return {x:xx, y:yy2};
+      }
+    }
+    return {x:7, y:8};
+  }
+
+  function buildRoom(keepPos){
+    R = genRoom(S.seed, S.room);
+    if(!keepPos || S.py < WALL_ROWS || S.px < 0 || S.px >= COLS || S.py >= ROWS || R.blocked.has(S.px+','+S.py)){
+      var sp = spawnPoint();
+      S.px = sp.x; S.py = sp.y; S.dir = 'up';
+    }
+    S.mv = null;
+    renderRoomStatic();
+  }
+
+  /* =========================================================
+     render loop
+  ========================================================= */
+  function playerPos(ts){
+    if(!S.mv) return {x:S.px, y:S.py};
+    var t = clamp((ts - S.mv.t0) / S.mv.dur, 0, 1);
+    var e = t*t*(3-2*t);
+    return {x: lerp(S.mv.fx, S.mv.tx, e), y: lerp(S.mv.fy, S.mv.ty, e)};
+  }
+
+  function drawSparkles(g, ts){
+    for(var i=0;i<R.sparkles.length;i++){
+      if(S.rs.s.indexOf(i) >= 0) continue;
+      var sp = R.sparkles[i];
+      var cx = sp.x*TILE + 8, cy = sp.y*TILE + 8;
+      var ph = (Math.floor(ts/230) + i) % 4;
+      g.globalAlpha = 0.75;
+      if(ph === 2){
+        g.fillStyle = '#ffd05e';
+        g.fillRect(cx-2, cy-2, 4, 4);
+        g.fillStyle = '#fff6c2';
+        g.fillRect(cx-1, cy-1, 2, 2);
+      } else if(ph === 1 || ph === 3){
+        g.fillStyle = '#ffd05e';
+        g.fillRect(cx-3, cy, 7, 1);
+        g.fillRect(cx, cy-3, 1, 7);
+        g.fillStyle = '#fff6c2';
+        g.fillRect(cx-1, cy-1, 2, 2);
+      } else {
+        g.fillStyle = '#fff6c2';
+        g.fillRect(cx-1, cy-1, 2, 2);
+      }
+      g.globalAlpha = 1;
+    }
+  }
+
+  function drawPlayer(g, ts){
+    var p = playerPos(ts);
+    var px = Math.round(p.x*TILE) + 2;
+    var py = Math.round(p.y*TILE) + 1;
+    g.globalAlpha = 0.3;
+    g.fillStyle = '#120a14';
+    g.fillRect(px+2, py+13, 8, 2);
+    g.globalAlpha = 1;
+    var set = SPR[S.dir] || SPR.down;
+    var f = S.mv ? (Math.floor(ts/105) % 2) : 0;
+    g.drawImage(set[f], px, py);
+  }
+
+  function drawDoorHint(g, ts){
+    if(S.mv) return;
+    if(S.py !== WALL_ROWS) return;
+    if(S.px !== R.doorX && S.px !== R.doorX+1) return;
+    var bx = (R.doorX+1)*TILE, by = WALL_ROWS*TILE + 2;
+    g.globalAlpha = 0.45 + 0.45*Math.abs(Math.sin(ts/380));
+    g.fillStyle = '#ffd05e';
+    g.fillRect(bx-5, by+7, 10, 2);
+    g.fillRect(bx-3, by+5, 6, 2);
+    g.fillRect(bx-1, by+3, 2, 2);
+    g.globalAlpha = 1;
+  }
+
+  function draw(ts){
+    if(!roomCanvas) return;
+    ctx.clearRect(0,0,CW,CH);
+    ctx.drawImage(roomCanvas, 0, 0);
+    drawSparkles(ctx, ts);
+    drawPlayer(ctx, ts);
+    drawDoorHint(ctx, ts);
+  }
+
+  function loop(){
+    if(!running) return;
+    var ts = performance.now();
+    if(S.mv && ts - S.mv.t0 >= S.mv.dur){
+      var tx = S.mv.tx, ty = S.mv.ty;
+      S.mv = null;
+      onArrive(tx, ty);
+    }
+    draw(ts);
+    requestAnimationFrame(loop);
+  }
+
+  /* =========================================================
+     movement & interaction
+  ========================================================= */
+  var DIRV = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
+  var hintedTiles = {};
+
+  function inDoor(x){ return x === R.doorX || x === R.doorX+1; }
+  function solidAt(x,y){
+    if(x<0 || y<WALL_ROWS || x>=COLS || y>=ROWS) return true;
+    return R.blocked.has(x+','+y);
+  }
+
+  function moveDir(dir){
+    if(modalRoot.hidden === false) return;
+    if(!running) return;
+    var d = DIRV[dir];
+    if(!d) return;
+    var prevDir = S.dir;
+    S.dir = dir;
+    if(S.mv) return;
+    var nx = S.px + d[0], ny = S.py + d[1];
+
+    if(dir === 'up' && S.py === WALL_ROWS && inDoor(S.px)){
+      nextRoom();
+      return;
+    }
+    if(solidAt(nx, ny)){
+      if(prevDir !== dir){ /* just turn */ }
+      return;
+    }
+    S.mv = {fx:S.px, fy:S.py, tx:nx, ty:ny, t0:performance.now(), dur:110};
+    S.px = nx; S.py = ny;
+  }
+
+  function onArrive(x,y){
+    var idx = sparkleIndexAt(x,y);
+    if(idx >= 0){
+      var key = x+','+y;
+      if(!hintedTiles[key]){
+        hintedTiles[key] = 1;
+        say('발밑에서 뭔가 반짝인다. [줍기]로 뒤져 보자.', {fast:true});
+      }
+    }
+  }
+
+  function sparkleIndexAt(x,y){
+    for(var i=0;i<R.sparkles.length;i++){
+      if(R.sparkles[i].x===x && R.sparkles[i].y===y) return (S.rs.s.indexOf(i)>=0) ? -1 : i;
+    }
+    return -1;
+  }
+  function furnAt(x,y){ return R.tileMap.get(x+','+y) || null; }
+  function furnFacing(){
+    var d = DIRV[S.dir];
+    return furnAt(S.px + d[0], S.py + d[1]);
+  }
+
+  var MISS = [
+    '먼지만 풀풀 날린다...',
+    '손끝이 까매졌다.',
+    '빈 상자였다. 뚜껑만 두 번 열었다.',
+    '먼지 속에서 먼지가 나왔다.',
+    '아무것도 없다. 방이 조용하다.',
+    '작은 거미가 인사를 하고 사라졌다.',
+    '찾던 게 아닌 것만 잔뜩 나왔다.',
+    '손에 남은 건 먼지와 약간의 후회.'
+  ];
+  var SEARCH_NONE = [
+    '더는 아무것도 안 나온다.',
+    '이미 세 번 뒤졌다. 이제 그만하자.',
+    '여긴 다 털었다. 다음 방으로 가자.',
+    '손이 아프다. 여긴 끝.'
+  ];
+
+  function doPick(){
+    if(!running) return;
+    if(S.mv) return;
+    if(R === null) return;
+
+    var idx = sparkleIndexAt(S.px, S.py);
+    if(idx >= 0){ searchSparkle(idx); return; }
+
+    var f = furnFacing();
+    if(f){ searchFurn(f); return; }
+
+    if(S.dir === 'up' && S.py === WALL_ROWS && inDoor(S.px)){ nextRoom(); return; }
+
+    var d = DIRV[S.dir];
+    var idx2 = sparkleIndexAt(S.px + d[0], S.py + d[1]);
+    if(idx2 >= 0){
+      say('바로 앞에서 반짝인다. 그 칸으로 걸어가서 [줍기].', {fast:true});
+      return;
+    }
+    if(furnFacing() === null && S.py === WALL_ROWS && inDoor(S.px)){
+      nextRoom(); return;
+    }
+    say(pick([
+      '여기엔 아무것도 없다. 방을 한 바퀴 돌아보자.',
+      '허공을 뒤졌다. 손에 바람만 남았다.',
+      '반짝이는 곳이나 가구 앞에서 [줍기]를 눌러 보자.',
+      '바닥이 반짝이면 그 위에 서서 [줍기].'
+    ]), {fast:true});
+  }
+
+  function searchSparkle(idx){
+    S.rs.s.push(idx);
+    S.stats.searched++;
+    if(Math.random() < 0.24){
+      save();
+      beep(180, 0.07, 'triangle');
+      say(pick(MISS));
+      return;
+    }
+    var it = rollItem();
+    grant(it);
+  }
+
+  function searchFurn(f){
+    var key = String(f.i);
+    var n = S.rs.f[key] || 0;
+    if(n >= 3){
+      say(pick(SEARCH_NONE), {fast:true});
+      return;
+    }
+    S.rs.f[key] = n + 1;
+    S.stats.searched++;
+    var name = f.name || FURN_NAME[f.key] || '가구';
+    var open = '“' + josa(name, '을/를') + ' 뒤적인다...”';
+    if(Math.random() < (f.key === 'box' ? 0.12 : 0.2)){
+      save();
+      beep(180, 0.07, 'triangle');
+      say(open + '\n' + pick(MISS));
+      return;
+    }
+    var it = rollItem();
+    say(open, {fast:true});
+    setTimeout(function(){ grant(it); }, 260);
+  }
+
+  function rollItem(){
+    var rar = rollRarity();
+    var poolIds = POOL[rar];
+    if(!poolIds.length){ rar = 0; poolIds = POOL[0]; }
+    var id = poolIds[Math.floor(Math.random()*poolIds.length)];
+    return ITEMS[id-1];
+  }
+
+  function grant(it){
+    var isNew = !COLLECTED.has(it.id);
+    S.stats.found++;
+    if(isNew){
+      var stamp = new Date().toISOString();
+      COLLECTED.set(it.id, stamp);
+      lsSet(K_COL + it.id, stamp);
+    }
+    S.inv.push(it.id);
+    if(S.inv.length > 240) S.inv.shift();
+    S.held = it.id;
+    save();
+    updateHud();
+    showLoot(it, isNew);
+    beep(520 + it.rarity*140, 0.08, 'square');
+    if(it.rarity >= 2) setTimeout(function(){ beep(760 + it.rarity*120, 0.1, 'square'); }, 90);
+    say('#' + pad4(it.id) + ' ' + josa(it.name, '을/를') + ' 주웠다!' + (isNew ? '  (도감 신규!)' : '  (이미 가진 물건)'), {r: it.rarity});
+  }
+
+  function showLoot(it, isNew){
+    var box = el('div', 'loot r' + it.rarity);
+    box.appendChild(iconCanvas(it, 40));
+    var t = el('div', 'loottext');
+    t.appendChild(el('span', 'lootid', '#' + pad4(it.id)));
+    t.appendChild(el('span', 'lootname', it.name));
+    t.appendChild(el('span', 'lootrar', RARITY[it.rarity].label + (isNew ? ' · NEW' : '')));
+    box.appendChild(t);
+    lootLayer.appendChild(box);
+    setTimeout(function(){ if(box.parentNode) box.parentNode.removeChild(box); }, 1750);
+  }
+
+  function nextRoom(){
+    S.room++;
+    S.stats.rooms++;
+    S.rs = {s:[], f:{}};
+    hintedTiles = {};
+    S.held = S.held;
+    R = genRoom(S.seed, S.room);
+    var sp = spawnPoint();
+    S.px = sp.x; S.py = sp.y; S.dir = 'up'; S.mv = null;
+    renderRoomStatic();
+    save();
+    updateHud();
+    beep(300, 0.09, 'triangle');
+    say(S.room + '번 방 · ' + R.theme.name + '\n' + R.theme.line, {cls:'room'});
+  }
+
+  /* =========================================================
+     use / discard
+  ========================================================= */
+  var EFFECTS = {
+    photo: ['사진을 꺼내 흔들어 본다. 먼지가 반짝이며 내려앉는다.','사진을 세워 두었다. 방이 조금 밝아진 것 같다.'],
+    card: ['카드를 손가락으로 튕겼다. 딱, 소리가 방에 울린다.','카드를 세워 두었다. 왠지 아껴야 할 것 같다.'],
+    ring: ['손가락에 끼워 봤다. 딱 맞는 게 조금 무섭다.','반지를 창빛에 비춰 본다. 어디서 잃어버렸더라.'],
+    coin: ['동전을 손바닥에 올리고 던졌다. 앞면이다. 좋은 일이 생길지도.','동전을 튕겼다. 굴러가서 어디론가 사라졌다. 다시는 못 볼 것 같다.'],
+    stationery: ['딱, 소리를 내며 뚜껑을 열었다 닫았다. 그게 전부인데 기분이 좋다.','한 줄 적어 본다. 글씨가 예전이랑 똑같다.'],
+    key: ['열쇠를 돌려 본다. 어디에도 맞지 않는데 손맛은 좋다.','자물쇠를 채웠다 풀었다. 세 번 반복했다.'],
+    bottle: ['병을 흔들었다. 안에서 아주 작은 소리가 난다.','병을 창가에 세워 두었다. 빛이 예쁘게 통과한다.'],
+    star: ['손바닥에 올리자 희미하게 빛난다. 아마 기분 탓이다.','별을 공중에 던졌다. 떨어지기 전에 한 번 반짝였다.'],
+    heart: ['리본을 손목에 묶어 봤다. 조금 세게 묶였다.','편지를 펼쳤다 접었다. 읽지는 않았다.'],
+    book: ['한 장을 넘겼다. 거기 멈춰 있던 시간이 조금 움직였다.','책을 덮고 표지를 쓰다듬었다.'],
+    paper: ['종이를 반으로 접었다. 접힌 자리가 아프다.','쪽지를 읽는다. "내일 보자"라고만 적혀 있다. 내일은 이미 지났다.'],
+    gadget: ['전원을 눌렀다. 아무 일도 안 일어났다. 그래도 반가웠다.','이어폰을 귀에 꽂았다. 소리는 안 나온다. 조용해서 좋다.'],
+    toy: ['한 번 굴렸다. 벽에 부딪히고 돌아왔다.','손에 쥐고 흔들었다. 소리가 난다.'],
+    cloth: ['코에 대고 냄새를 맡았다. 세제 냄새가 났다.','목에 둘렀다. 따뜻하다.'],
+    flower: ['말린 꽃잎을 하나 떼어 봤다. 아직 향이 남아 있다.','꽃을 책 사이에 끼웠다. 다음에 또 찾을 수 있게.'],
+    gem: ['빛에 비춰 봤다. 방금 전보다 조금 더 반짝이는 것 같다.','손안에서 굴렸다. 시원하다.']
+  };
+  var LEGEND_LEAD = [
+    '전설의 보물을 손에 쥐었다. 방이 잠깐 조용해진다.',
+    '이건 그냥 쓰면 안 될 것 같지만, 써 봤다.',
+    '9,999개 중 하나. 그것도 이런 걸 쓰다니.'
+  ];
+
+  function useHeld(){
+    if(!running) return;
+    if(!S.held || !ITEMS[S.held-1]){
+      say('손에 든 게 없다. [아이템 박스]에서 골라 보자.', {fast:true});
+      openBox();
+      return;
+    }
+    useItem(ITEMS[S.held-1]);
+  }
+
+  function useItem(it){
+    var poolE = EFFECTS[it.cat] || EFFECTS.gem;
+    var msg = pick(poolE);
+    if(it.rarity === 3) msg = pick(LEGEND_LEAD) + '\n' + msg;
+    S.used[it.id] = (S.used[it.id] || 0) + 1;
+    var n = S.used[it.id];
+    save();
+    beep(420, 0.06, 'triangle');
+    say('[' + it.name + '] ' + msg + '\n— ' + RARITY[it.rarity].label + ' · ' + n + '번째 사용', {r: it.rarity});
+  }
+
+  function discardItem(it){
+    var i = S.inv.lastIndexOf(it.id);
+    if(i < 0) return;
+    S.inv.splice(i, 1);
+    if(S.held === it.id && S.inv.indexOf(it.id) < 0) S.held = null;
+    save();
+    updateHud();
+    say('[' + it.name + '] 버렸다. 도감 기록은 그대로 남아 있다.', {fast:true});
+  }
+
+  /* =========================================================
+     views : help / book / box / item / menu / confirm
+  ========================================================= */
+  var KEY = function(t){
+    var s = el('span', 'keycap', t);
+    return s;
+  };
+  function line(){
+    var p = el('p');
+    return p;
+  }
+
+  function openHelp(){
+    openView(function(){
+      var w = el('div', 'help');
+      var intro = el('p', 'muted', '먼지 쌓인 방을 돌아다니며 쓸데없는 보물 9,999개를 모으는 게임. 문을 나가면 매번 다른 방이 나온다.');
+      w.appendChild(intro);
+
+      w.appendChild(el('h3', null, '조작'));
+      var ul = el('ul');
+      [['방향키 / WASD : 걷기'],['줍기 : Space · Z (또는 아래 [줍기])'],['쓰기 : X'],['아이템 박스 : I'],['Esc : 창 닫기']].forEach(function(t){
+        var li = el('li');
+        li.appendChild(document.createTextNode(t[0]));
+        ul.appendChild(li);
+      });
+      w.appendChild(ul);
+
+      w.appendChild(el('h3', null, '이렇게 찾아요'));
+      var ul2 = el('ul');
+      ['방 바닥에서 반짝이는 칸 위에 서서 [줍기].',
+       '가구 앞에 서서 그쪽을 바라보고 [줍기] — 서랍·책장·옷장은 3번까지 뒤질 수 있어요.',
+       '문 앞(위쪽 벽)에서 위로 걸어가면 다음 방으로. 방이 바뀌면 배치도 새로 생겨요.',
+       '가끔은 먼지만 풀풀 날립니다. 그게 이 게임의 맛.'].forEach(function(t){
+        var li = el('li'); li.textContent = t; ul2.appendChild(li);
+      });
+      w.appendChild(ul2);
+
+      w.appendChild(el('h3', null, '희귀도'));
+      var ul3 = el('ul');
+      ['흔한 추억 — 흔하게 나옴',
+       '반가운 추억 — 가끔',
+       '희귀한 추억 — 드물게',
+       '전설의 보물 — 아주 드물게'].forEach(function(t){
+        var li = el('li'); li.textContent = t; ul3.appendChild(li);
+      });
+      w.appendChild(ul3);
+
+      w.appendChild(el('h3', null, '도감'));
+      w.appendChild(el('p', 'muted', '주운 물건은 자동으로 도감에 등록돼요. 도감은 저장되지만 아이템 박스는 새 게임에서 비워집니다.\n[쓰기]로 물건을 써도 사라지지 않아요. 편하게 써 보세요.'));
+      showModal('도움말', w);
+    });
+  }
+
+  var ALL_IDS = [];
+  for(var ai=1; ai<=9999; ai++) ALL_IDS.push(ai);
+
+  var bookState = {q:'', rar:-1, only:false, page:0};
+  function openBook(){
+    var state = bookState;
+    openView(function(){
+      var w = el('div', 'bookview');
+      var top = el('div');
+      var rate = el('div', 'bookrate');
+      rate.appendChild(document.createTextNode('수집률 '));
+      rate.appendChild(el('b', null, fmt(COLLECTED.size)));
+      rate.appendChild(document.createTextNode(' / 9,999 · ' + (COLLECTED.size/9999*100).toFixed(2) + '%'));
+      top.appendChild(rate);
+      var bar = el('div', 'bar');
+      var fill = el('div', 'barfill');
+      fill.style.width = Math.max(COLLECTED.size/9999*100, 0.4) + '%';
+      bar.appendChild(fill);
+      top.appendChild(bar);
+      w.appendChild(top);
+
+      var ctl = el('div', 'bookctl');
+      var search = el('input', 'search');
+      search.type = 'search';
+      search.placeholder = '이름 또는 번호 (#0421)';
+      search.value = state.q;
+      search.setAttribute('aria-label', '도감 검색');
+      ctl.appendChild(search);
+      var sel = el('select', 'sel');
+      sel.setAttribute('aria-label', '희귀도 필터');
+      [['-1','전체 희귀도'],['0','흔한 추억'],['1','반가운 추억'],['2','희귀한 추억'],['3','전설의 보물']].forEach(function(o){
+        var op = el('option', null, o[1]); op.value = o[0]; sel.appendChild(op);
+      });
+      sel.value = String(state.rar);
+      ctl.appendChild(sel);
+      var chkWrap = el('label', 'chk');
+      var chk = el('input'); chk.type = 'checkbox';
+      chk.checked = state.only;
+      chkWrap.appendChild(chk);
+      chkWrap.appendChild(el('span', null, '수집한 것만'));
+      ctl.appendChild(chkWrap);
+      w.appendChild(ctl);
+
+      var gridWrap = el('div', 'gridwrap');
+      var grid = el('div', 'grid');
+      gridWrap.appendChild(grid);
+      w.appendChild(gridWrap);
+      var pager = el('div', 'pager');
+      w.appendChild(pager);
+
+      var PER = 48;
+      var current = [];
+
+      function compute(){
+        var arr = ALL_IDS;
+        if(state.only) arr = Array.from(COLLECTED.keys()).sort(function(a,b){ return a-b; });
+        if(state.rar >= 0) arr = arr.filter(function(id){ return ITEMS[id-1].rarity === state.rar; });
+        if(state.q){
+          var q = state.q.toLowerCase();
+          var num = q.replace(/[^0-9]/g, '').replace(/^0+/, '');
+          var numOnly = /^#?[0-9]+$/.test(state.q.replace(/\s/g,''));
+          arr = arr.filter(function(id){
+            if(numOnly) return String(id) === num;
+            var it = ITEMS[id-1];
+            if(it.name.toLowerCase().indexOf(q) >= 0) return true;
+            if(num && String(id).indexOf(num) === 0) return true;
+            return false;
+          });
+        }
+        return arr;
+      }
+
+      function renderGrid(){
+        current = compute();
+        var pages = Math.max(1, Math.ceil(current.length/PER));
+        if(state.page >= pages) state.page = pages-1;
+        if(state.page < 0) state.page = 0;
+        var start = state.page*PER;
+        var slice = current.slice(start, start+PER);
+        // (state.page is normalized above)
+
+        grid.replaceChildren();
+        if(!slice.length){
+          var e = el('div', 'empty', state.only ? '아직 수집한 물건이 없어요.\n방을 뒤져서 첫 보물을 찾아보자.' : '검색 결과가 없어요.');
+          e.style.gridColumn = '1 / -1';
+          grid.appendChild(e);
+        }
+        for(var i=0;i<slice.length;i++){
+          var id = slice[i], it = ITEMS[id-1], has = COLLECTED.has(id);
+          var cell = el('button', 'cell' + (has ? ' has' : ' miss'));
+          cell.type = 'button';
+          cell.appendChild(iconCanvas(it, 40));
+          cell.appendChild(el('span', 'cellid', '#' + pad4(id)));
+          cell.appendChild(el('span', 'cellname', has ? it.name : '???'));
+          if(has){
+            cell.setAttribute('title', it.name);
+            (function(item){
+              cell.addEventListener('click', function(){ openItemView(item, 'book'); });
+            })(it);
+          } else {
+            cell.disabled = true;
+          }
+          grid.appendChild(cell);
+        }
+
+        pager.replaceChildren();
+        var prev = btn('◀ 이전', null, function(){ state.page--; renderGrid(); });
+        prev.disabled = state.page <= 0;
+        var next = btn('다음 ▶', null, function(){ state.page++; renderGrid(); });
+        next.disabled = state.page >= pages-1;
+        pager.appendChild(prev);
+        pager.appendChild(el('span', 'pinfo', (state.page+1) + ' / ' + pages + '  (' + fmt(current.length) + ')'));
+        pager.appendChild(next);
+        gridWrap.scrollTop = 0;
+      }
+
+      var tmr = null;
+      search.addEventListener('input', function(){
+        state.q = search.value.trim();
+        state.page = 0;
+        if(tmr) clearTimeout(tmr);
+        tmr = setTimeout(renderGrid, 160);
+      });
+      sel.addEventListener('change', function(){
+        state.rar = parseInt(sel.value, 10);
+        state.page = 0;
+        renderGrid();
+      });
+      chk.addEventListener('change', function(){
+        state.only = chk.checked;
+        state.page = 0;
+        renderGrid();
+      });
+
+      renderGrid();
+      showModal('컬렉션 도감', w, {tall:true});
+    });
+  }
+
+  function openBox(){
+    openView(function(){
+      var w = el('div');
+      if(!S.inv.length){
+        var e = el('div', 'empty', '아이템 박스가 비어 있다.\n방 바닥의 반짝이는 곳이나 가구 앞에서 [줍기]를 눌러 보자.');
+        w.appendChild(e);
+        showModal('아이템 박스', w);
+        return;
+      }
+      w.appendChild(el('p', 'muted', '가방 ' + S.inv.length + '칸 · 물건을 골라서 [쓰기] 또는 [버리기]. 쓰면 사라지지 않아요.'));
+      var list = el('div', 'boxlist');
+      for(var i=S.inv.length-1; i>=0; i--){
+        var id = S.inv[i], it = ITEMS[id-1];
+        var row = el('button', 'boxrow' + (S.held === id ? ' held' : ''));
+        row.type = 'button';
+        row.appendChild(iconCanvas(it, 34));
+        var meta = el('div', 'boxmeta');
+        meta.appendChild(el('span', 'idtag', '#' + pad4(id)));
+        meta.appendChild(el('span', 'itname', it.name));
+        meta.appendChild(el('span', 'rar r' + it.rarity, RARITY[it.rarity].label));
+        row.appendChild(meta);
+        (function(item){
+          row.addEventListener('click', function(){ openItemView(item, 'box'); });
+        })(it);
+        list.appendChild(row);
+      }
+      w.appendChild(list);
+      showModal('아이템 박스', w);
+    });
+  }
+
+  function openItemView(it, from){
+    openView(function(){
+      var w = el('div', 'itemview');
+      var head = el('div', 'itemhead');
+      head.appendChild(iconCanvas(it, 96));
+      var info = el('div', 'iteminfo');
+      info.appendChild(el('div', 'itemid', '#' + pad4(it.id)));
+      info.appendChild(el('div', 'itemname', it.name));
+      info.appendChild(el('span', 'rar r' + it.rarity, RARITY[it.rarity].label));
+      var has = COLLECTED.has(it.id);
+      var gl = el('div', 'gotline', has ? ('도감 등록 · ' + fmtDate(COLLECTED.get(it.id))) : '아직 도감에 없음');
+      info.appendChild(gl);
+      head.appendChild(info);
+      w.appendChild(head);
+      w.appendChild(el('p', 'itemdesc', it.desc));
+
+      var acts = el('div', 'itemacts');
+      if(from === 'box'){
+        var inInv = S.inv.indexOf(it.id) >= 0;
+        if(inInv){
+          acts.appendChild(btn('손에 들기', null, function(){
+            S.held = it.id; save(); updateHud(); closeAll();
+            say('손에 들었다: #' + pad4(it.id) + ' ' + it.name, {fast:true});
+          }));
+          acts.appendChild(btn('쓰기', null, function(){
+            closeAll();
+            useItem(it);
+          }));
+          acts.appendChild(btn('버리기', 'danger', function(){
+            discardItem(it);
+            backView();
+          }));
+        } else {
+          acts.appendChild(el('span', 'muted', '가방에 없는 물건이다.'));
+        }
+      } else {
+        if(S.held === it.id) acts.appendChild(el('span', 'muted', '지금 손에 든 물건'));
+        if(S.inv.indexOf(it.id) >= 0){
+          acts.appendChild(btn('아이템 박스에서 보기', null, function(){ closeAll(); openBox(); }));
+        } else {
+          acts.appendChild(el('span', 'muted', '가방에는 없다. 도감 기록만 남아 있다.'));
+        }
+      }
+      w.appendChild(acts);
+      showModal('아이템 정보', w);
+    });
+  }
+
+  function fmtDate(iso){
+    if(!iso) return '기록됨';
+    try{
+      var d = new Date(iso);
+      if(isNaN(d.getTime())) return '기록됨';
+      return d.getFullYear() + '.' + (d.getMonth()+1) + '.' + d.getDate();
+    }catch(e){ return '기록됨'; }
+  }
+
+  function openMenu(){
+    openView(function(){
+      var w = el('div', 'menulist');
+      var stats = el('div', 'statgrid');
+      function box(label, val){
+        var b = el('div', 'statbox');
+        b.appendChild(el('span', null, label));
+        b.appendChild(el('b', null, val));
+        return b;
+      }
+      stats.appendChild(box('방', fmt(S.room)));
+      stats.appendChild(box('찾은 보물', fmt(S.stats.found)));
+      stats.appendChild(box('뒤진 횟수', fmt(S.stats.searched)));
+      stats.appendChild(box('도감', fmt(COLLECTED.size)));
+      w.appendChild(stats);
+      w.appendChild(btn('계속하기', null, function(){ closeAll(); }));
+      w.appendChild(btn('아이템 박스', null, function(){ closeAll(); openBox(); }));
+      w.appendChild(btn('소리 ' + (S.sound ? '끄기' : '켜기'), null, function(){
+        S.sound = !S.sound; save(); closeAll(); openMenu();
+      }));
+      w.appendChild(btn('새 게임', 'danger', function(){ closeAll(); confirmNewGame(); }));
+      w.appendChild(btn('타이틀로 (자동 저장)', null, function(){ closeAll(); toTitle(); }));
+      showModal('메뉴', w);
+    });
+  }
+
+  function confirmNewGame(){
+    openView(function(){
+      var w = el('div', 'confirm');
+      var hasSave = !!loadSave();
+      w.appendChild(el('p', null, hasSave
+        ? '새 게임을 시작하면 지금 방과 아이템 박스가 초기화됩니다. 컬렉션 도감은 어떻게 할까요?'
+        : '지금까지 모은 컬렉션 도감을 함께 지울까요?'));
+      var acts = el('div', 'itemacts');
+      acts.appendChild(btn('도감 유지', null, function(){ closeAll(); startNewGame(true); }));
+      acts.appendChild(btn('전부 초기화', 'danger', function(){ closeAll(); startNewGame(false); }));
+      acts.appendChild(btn('취소', null, function(){ backView(); }));
+      w.appendChild(acts);
+      showModal('새 게임', w);
+    });
+  }
+
+  function clearCollection(){
+    var keys = [];
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(K_COL) === 0) keys.push(k);
+      }
+      for(var j=0;j<keys.length;j++) localStorage.removeItem(keys[j]);
+    }catch(e){}
+    COLLECTED.clear();
+  }
+
+  function startNewGame(keepBook){
+    if(!keepBook) clearCollection();
+    S = {
+      seed: (Math.floor(Math.random()*1e9) >>> 0) || 7,
+      room: 1, px: 7, py: 8, dir: 'up', inv: [], held: null,
+      rs: {s:[], f:{}}, used: {}, stats: {found:0, searched:0, rooms:1}, sound: S.sound
+    };
+    hintedTiles = {};
+    lsDel(K_SAVE);
+    buildRoom(false);
+    updateHud();
+    save();
+    showGame();
+    say('먼지 쌓인 1번 방에 도착했다.\n바닥의 반짝임을 찾아 [줍기]를 눌러 보자.', {fast:true});
+  }
+
+  function continueGame(){
+    var o = loadSave();
+    if(!o){ say('저장된 기록이 없다.', {fast:true}); return; }
+    applySave(o);
+    hintedTiles = {};
+    buildRoom(true);
+    updateHud();
+    showGame();
+    say(S.room + '번 방 · ' + R.theme.name + '\n' + '이어서 찾아보자. 도감 ' + fmt(COLLECTED.size) + ' / 9,999');
+  }
+
+  /* =========================================================
+     screens
+  ========================================================= */
+  var titleRaf = 0;
+  function showGame(){
+    screenTitle.hidden = true;
+    screenGame.hidden = false;
+    if(!running){
+      running = true;
+      requestAnimationFrame(loop);
+    }
+    stopTitleArt();
+  }
+  function toTitle(){
+    running = false;
+    screenGame.hidden = true;
+    screenTitle.hidden = false;
+    updateHud();
+    $('#btn-continue').disabled = !loadSave();
+    startTitleArt();
+  }
+
+  /* ---------------- title art ---------------- */
+  var tcv = $('#title-canvas');
+  var tctx = tcv.getContext('2d');
+  tctx.imageSmoothingEnabled = false;
+  var titleRoom = null, titleRoomCanvas = null;
+
+  function buildTitleRoom(){
+    titleRoom = {
+      theme: THEMES[0],
+      doorX: 7,
+      wallItems: [{key:'clock', x:2, y:1}, {key:'frame', x:12, y:1}],
+      sparkles: [{x:3,y:4},{x:10,y:3},{x:13,y:6},{x:1,y:6}],
+      furn: [
+        {key:'shelf',    x:1,  y:2, w:2, h:1, i:0},
+        {key:'wardrobe', x:12, y:2, w:1, h:2, i:1},
+        {key:'desk',     x:4,  y:3, w:2, h:1, i:2},
+        {key:'rug',      x:5,  y:4, w:2, h:2, i:3},
+        {key:'bed',      x:9,  y:4, w:2, h:2, i:4},
+        {key:'box',      x:2,  y:5, w:1, h:1, i:5},
+        {key:'plant',    x:0,  y:5, w:1, h:1, i:6},
+        {key:'chair',    x:6,  y:2, w:1, h:1, i:7}
+      ]
+    };
+    var c = document.createElement('canvas');
+    c.width = CW; c.height = CH;
+    var g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    var th = titleRoom.theme;
+    for(var y=0;y<WALL_ROWS;y++)
+      for(var x=0;x<COLS;x++)
+        R2(g, x*TILE, y*TILE, TILE, TILE, y===0 ? th.wall : th.wallLight);
+    g.globalAlpha = 0.22;
+    for(var sx=0; sx<COLS; sx+=2) R2(g, sx*TILE+3, 0, 2, WALL_ROWS*TILE, th.wallStripe);
+    g.globalAlpha = 1;
+    R2(g, 0, WALL_ROWS*TILE-4, CW, 4, th.wallDark);
+    for(var fy=WALL_ROWS; fy<ROWS; fy++)
+      for(var fx=0; fx<COLS; fx++){
+        var alt = ((fx+fy)&1)===0;
+        R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? th.floor : th.floor2);
+        g.globalAlpha = 0.5;
+        R2(g, fx*TILE+2, fy*TILE+7, 5, 1, th.floorLine);
+        R2(g, fx*TILE+9, fy*TILE+12, 4, 1, th.floorLine);
+        g.globalAlpha = 1;
+      }
+    for(var i=0;i<titleRoom.furn.length;i++) if(titleRoom.furn[i].key==='rug') drawRug(g, titleRoom.furn[i], th);
+    drawDoor(g, titleRoom.doorX);
+    for(var wi=0; wi<titleRoom.wallItems.length; wi++) drawWallItem(g, titleRoom.wallItems[wi], th);
+    for(var f=0; f<titleRoom.furn.length; f++) if(titleRoom.furn[f].key!=='rug') drawFurn(g, titleRoom.furn[f], th);
+    titleRoomCanvas = c;
+  }
+
+  function titleArt(ts){
+    if(!titleRoomCanvas) buildTitleRoom();
+    var g = tctx;
+    g.clearRect(0,0,240,112);
+    g.drawImage(titleRoomCanvas, 0, 0);
+    // sparkles
+    for(var i=0;i<titleRoom.sparkles.length;i++){
+      var sp = titleRoom.sparkles[i];
+      var cx = sp.x*TILE+8, cy = sp.y*TILE+8;
+      var ph = (Math.floor(ts/240)+i)%4;
+      g.globalAlpha = 0.85;
+      if(ph===1||ph===3){
+        g.fillStyle='#ffd05e'; g.fillRect(cx-3,cy,7,1); g.fillRect(cx,cy-3,1,7);
+      }
+      g.fillStyle='#fff6c2'; g.fillRect(cx-1,cy-1,2,2);
+      g.globalAlpha = 1;
+    }
+    // player standing near center
+    var bob = Math.round(Math.sin(ts/620)*1);
+    g.drawImage(SPR.down[0], 7*TILE+2, 5*TILE+1+bob);
+    titleRaf = requestAnimationFrame(titleArt);
+  }
+  function startTitleArt(){
+    if(titleRaf) return;
+    titleRaf = requestAnimationFrame(titleArt);
+  }
+  function stopTitleArt(){
+    if(titleRaf){ cancelAnimationFrame(titleRaf); titleRaf = 0; }
+  }
+
+  /* =========================================================
+     input
+  ========================================================= */
+  var holdTimer = null;
+  function bindHold(node, dir){
+    function start(e){
+      e.preventDefault();
+      moveDir(dir);
+      if(holdTimer) clearInterval(holdTimer);
+      holdTimer = setInterval(function(){ moveDir(dir); }, 145);
+    }
+    function stop(){
+      if(holdTimer){ clearInterval(holdTimer); holdTimer = null; }
+    }
+    node.addEventListener('pointerdown', start);
+    node.addEventListener('pointerup', stop);
+    node.addEventListener('pointercancel', stop);
+    node.addEventListener('pointerleave', stop);
+    node.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+  var dpadBtns = document.querySelectorAll('.dpad .d');
+  for(var dbi=0; dbi<dpadBtns.length; dbi++){
+    bindHold(dpadBtns[dbi], dpadBtns[dbi].getAttribute('data-dir'));
+  }
+
+  $('#btn-pick').addEventListener('click', doPick);
+  $('#btn-use').addEventListener('click', useHeld);
+  $('#btn-box').addEventListener('click', openBox);
+  $('#btn-hud-help').addEventListener('click', openHelp);
+  $('#btn-hud-book').addEventListener('click', openBook);
+  $('#btn-hud-menu').addEventListener('click', openMenu);
+  $('#btn-help').addEventListener('click', openHelp);
+  $('#btn-book').addEventListener('click', openBook);
+  $('#btn-new').addEventListener('click', confirmNewGame);
+  $('#btn-continue').addEventListener('click', continueGame);
+
+  window.addEventListener('keydown', function(e){
+    var k = e.key ? e.key.toLowerCase() : '';
+    if(!modalRoot.hidden){
+      if(k === 'escape'){ backView(); }
+      return;
+    }
+    if(screenGame.hidden) return;
+    if(k === 'arrowup' || k === 'w'){ moveDir('up'); e.preventDefault(); }
+    else if(k === 'arrowdown' || k === 's'){ moveDir('down'); e.preventDefault(); }
+    else if(k === 'arrowleft' || k === 'a'){ moveDir('left'); e.preventDefault(); }
+    else if(k === 'arrowright' || k === 'd'){ moveDir('right'); e.preventDefault(); }
+    else if(k === ' ' || k === 'z' || k === 'enter'){ doPick(); e.preventDefault(); }
+    else if(k === 'x'){ useHeld(); }
+    else if(k === 'i'){ openBox(); }
+    else if(k === 'escape'){ openMenu(); }
+  });
+
+  window.addEventListener('blur', function(){
+    if(holdTimer){ clearInterval(holdTimer); holdTimer = null; }
+  });
+
+  /* =========================================================
+     boot
+  ========================================================= */
+  (function boot(){
+    var o = loadSave();
+    $('#btn-continue').disabled = !o;
+    if(o){ applySave(o); }
+    buildTitleRoom();
+    updateHud();
+    startTitleArt();
+    // pre-generate a room so HUD has theme text only after game start
+    if(o){
+      R = genRoom(S.seed, S.room);
+      updateHud();
+      R = null;
+    }
+  })();
+
+})();
+</script>
+</body>
+</html>
