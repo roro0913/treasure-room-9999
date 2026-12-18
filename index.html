@@ -1244,112 +1244,75 @@
   var CW = COLS*TILE, CH = ROWS*TILE;
 
   var THEMES = [
-    {name:'다락방', kind:'room', line:'천장이 낮다. 먼지 냄새가 좋다.',
-      wall:'#4a3550', wallLight:'#3b2a40', wallStripe:'#6b4f70', wallDark:'#2b1d30',
-      floor:'#8a5f3f', floor2:'#7d5537', floorLine:'#6a4630', floorDark:'#4d3222',
-      accent:'#b8455f', accent2:'#e0657c'},
-    {name:'옷장 속', kind:'room', line:'문을 닫으면 세상에서 제일 조용한 곳.',
-      wall:'#3a2b46', wallLight:'#2e2138', wallStripe:'#523a62', wallDark:'#211630',
-      floor:'#c9a06a', floor2:'#bd9260', floorLine:'#a67f4f', floorDark:'#6d5133',
-      accent:'#7a8fd0', accent2:'#a4b6ec'},
-    {name:'문방구', kind:'mart', line:'달걀 뽑기 기계 소리가 아직 들리는 것 같다.',
-      wall:'#2f5a5c', wallLight:'#264a4c', wallStripe:'#437e80', wallDark:'#1b3638',
-      floor:'#b9b0a0', floor2:'#aca392', floorLine:'#948b7c', floorDark:'#6a6358',
-      accent:'#e0b34f', accent2:'#ffd47a'},
-    {name:'교실 뒤편', kind:'classroom', line:'창가 자리, 여름 오후, 선풍기 소리.',
-      wall:'#4c5a40', wallLight:'#3e4a34', wallStripe:'#6b7d5a', wallDark:'#2c3624',
-      floor:'#a98a5e', floor2:'#9c7d52', floorLine:'#84683f', floorDark:'#5d4829',
-      accent:'#4f8fc9', accent2:'#7ab4e8'},
-    {name:'할머니 댁', kind:'room', line:'장판 냄새와 텔레비전 소리.',
-      wall:'#7a6448', wallLight:'#68543c', wallStripe:'#96805e', wallDark:'#4a3b28',
-      floor:'#cbb98e', floor2:'#bfac81', floorLine:'#a8956b', floorDark:'#7a6a48',
-      accent:'#b8455f', accent2:'#d96b83'},
-    {name:'PC방 구석', kind:'pcroom', line:'모니터 불빛만 켜져 있다. 누가 아직 접속 중이다.',
-      wall:'#2a2f4a', wallLight:'#222639', wallStripe:'#3d4468', wallDark:'#181b28',
-      floor:'#3b3b4a', floor2:'#33333f', floorLine:'#4a4a5c', floorDark:'#22222b',
-      accent:'#5fd0c9', accent2:'#8ff0ea'},
-    {name:'이삿짐 창고', kind:'room', line:'박스에 적힌 글씨가 다들 급하게 쓰였다.',
-      wall:'#5b4b3c', wallLight:'#4b3d31', wallStripe:'#7a6653', wallDark:'#3a2e24',
-      floor:'#8f8478', floor2:'#847a6e', floorLine:'#6f665c', floorDark:'#4f483f',
+    {name:'시골 할머니 마당', kind:'yard', line:'누렁이가 꼬리를 흔들며 달려온다. 마당 한쪽에 트랙터가 서 있다.',
+      wall:'#8fc8ea', wallLight:'#a8d8f2', wallStripe:'#cfe8f7', wallDark:'#6f9fc4',
+      floor:'#c9a26a', floor2:'#c19a62', floorLine:'#aa8450', floorDark:'#7a5c34',
+      accent:'#e2574c', accent2:'#ff8a7a'},
+    {name:'할머니 댁 안방', kind:'hanok', line:'노란 장판 냄새가 훅 낀다. 한지 미닫이문 너머로 바람이 든다.',
+      wall:'#ecdfc2', wallLight:'#e2d3b2', wallStripe:'#d8c9a4', wallDark:'#8a623c',
+      floor:'#e9c95f', floor2:'#e2bf55', floorLine:'#cfaa42', floorDark:'#9a7a28',
+      accent:'#c8403a', accent2:'#e8685a'},
+    {name:'시골 부엌', kind:'oldkitchen', line:'아궁이에서 불이 지펴지고, 가마솥 뚜껑이 부르르 군다.',
+      wall:'#d4ccb6', wallLight:'#c2b8a0', wallStripe:'#b0a68c', wallDark:'#5f4f3a',
+      floor:'#9a8c74', floor2:'#93856e', floorLine:'#847761', floorDark:'#5e5342',
+      accent:'#e8601a', accent2:'#ffb02a'},
+    {name:'옥탑방', kind:'rooftop', line:'달과 별이 가까운 옥상. 장독 옆 페트병 화분에 파가 자란다.',
+      wall:'#101842', wallLight:'#162252', wallStripe:'#283a76', wallDark:'#0a1030',
+      floor:'#2f4a44', floor2:'#2a433e', floorLine:'#3a5a52', floorDark:'#1c2e2c',
+      accent:'#ffd27a', accent2:'#fff0b8'},
+    {name:'옛날 서점', kind:'bookstore', line:'수학의 정석이 꽂힌 책장 사이로 좁은 골목이 이어진다.',
+      wall:'#5a3a22', wallLight:'#4a2f1a', wallStripe:'#8a5a30', wallDark:'#2a1a10',
+      floor:'#a88a5c', floor2:'#9c7e52', floorLine:'#8a6c44', floorDark:'#5e4a2c',
+      accent:'#4f8fc9', accent2:'#e0b34f'},
+    {name:'학원', kind:'academy', line:'칠판에 오늘 숙제가 빽빽하다. 자판기 불빛만 켜져 있다.',
+      wall:'#d6d8dc', wallLight:'#c8ccd2', wallStripe:'#b4b8c0', wallDark:'#9aa0aa',
+      floor:'#9aa0aa', floor2:'#9399a4', floorLine:'#858b96', floorDark:'#5f656e',
+      accent:'#ffe06a', accent2:'#ff9ab0'},
+    {name:'창고', kind:'storage', line:'테이프 붙은 이삿짐 박스 더미. 어디에 뭐가 들었는지 모른다.',
+      wall:'#5f574c', wallLight:'#544d43', wallStripe:'#6f665a', wallDark:'#3a332b',
+      floor:'#837b6e', floor2:'#7b7366', floorLine:'#665f54', floorDark:'#4f483e',
       accent:'#c9a05e', accent2:'#e8c48c'},
-    {name:'베란다', kind:'room', line:'빨래가 바람에 반쯤 말라 있다.',
-      wall:'#4a5f6b', wallLight:'#3d4f59', wallStripe:'#64808f', wallDark:'#2c3c45',
-      floor:'#9aa3a8', floor2:'#8e979c', floorLine:'#7a8388', floorDark:'#5a6266',
-      accent:'#7fa8c9', accent2:'#a9cbe3'},
-    {name:'도서관 서고', kind:'library', line:'먼지와 종이 냄새. 발소리가 유난히 크다.',
-      wall:'#3f4a3a', wallLight:'#343e30', wallStripe:'#59684f', wallDark:'#28301f',
-      floor:'#7a6a52', floor2:'#6f6049', floorLine:'#5c4f3b', floorDark:'#413626',
-      accent:'#8f6a3a', accent2:'#b58a52'},
-    {name:'옥탑방', kind:'room', line:'비 오는 날엔 양철 지붕 소리가 노래가 된다.',
-      wall:'#5e4a5f', wallLight:'#4d3c4e', wallStripe:'#7d637e', wallDark:'#3b2d3c',
-      floor:'#a08668', floor2:'#947b5e', floorLine:'#806a51', floorDark:'#5a4835',
-      accent:'#7fae6a', accent2:'#a9d494'},
-    {name:'작은 서점', kind:'library', line:'누군가 책을 꽂아둔 순서대로 시간이 흐른다.',
-      wall:'#6b4a3a', wallLight:'#5a3e30', wallStripe:'#8a6049', wallDark:'#452e23',
-      floor:'#9c7a58', floor2:'#90704f', floorLine:'#7a5d41', floorDark:'#543f2b',
-      accent:'#4f8fc9', accent2:'#7ab4e8'},
-    {name:'캠핑 텐트', kind:'backyard', line:'밀폐된 공기와 랜턴, 옆자리 코 고는 소리.',
-      wall:'#3f5648', wallLight:'#344a3c', wallStripe:'#557460', wallDark:'#2a3a30',
-      floor:'#6e7a52', floor2:'#647048', floorLine:'#525c3a', floorDark:'#3a4228',
-      accent:'#e0b34f', accent2:'#ffd47a'},
-    {name:'학원 자습실', kind:'classroom', line:'시계 초침만 크게 들린다.',
-      wall:'#48506b', wallLight:'#3c4359', wallStripe:'#5f6b8f', wallDark:'#2c3346',
-      floor:'#8f9099', floor2:'#84858e', floorLine:'#6f707a', floorDark:'#4f5058',
-      accent:'#e0e0e8', accent2:'#ffffff'},
-    {name:'부모님 방', kind:'room', line:'들어가면 안 된다고 배웠는데, 문이 열려 있다.',
-      wall:'#5a4a63', wallLight:'#4a3d52', wallStripe:'#76618c', wallDark:'#3a2f42',
-      floor:'#b08a63', floor2:'#a47f59', floorLine:'#8c6a48', floorDark:'#5f4830',
-      accent:'#c96a83', accent2:'#e88fa3'},
-    {name:'그 시절 거실', kind:'room', line:'저녁 일곱 시, TV 소리. 엄마가 밥 먹으라고 부른다.',
-      wall:'#6a5a44', wallLight:'#5a4c3a', wallStripe:'#8a7660', wallDark:'#453a2c',
-      floor:'#b58f63', floor2:'#a98259', floorLine:'#8c6a48', floorDark:'#5f4830',
-      accent:'#c96a83', accent2:'#e88fa3'},
-    {name:'동네 골목', kind:'alley', line:'맑은 하늘 아래 전봇대. 바닥엔 딱지가 널려 있다.',
-      wall:'#565660', wallLight:'#494952', wallStripe:'#727280', wallDark:'#383840',
-      floor:'#8f8b80', floor2:'#84807a', floorLine:'#6e6b64', floorDark:'#4e4c46',
-      accent:'#7fa86a', accent2:'#a9d494'},
-    {name:'학원 강의실', kind:'classroom', line:'칠판에 숙제가 빽빽하다. 선생님 목소리가 아직 귓가에 남아 있다.',
-      wall:'#3f4a62', wallLight:'#343e54', wallStripe:'#586a8c', wallDark:'#28303f',
-      floor:'#9a978e', floor2:'#8e8b82', floorLine:'#78766e', floorDark:'#55534d',
-      accent:'#e0c05a', accent2:'#ffe08a'},
-    {name:'떡볶이집', kind:'snack', line:'문을 열기도 전에 매콤한 냄새가 먼저 들어온다.',
-      wall:'#6b3a35', wallLight:'#5a302c', wallStripe:'#8f4f47', wallDark:'#452522',
-      floor:'#b99a72', floor2:'#ad8f68', floorLine:'#947955', floorDark:'#655039',
-      accent:'#e05a4a', accent2:'#ff8a70'},
-    {name:'오락실', kind:'arcade', line:'동전 넣는 소리. 누가 아직 1등 자리를 지키고 있다.',
+    {name:'그 시절 거실', kind:'living', line:'저녁 일곱 시, 낡은 TV에서 만화영화 소리가 흘러나온다.',
+      wall:'#d9c9a8', wallLight:'#cdbb98', wallStripe:'#c4b08a', wallDark:'#8a7a5c',
+      floor:'#b58a5a', floor2:'#ab8253', floorLine:'#9c7448', floorDark:'#6b4c2c',
+      accent:'#c8403a', accent2:'#e8685a'},
+    {name:'문방구', kind:'stationery', line:'뽑기판과 달걀 뽑기 기계. 추억의 간식이 진열돼 있다.',
+      wall:'#efe6c8', wallLight:'#e4d8b6', wallStripe:'#c9b98c', wallDark:'#7fa37a',
+      floor:'#b8c4a8', floor2:'#a9b698', floorLine:'#9aa88a', floorDark:'#6f7c62',
+      accent:'#e8404a', accent2:'#ffd23e'},
+    {name:'동네 슈퍼', kind:'super', line:'문을 밀면 아이스크림 냉동고가 먼저 반긴다. 벽에 담배 표지판.',
+      wall:'#d2c4a2', wallLight:'#c4b590', wallStripe:'#b8a884', wallDark:'#8a7a58',
+      floor:'#c2c6b4', floor2:'#b8bca8', floorLine:'#a4a894', floorDark:'#757a68',
+      accent:'#e0302a', accent2:'#ffd23e'},
+    {name:'떡볶이집', kind:'tteokbokki', line:'철판 위 떡볶이가 보글보글. 오뎅 국물 냄새가 먼저 들어온다.',
+      wall:'#e6d2b0', wallLight:'#d8c29c', wallStripe:'#cdb48c', wallDark:'#8a2a1c',
+      floor:'#d8c8a2', floor2:'#cfbf98', floorLine:'#bfae84', floorDark:'#8a7a52',
+      accent:'#e03a2a', accent2:'#ff8a70'},
+    {name:'오락실', kind:'arcade', line:'철권 캐비닛과 DDR 발판에 불이 들어와 있다. 동전 넣는 소리.',
       wall:'#2e2445', wallLight:'#251d3a', wallStripe:'#47366b', wallDark:'#1a1429',
       floor:'#3d3550', floor2:'#352e47', floorLine:'#4d4463', floorDark:'#262133',
       accent:'#5fd0c9', accent2:'#8ff0ea'},
-    {name:'동네 슈퍼', kind:'mart', line:'문을 밀면 아이스크림 냉동고가 먼저 반긴다.',
-      wall:'#3f5a48', wallLight:'#354c3c', wallStripe:'#577a63', wallDark:'#293c2f',
-      floor:'#a8a08e', floor2:'#9c9482', floorLine:'#85806f', floorDark:'#5e5a4e',
-      accent:'#e0b34f', accent2:'#ffd47a'},
-    {name:'부엌', kind:'kitchen', line:'냄비 뚜껑이 드르륵. 무슨 냄새인지 벌써 안다.',
-      wall:'#6a5a45', wallLight:'#5a4c3a', wallStripe:'#89765c', wallDark:'#463a2c',
-      floor:'#b8a17a', floor2:'#ac9570', floorLine:'#947f5d', floorDark:'#655640',
-      accent:'#cd7a52', accent2:'#f0a07a'},
-    {name:'뒷마당', kind:'backyard', line:'화단에 고무호스, 빨래 건조대, 그리고 아무도 모르는 그 자리.',
-      wall:'#4a5a44', wallLight:'#3e4c39', wallStripe:'#62785a', wallDark:'#2f3b2b',
-      floor:'#7f8a62', floor2:'#74805a', floorLine:'#606a4a', floorDark:'#444c33',
-      accent:'#9fbf6a', accent2:'#c6e08f'},
-    {name:'만화방', kind:'library', line:'누워서 보는 만화는 왜 더 재밌었을까.',
-      wall:'#5c4a3a', wallLight:'#4e3e30', wallStripe:'#7a624c', wallDark:'#3c2f24',
-      floor:'#a9835a', floor2:'#9c7850', floorLine:'#856540', floorDark:'#5b452c',
-      accent:'#8fb36a', accent2:'#b8d894'},
-    {name:'학교 운동장', kind:'schoolyard', line:'흰 체육복에 모래바람. 쉬는 시간 종이 울리기 전까지.',
-      wall:'#8fc8ea', wallLight:'#a8d8f2', wallStripe:'#cfe8f7', wallDark:'#6f9fc4',
-      floor:'#d9b77c', floor2:'#d0ad72', floorLine:'#b8965e', floorDark:'#8f7244',
-      accent:'#e2574c', accent2:'#ff8a7a'},
     {name:'비디오 대여점', kind:'video', line:'VHS 테이프 냄새가 진동한다. 오늘은 어떤 영화를 빌려 갈까?',
       wall:'#2b2350', wallLight:'#241d44', wallStripe:'#3f3570', wallDark:'#1a1533',
       floor:'#3a3160', floor2:'#342b56', floorLine:'#4a3f78', floorDark:'#221c40',
       accent:'#ff4fb8', accent2:'#ffd05e'},
-    {name:'학교 컴퓨터실', kind:'comlab', line:'CRT 모니터가 한 줄로 늘어서 있다. 신발 커버를 꼭 신어야 했던 곳.',
-      wall:'#e0dcc8', wallLight:'#d2ccb4', wallStripe:'#c4bca0', wallDark:'#9a9278',
-      floor:'#b8c0c8', floor2:'#acb5bf', floorLine:'#949ea8', floorDark:'#6f7882',
+    {name:'동네 골목', kind:'alley', line:'맑은 하늘 아래 전봇대. 1541 콜렉트콜 공중전화와 딱지가 보인다.',
+      wall:'#565660', wallLight:'#494952', wallStripe:'#727280', wallDark:'#383840',
+      floor:'#9a9f9c', floor2:'#939893', floorLine:'#7f8480', floorDark:'#5a5f5c',
+      accent:'#7fa86a', accent2:'#a9d494'},
+    {name:'학교 운동장', kind:'schoolyard', line:'흰 체육복을 입은 애들이 붉은 흙 운동장을 달린다.',
+      wall:'#5fb0e8', wallLight:'#86c8f0', wallStripe:'#cfe8f7', wallDark:'#4a8fc4',
+      floor:'#c9754f', floor2:'#c06c48', floorLine:'#a85a38', floorDark:'#7a3e24',
+      accent:'#e2574c', accent2:'#ff8a7a'},
+    {name:'교실 뒤편', kind:'classroom', line:'책걸상이 빽빽한 교실. 교탁 앞에서 조퇴 도전을 해 볼까?',
+      wall:'#7fa37a', wallLight:'#eae6d2', wallStripe:'#6c8f68', wallDark:'#3f5a3c',
+      floor:'#c9a06c', floor2:'#c19861', floorLine:'#a37e4e', floorDark:'#6f5330',
+      accent:'#4f8fc9', accent2:'#7ab4e8'},
+    {name:'학교 컴퓨터실', kind:'comlab', line:'베이지 CRT 모니터가 오와열로 늘어섰다. 신발 커버를 꼭 신어야 했다.',
+      wall:'#e4e0cc', wallLight:'#d8d4be', wallStripe:'#b4c4d0', wallDark:'#7a8a96',
+      floor:'#b8c0c8', floor2:'#acb5bf', floorLine:'#9aa4b0', floorDark:'#6f7882',
       accent:'#4f8fc9', accent2:'#ffd47a'}
   ];
-  THEMES[11].wallLight = '#344a3c';
 
   var TYPES = [
     {key:'bed', name:'침대', w:2, h:2},
@@ -1369,73 +1332,165 @@
   TYPES.forEach(function(t){ FURN_NAME[t.key] = t.name; });
 
   var KN = {
-    tekken:{key:'tekken', name:'철권 오락기', w:2, h:2},
+    /* 오락실 */
+    tekken:{key:'tekken', name:'철권 2인용 오락기', w:2, h:2},
+    ddr:{key:'ddr', name:'DDR 발판 오락기', w:2, h:2},
+    racing:{key:'racing', name:'레이싱 게임기', w:2, h:2},
     bubble:{key:'bubble', name:'버블보블 오락기', w:2, h:2},
     claw:{key:'claw', name:'인형뽑기 기계', w:2, h:2},
     changer:{key:'changer', name:'동전교환기', w:1, h:2},
     stool:{key:'stool', name:'둥근 의자', w:1, h:1},
-    payphone:{key:'payphone', name:'공중전화 부스', w:1, h:2},
-    pots:{key:'pots', name:'장독대', w:2, h:1},
+    circus:{key:'circus', name:'불꽃 링 점프 오락기', w:2, h:2},
+    /* 골목 */
+    payphone:{key:'payphone', name:'1541 콜렉트콜 공중전화 부스', w:2, h:2},
     mailbox:{key:'mailbox', name:'우편함', w:1, h:1},
     bike:{key:'bike', name:'낡은 자전거', w:2, h:1},
-    gacha:{key:'gacha', name:'뽑기 기계', w:1, h:1},
+    gacha:{key:'gacha', name:'100원 짱깸뽀 기계', w:1, h:1},
     box:{key:'box', name:'상자', w:1, h:1},
+    /* 운동장 */
     goal:{key:'goal', name:'축구 골대', w:2, h:2},
-    platform:{key:'platform', name:'구령대', w:2, h:1},
+    platform:{key:'platform', name:'조회대', w:2, h:1},
     bars:{key:'bars', name:'철봉', w:2, h:1},
     sump:{key:'sump', name:'수돗가', w:1, h:1},
-    desk:{key:'studentdesk', name:'나무 책상', w:2, h:1},
+    /* 교실 */
+    desk:{key:'studentdesk', name:'책걸상', w:2, h:1},
     locker:{key:'locker', name:'사물함', w:1, h:2},
     tdesk:{key:'teacherdesk', name:'교탁', w:2, h:1},
-    clean:{key:'cleanbox', name:'청소함', w:1, h:1},
+    clean:{key:'cleanbox', name:'청소도구함', w:1, h:1},
+    /* 떡볶이집 */
     tteok:{key:'tteok', name:'떡볶이 조리대', w:2, h:2},
     stable:{key:'snacktable', name:'분식집 테이블', w:2, h:1},
     gchair:{key:'greenchair', name:'초록 플라스틱 의자', w:1, h:1},
+    odeng:{key:'odeng', name:'오뎅 국물통', w:2, h:1},
     fridge:{key:'fridge', name:'냉장고', w:1, h:2},
-    stove:{key:'stove', name:'가스레인지·싱크대', w:2, h:1},
-    dining:{key:'dining', name:'식탁', w:2, h:1},
-    kimchi:{key:'kimchi', name:'김치통', w:1, h:1},
+    /* 슈퍼·문방구 */
     eggacha:{key:'eggacha', name:'달걀 뽑기 기계', w:1, h:1},
+    paperboard:{key:'paperboard', name:'종이 뽑기판', w:2, h:1},
+    snackrack:{key:'snackrack', name:'옛날 간식 진열대', w:3, h:2},
     freezer:{key:'freezer', name:'아이스크림 냉동고', w:2, h:1},
     snackshelf:{key:'snackshelf', name:'과자 진열대', w:2, h:1},
     counter:{key:'counter', name:'계산대', w:2, h:1},
-    pcdesk:{key:'pcdesk', name:'CRT 컴퓨터 책상', w:2, h:1},
-    pcchair:{key:'pcchair', name:'PC방 의자', w:1, h:1},
     drinkfridge:{key:'drinkfridge', name:'음료 냉장고', w:1, h:2},
+    /* 시골 마당 */
+    tractor:{key:'tractor', name:'트랙터', w:2, h:2},
+    dogbowl:{key:'dogbowl', name:'개밥그릇', w:1, h:1},
+    pump:{key:'pump', name:'손펌프', w:1, h:1},
+    pepper:{key:'pepper', name:'고추 멍석', w:2, h:1},
+    persimmon:{key:'persimmon', name:'감나무', w:2, h:2},
+    /* 할머니 댁 안방 */
+    jang:{key:'jang', name:'자개장', w:2, h:2},
+    yogang:{key:'yogang', name:'요강', w:1, h:1},
+    soban:{key:'soban', name:'소반', w:1, h:1},
+    sewing:{key:'sewing', name:'재봉틀', w:2, h:1},
+    bandaji:{key:'bandaji', name:'반닫이', w:2, h:1},
+    tvSmall:{key:'tv', name:'낡은 TV', w:1, h:1},
+    /* 시골 부엌 */
+    agungi:{key:'agungi', name:'아궁이', w:2, h:1},
+    gamasot:{key:'gamasot', name:'가마솥', w:2, h:1},
+    bujigaengi:{key:'bujigaengi', name:'부지깽이', w:1, h:1},
+    jangjak:{key:'jangjak', name:'장작더미', w:2, h:1},
+    hangari:{key:'hangari', name:'옹기 항아리', w:1, h:1},
+    chansad:{key:'chansad', name:'찬장', w:2, h:1},
+    /* 옥탑방 */
+    pyeongsang:{key:'pyeongsang', name:'평상', w:2, h:2},
+    pots:{key:'pots', name:'장독대', w:2, h:1},
     jangdok:{key:'jangdok', name:'장독대', w:2, h:1},
+    bottlepot:{key:'bottlepot', name:'페트병 화분', w:1, h:1},
+    styropot:{key:'styropot', name:'스티로폼 화분', w:1, h:1},
     rack:{key:'rack', name:'빨래 건조대', w:2, h:1},
     hose:{key:'hose', name:'고무호스', w:1, h:1},
-    tent:{key:'tent', name:'텐트', w:2, h:2},
-    pyeongsang:{key:'pyeongsang', name:'평상', w:2, h:2},
+    /* 옛날 서점 */
+    mathbook:{key:'mathbook', name:'수학의 정석 책장', w:2, h:2},
+    refshelf:{key:'refshelf', name:'성문영어·참고서 진열대', w:2, h:1},
+    collection:{key:'collection', name:'전집 진열대', w:3, h:1},
+    bookcounter:{key:'bookcounter', name:'서점 주인 계산대', w:2, h:1},
     bigshelf:{key:'bigshelf', name:'높은 책장', w:1, h:2},
     readdesk:{key:'readdesk', name:'독서 책상', w:2, h:1},
-    comicpile:{key:'comicpile', name:'만화책 더미', w:1, h:1},
+    /* 학원 */
+    cubicle:{key:'cubicle', name:'자습 칸막이 책상', w:2, h:1},
+    vending:{key:'vending', name:'캔음료 자판기', w:1, h:2},
+    adesk:{key:'adesk', name:'강사 책상', w:2, h:1},
+    /* 창고 */
+    boxpile:{key:'boxpile', name:'이삿짐 박스 더미', w:2, h:2},
+    tapebox:{key:'tapebox', name:'테이프 붙은 박스', w:1, h:1},
+    oldfan:{key:'oldfan', name:'낡은 선풍기', w:1, h:1},
+    rustbike:{key:'rustbike', name:'녹슨 자전거', w:2, h:1},
+    oldshelf:{key:'oldshelf', name:'철제 선반', w:2, h:1},
+    /* 그 시절 거실 */
+    tvOld:{key:'tv', name:'낡은 TV', w:2, h:1},
+    crtdesk:{key:'desk', name:'두툼한 CRT 모니터 책상', w:2, h:1},
+    sofa:{key:'sofa', name:'쇠라 소파', w:2, h:1},
+    vcr:{key:'vcr', name:'비디오 플레이어', w:1, h:1},
+    /* 비디오 대여점 */
     vhs:{key:'vhs', name:'VHS 테이프 진열대', w:2, h:1},
     returnbox:{key:'returnbox', name:'비디오 반납함', w:1, h:1},
     rentdesk:{key:'rentdesk', name:'대여 장부 카운터', w:2, h:1},
     puzzleposter:{key:'puzzleposter', name:'포스터 퍼즐 코너', w:1, h:1},
+    /* 컴퓨터실 */
     comdesk:{key:'comdesk', name:'학교 CRT 컴퓨터', w:2, h:1},
     floppybox:{key:'floppybox', name:'플로피디스크함', w:1, h:1},
-    circus:{key:'circus', name:'불꽃 링 점프 오락기', w:2, h:2}
+    shoecover:{key:'shoecover', name:'신발 커버함', w:1, h:1}
   };
   var KIND_POOL = {
-    arcade: [KN.tekken, KN.bubble, KN.claw, KN.changer, KN.stool, KN.stool, KN.circus],
-    alley: [KN.payphone, KN.pots, KN.mailbox, KN.bike, KN.gacha, KN.gacha, KN.box],
-    schoolyard: [KN.goal, KN.bars, KN.platform, KN.sump, KN.platform],
-    classroom: [KN.desk, KN.desk, KN.desk, KN.desk, KN.locker, KN.locker, KN.tdesk, KN.clean],
-    snack: [KN.tteok, KN.stable, KN.stable, KN.gchair, KN.gchair, KN.gchair, KN.fridge],
-    kitchen: [KN.stove, KN.fridge, KN.dining, KN.kimchi, KN.kimchi],
-    mart: [KN.payphone, KN.eggacha, KN.eggacha, KN.freezer, KN.snackshelf, KN.snackshelf, KN.counter, KN.fridge],
-    pcroom: [KN.pcdesk, KN.pcdesk, KN.pcdesk, KN.counter, KN.drinkfridge, KN.drinkfridge, KN.pcchair, KN.pcchair],
-    backyard: [KN.jangdok, KN.rack, KN.hose, KN.tent, KN.pyeongsang, KN.jangdok],
-    library: [KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.readdesk, KN.readdesk, KN.comicpile, KN.comicpile],
+    yard: [KN.tractor, KN.dogbowl, KN.dogbowl, KN.pump, KN.pepper, KN.pepper, KN.persimmon],
+    hanok: [KN.jang, KN.yogang, KN.soban, KN.sewing, KN.bandaji, KN.tvSmall],
+    oldkitchen: [KN.agungi, KN.gamasot, KN.gamasot, KN.jangjak, KN.bujigaengi, KN.hangari, KN.hangari, KN.chansad],
+    rooftop: [KN.pyeongsang, KN.pots, KN.jangdok, KN.bottlepot, KN.bottlepot, KN.bottlepot, KN.styropot, KN.styropot, KN.rack],
+    bookstore: [KN.mathbook, KN.mathbook, KN.refshelf, KN.refshelf, KN.collection, KN.bookcounter, KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.bigshelf],
+    academy: [],
+    storage: [KN.boxpile, KN.boxpile, KN.tapebox, KN.tapebox, KN.tapebox, KN.oldfan, KN.rustbike, KN.oldshelf],
+    living: [KN.tvOld, KN.crtdesk, KN.sofa, KN.vcr, KN.oldfan],
+    stationery: [KN.paperboard, KN.paperboard, KN.eggacha, KN.eggacha, KN.snackrack, KN.snackrack, KN.counter],
+    super: [KN.freezer, KN.snackshelf, KN.snackshelf, KN.counter, KN.fridge, KN.drinkfridge],
+    tteokbokki: [KN.tteok, KN.odeng, KN.odeng, KN.stable, KN.stable, KN.gchair, KN.gchair, KN.gchair, KN.fridge],
+    arcade: [KN.tekken, KN.tekken, KN.ddr, KN.racing, KN.bubble, KN.claw, KN.changer, KN.circus, KN.stool, KN.stool],
     video: [KN.vhs, KN.vhs, KN.returnbox, KN.rentdesk, KN.puzzleposter, KN.stool],
-    comlab: [KN.comdesk, KN.comdesk, KN.comdesk, KN.comdesk, KN.floppybox, KN.tdesk, KN.pcchair, KN.pcchair]
+    alley: [KN.payphone, KN.gacha, KN.gacha, KN.mailbox, KN.bike, KN.box],
+    schoolyard: [KN.goal, KN.platform, KN.bars, KN.sump],
+    classroom: [],
+    comlab: []
   };
 
+  /* 방 배치가 문까지 막히지 않았는지 확인 (BFS) */
+  function roomReachable(r){
+    var cands = [[7,8],[6,8],[8,8],[7,9],[6,9],[8,9],[7,7],[5,8],[9,8],[7,6],[4,8],[10,8],[3,8],[11,8]];
+    var sp = null, i, x, y;
+    for(i=0;i<cands.length;i++){
+      if(!r.blocked.has(cands[i][0]+','+cands[i][1])){ sp = cands[i]; break; }
+    }
+    if(!sp){
+      for(y=ROWS-1; y>=WALL_ROWS && !sp; y--) for(x=0; x<COLS; x++){
+        if(!r.blocked.has(x+','+y)){ sp = [x,y]; break; }
+      }
+    }
+    if(!sp) return false;
+    var seen = {}, q = [[sp[0], sp[1]]];
+    seen[sp[0]+','+sp[1]] = 1;
+    var D = [[0,1],[0,-1],[1,0],[-1,0]];
+    while(q.length){
+      var cur = q.shift();
+      for(i=0;i<4;i++){
+        var nx = cur[0]+D[i][0], ny = cur[1]+D[i][1];
+        if(nx<0 || ny<WALL_ROWS || nx>=COLS || ny>=ROWS) continue;
+        var kk = nx+','+ny;
+        if(seen[kk] || r.blocked.has(kk)) continue;
+        seen[kk] = 1; q.push([nx, ny]);
+      }
+    }
+    return !!(seen[r.doorX+','+WALL_ROWS] || seen[(r.doorX+1)+','+WALL_ROWS]);
+  }
+  /* 같은 시드·방 번호면 같은 배치. 가구가 문을 막는 드문 경우에만 소금을 바꿔 다시 배치한다. */
   function genRoom(seed, roomNo, opt){
+    var r = genRoomOnce(seed, roomNo, opt, 0);
+    for(var a=1; a<16; a++){
+      if(roomReachable(r)) break;
+      r = genRoomOnce(seed, roomNo, opt, a);
+    }
+    return r;
+  }
+  function genRoomOnce(seed, roomNo, opt, salt){
     opt = opt || {};
-    var rnd = mulberry32(hash32(Math.imul(seed,1009) + Math.imul(roomNo,7919) + roomNo*31));
+    var rnd = mulberry32(hash32(Math.imul(seed,1009) + Math.imul(roomNo,7919) + roomNo*31 + Math.imul(salt||0, 104729)));
     var theme;
     if(opt.forceThemeName){
       var fn2 = THEMES.filter(function(t){ return t.name === opt.forceThemeName; });
@@ -1470,31 +1525,48 @@
       for(var j=0;j<h;j++) for(var i=0;i<w;i++) if(!free(x+i,y+j)) return false;
       return true;
     }
+    function commit(t, x, y){
+      var f = {key:t.key, name:t.name, x:x, y:y, w:t.w, h:t.h, i:furn.length};
+      if(t.npc) f.npc = true;
+      if(t.walkable) f.walkable = true;
+      furn.push(f);
+      for(var jj=0;jj<t.h;jj++) for(var ii=0;ii<t.w;ii++){
+        var kk = (x+ii)+','+(y+jj);
+        used.add(kk);
+        if(!t.walkable){ blocked.add(kk); tileMap.set(kk, f); }
+      }
+      if(t.npc){
+        /* NPC 주변에 한 칸 여유를 둬서 다른 가구·NPC와 붙지 않게 */
+        for(var ny=f.y-1; ny<=f.y+f.h; ny++) for(var nx=f.x-1; nx<=f.x+f.w; nx++){
+          if(nx<0 || ny<WALL_ROWS || nx>=COLS || ny>=ROWS) continue;
+          if(nx>=f.x && nx<f.x+f.w && ny>=f.y && ny<f.y+f.h) continue;
+          used.add(nx+','+ny);
+        }
+      }
+      return f;
+    }
     function placeFurn(t){
-      for(var att=0; att<70; att++){
+      for(var att=0; att<90; att++){
         var x = Math.floor(rnd()*(COLS-t.w+1));
         var y = WALL_ROWS + Math.floor(rnd()*(ROWS-WALL_ROWS-t.h+1));
         if(!fits(x,y,t.w,t.h)) continue;
-        var f = {key:t.key, name:t.name, x:x, y:y, w:t.w, h:t.h, i:furn.length};
-        if(t.npc) f.npc = true;
-        if(t.walkable) f.walkable = true;
-        furn.push(f);
-        for(var jj=0;jj<t.h;jj++) for(var ii=0;ii<t.w;ii++){
-          var kk = (x+ii)+','+(y+jj);
-          used.add(kk);
-          if(!t.walkable){ blocked.add(kk); tileMap.set(kk, f); }
-        }
-        if(t.npc){
-          /* NPC 주변에 한 칸 여유를 둬서 다른 가구·NPC와 붙지 않게 */
-          for(var ny=f.y-1; ny<=f.y+f.h; ny++) for(var nx=f.x-1; nx<=f.x+f.w; nx++){
-            if(nx<0 || ny<WALL_ROWS || nx>=COLS || ny>=ROWS) continue;
-            if(nx>=f.x && nx<f.x+f.w && ny>=f.y && ny<f.y+f.h) continue;
-            used.add(nx+','+ny);
-          }
-        }
-        return f;
+        return commit(t, x, y);
       }
       return null;
+    }
+    function placeFixed(t, x, y){
+      var j, i, xx, yy;
+      for(j=0;j<t.h;j++) for(i=0;i<t.w;i++){
+        xx=x+i; yy=y+j;
+        if(xx<0 || yy<WALL_ROWS || xx>=COLS || yy>=ROWS) return null;
+        if(blocked.has(xx+','+yy) || used.has(xx+','+yy)) return null;
+        if(yy===WALL_ROWS && (xx===doorX || xx===doorX+1)) return null;
+      }
+      return commit(t, x, y);
+    }
+    function runPool(pool){
+      var kpool = pool ? shuffleArr(pool.slice(), rnd) : [];
+      for(var kp=0; kp<kpool.length; kp++) placeFurn(kpool[kp]);
     }
     var decos = [];
     function addDeco(key, name, n){
@@ -1504,54 +1576,66 @@
       }
     }
 
-    if(kind === 'room'){
-      /* ---- 기존 실내 방 생성 흐름 그대로 ---- */
-      var rugN = 1 + (rnd()<0.55?1:0);
-      for(var n=0;n<rugN;n++){
-        for(var a=0;a<40;a++){
-          var rx = Math.floor(rnd()*COLS), ry = WALL_ROWS+Math.floor(rnd()*(ROWS-WALL_ROWS));
-          if(!fits(rx,ry,2,2)) continue;
-          furn.push({key:'rug', name:'러그', x:rx, y:ry, w:2, h:2, i:furn.length, walkable:true});
-          for(var j2=0;j2<2;j2++) for(var i2=0;i2<2;i2++) used.add((rx+i2)+','+(ry+j2));
-          break;
-        }
-      }
-      var pool = shuffleArr(TYPES.filter(function(t){ return t.key!=='rug'; }).slice(), rnd);
-      var want = 6 + Math.floor(rnd()*4);
-      var count = 0;
-      for(var p=0;p<pool.length && count<want;p++){
-        var t = pool[p];
-        for(var att=0; att<70; att++){
-          var x = Math.floor(rnd()*(COLS-t.w+1));
-          var y = WALL_ROWS + Math.floor(rnd()*(ROWS-WALL_ROWS-t.h+1));
-          if(!fits(x,y,t.w,t.h)) continue;
-          var f = {key:t.key, name:t.name, x:x, y:y, w:t.w, h:t.h, i:furn.length};
-          furn.push(f); count++;
-          for(var jj=0;jj<t.h;jj++) for(var ii=0;ii<t.w;ii++){
-            var kk = (x+ii)+','+(y+jj);
-            used.add(kk); blocked.add(kk); tileMap.set(kk, f);
-          }
-          break;
-        }
-      }
+    /* ---------- 장소별 배치 ---------- */
+    if(kind === 'classroom'){
+      /* 교실 뒤편 : 책걸상이 오와열 종대로 빽빽하게 (5열 × 4줄 = 20개) */
+      doorX = [0,2,4,8,10,12][Math.floor(rnd()*6)];
+      var cxA = [0,3,6,9,12], cyA = [3,5,7,9];
+      for(var ra=0; ra<cyA.length; ra++) for(var ca=0; ca<cxA.length; ca++) placeFixed(KN.desk, cxA[ca], cyA[ra]);
+      placeFixed(KN.tdesk, 6, 2);
+      placeFixed(KN.locker, 14, 2); placeFixed(KN.locker, 14, 4); placeFixed(KN.locker, 14, 6);
+      placeFixed(KN.clean, 11, 10);
+    } else if(kind === 'comlab'){
+      /* 학교 컴퓨터실 : 베이지 CRT 책상이 오와열로 빡빡하게 (5열 × 4줄 = 20개) */
+      doorX = [0,2,4,8,10,12][Math.floor(rnd()*6)];
+      var cbA = [0,3,6,9,12], cyB = [3,5,7,9];
+      for(var rb=0; rb<cyB.length; rb++) for(var cb=0; cb<cbA.length; cb++) placeFixed(KN.comdesk, cbA[cb], cyB[rb]);
+      placeFixed(KN.tdesk, 6, 2);
+      placeFixed(KN.floppybox, 14, 2); placeFixed(KN.floppybox, 14, 4);
+      placeFixed(KN.shoecover, 13, 10); placeFixed(KN.shoecover, 14, 10);
+      placeFixed(KN.floppybox, 0, 10);
+    } else if(kind === 'academy'){
+      /* 학원 : 자습 칸막이 책상 3열 × 3줄 + 자판기 + 강사 책상 */
+      doorX = [0,3,6,9][Math.floor(rnd()*4)];
+      var ccA = [1,5,9], cyC = [3,6,9];
+      for(var rc=0; rc<cyC.length; rc++) for(var cc=0; cc<ccA.length; cc++) placeFixed(KN.cubicle, ccA[cc], cyC[rc]);
+      placeFixed(KN.vending, 12, 2);
+      placeFixed(KN.adesk, 12, 5);
+      placeFixed(KN.drinkfridge, 14, 7);
+      placeFixed(KN.stool, 12, 8); placeFixed(KN.stool, 13, 8);
+    } else if(kind === 'yard'){
+      placeFurn({key:'npc_dog', name:'누렁이', w:2, h:2, npc:true});
+      runPool(KIND_POOL.yard);
+    } else if(kind === 'alley'){
+      placeFurn({key:'npc_ddakji', name:'딱지치는 애들', w:2, h:2, npc:true});
+      runPool(KIND_POOL.alley);
+      addDeco('manhole', '하수도 뚜껑', 2);
+      addDeco('ddakji', '딱지', 4);
+      addDeco('pokesticker', '포켓몬 딱지', 3);
+    } else if(kind === 'schoolyard'){
+      placeFurn({key:'npc_run', name:'흰 체육복 입은 애들', w:2, h:2, npc:true});
+      placeFurn({key:'npc_milk', name:'우유 들고 장난치는 애들', w:2, h:2, npc:true});
+      runPool(KIND_POOL.schoolyard);
+    } else if(kind === 'living'){
+      /* 그 시절 거실 : 낡은 TV + CRT 책상은 자리를 잡아 두고 나머지를 채운다 */
+      placeFixed(KN.tvOld, 6, 3);
+      placeFixed(KN.crtdesk, 10, 3);
+      runPool([KN.sofa, KN.vcr, KN.oldfan, KN.stool]);
+    } else if(kind === 'stationery'){
+      placeFixed(KN.paperboard, 2, 3);
+      placeFixed(KN.snackrack, 6, 3);
+      runPool([KN.eggacha, KN.eggacha, KN.counter, KN.paperboard]);
+    } else if(kind === 'super'){
+      placeFixed(KN.freezer, 6, 3);
+      runPool([KN.snackshelf, KN.snackshelf, KN.counter, KN.fridge, KN.drinkfridge]);
+    } else if(kind === 'tteokbokki'){
+      placeFixed(KN.tteok, 2, 3);
+      placeFixed(KN.odeng, 5, 3);
+      runPool([KN.stable, KN.stable, KN.gchair, KN.gchair, KN.gchair, KN.fridge, KN.odeng]);
+    } else if(kind === 'arcade'){
+      runPool(KIND_POOL.arcade);
     } else {
-      /* ---- 장소별 생성 ---- */
-      if(kind === 'alley'){
-        blocked.add('0,2'); used.add('0,2');
-        blocked.add('14,2'); used.add('14,2');
-        placeFurn({key:'npc_ddakji', name:'딱지치는 애들', w:2, h:2, npc:true});
-      } else if(kind === 'schoolyard'){
-        placeFurn({key:'npc_run', name:'흰 체육복 입은 애들', w:2, h:2, npc:true});
-        placeFurn({key:'npc_milk', name:'우유 들고 장난치는 애들', w:2, h:2, npc:true});
-      }
-      var kpool = KIND_POOL[kind] ? shuffleArr(KIND_POOL[kind].slice(), rnd) : [];
-      for(var kp=0; kp<kpool.length; kp++) placeFurn(kpool[kp]);
-
-      if(kind === 'alley'){
-        addDeco('manhole', '하수도 뚜껑', 2);
-        addDeco('ddakji', '딱지', 3);
-        addDeco('pokesticker', '포켓몬 딱지', 2);
-      }
+      runPool(KIND_POOL[kind] || []);
     }
 
     var wallItems = [];
@@ -1586,6 +1670,7 @@
     return {theme:theme, doorX:doorX, furn:furn, wallItems:wallItems,
             sparkles:sparkles, blocked:blocked, tileMap:tileMap, room:roomNo, weather:weather};
   }
+
   /* ---------------- drawing primitives ---------------- */
   function rect(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x|0,y|0,w|0,h|0); }
 
@@ -1868,6 +1953,7 @@
         rect(g,X+3,Y+12,2,3,'#5a3822'); rect(g,X+11,Y+12,2,3,'#5a3822');
         break;
       case 'tv':
+        if(kind === 'living'){ drawTvOld(g, X, Y); break; }
         rect(g,X+1,Y+3,14,10,'#2f2f3a');
         rect(g,X+2,Y+4,12,7,'#5f8fb0');
         rect(g,X+2,Y+4,12,2,'#9dc7e0');
@@ -1902,7 +1988,7 @@
       case 'sump': drawSump(g,X,Y); break;
       case 'studentdesk': drawStudentDesk(g,X,Y); break;
       case 'locker': drawLocker(g,X,Y); break;
-      case 'teacherdesk': drawTeacherDesk(g,X,Y); break;
+      case 'teacherdesk': if(kind === 'comlab'){ drawTdeskCom(g,X,Y); } else { drawTeacherDesk(g,X,Y); } break;
       case 'cleanbox': drawCleanBox(g,X,Y); break;
       case 'tteok': drawTteok(g,X,Y); break;
       case 'snacktable': drawSnackTable(g,X,Y); break;
@@ -1933,6 +2019,45 @@
       case 'comdesk': drawComDesk(g,X,Y); break;
       case 'floppybox': drawFloppyBox(g,X,Y); break;
       case 'circus': drawCircusCab(g,X,Y); break;
+      /* ---- 3차 : 17개 장소 시그니처 오브젝트 ---- */
+      case 'tractor': drawTractor(g,X,Y); break;
+      case 'dogbowl': drawDogBowl(g,X,Y); break;
+      case 'pump': drawPump(g,X,Y); break;
+      case 'pepper': drawPepper(g,X,Y); break;
+      case 'persimmon': drawPersimmon(g,X,Y); break;
+      case 'jang': drawJang(g,X,Y); break;
+      case 'yogang': drawYogang(g,X,Y); break;
+      case 'soban': drawSoban(g,X,Y); break;
+      case 'sewing': drawSewing(g,X,Y); break;
+      case 'bandaji': drawBandaji(g,X,Y); break;
+      case 'agungi': drawAgungi(g,X,Y); break;
+      case 'gamasot': drawGamasot(g,X,Y); break;
+      case 'bujigaengi': drawBujigaengi(g,X,Y); break;
+      case 'jangjak': drawJangjak(g,X,Y); break;
+      case 'hangari': drawHangari(g,X,Y); break;
+      case 'chansad': drawChansad(g,X,Y); break;
+      case 'bottlepot': drawBottlePot(g,X,Y); break;
+      case 'styropot': drawStyropot(g,X,Y); break;
+      case 'mathbook': drawMathBook(g,X,Y); break;
+      case 'refshelf': drawRefShelf(g,X,Y); break;
+      case 'collection': drawCollection(g,X,Y); break;
+      case 'bookcounter': drawBookCounter(g,X,Y); break;
+      case 'cubicle': drawCubicle(g,X,Y); break;
+      case 'vending': drawVending(g,X,Y); break;
+      case 'adesk': drawAdesk(g,X,Y); break;
+      case 'boxpile': drawBoxPile(g,X,Y); break;
+      case 'tapebox': drawTapeBox(g,X,Y); break;
+      case 'oldfan': drawOldFan(g,X,Y); break;
+      case 'rustbike': drawRustBike(g,X,Y); break;
+      case 'oldshelf': drawOldShelf(g,X,Y); break;
+      case 'sofa': drawSofa(g,X,Y); break;
+      case 'vcr': drawVcr(g,X,Y); break;
+      case 'paperboard': drawPaperBoard(g,X,Y); break;
+      case 'snackrack': drawSnackRack(g,X,Y); break;
+      case 'odeng': drawOdeng(g,X,Y); break;
+      case 'ddr': drawDDR(g,X,Y); break;
+      case 'racing': drawRacing(g,X,Y); break;
+      case 'shoecover': drawShoeCover(g,X,Y); break;
       default:
         rect(g,X+2,Y+2,12,12,'#7a6a8a');
     }
@@ -1942,43 +2067,6 @@
   /* =========================================================
      90년대 후반 ~ 2000년대 초 장소별 가구/소품 도트
   ========================================================= */
-  function drawTekken(g, X, Y){
-    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
-    rect(g, X+1, Y+1, 30, 30, '#3a1620');
-    rect(g, X+2, Y+1, 28, 29, '#c8202e');
-    rect(g, X+2, Y+1, 28, 2, '#ff5a3c');
-    rect(g, X+2, Y+28, 28, 2, '#7a1020');
-    rect(g, X+4, Y+1, 24, 4, '#ffd23e');
-    rect(g, X+7, Y+2, 18, 2, '#e8402f');
-    rect(g, X+4, Y+5, 24, 15, '#15121c');
-    rect(g, X+6, Y+7, 20, 11, '#1b1430');
-    rect(g, X+7, Y+8, 8, 2, '#ffd23e'); rect(g, X+7, Y+8, 8, 1, '#fff3a0');
-    rect(g, X+17, Y+8, 8, 2, '#ff4a3a'); rect(g, X+17, Y+8, 8, 1, '#ff8a70');
-    rect(g, X+15, Y+8, 2, 2, '#ffffff');
-    rect(g, X+6, Y+16, 20, 2, '#3a2a50');
-    rect(g, X+9, Y+10, 3, 2, '#f4f0e8');
-    rect(g, X+8, Y+11, 1, 1, '#e8402f');
-    rect(g, X+8, Y+12, 5, 3, '#f4f0e8');
-    rect(g, X+13, Y+11, 2, 1, '#f4f0e8');
-    rect(g, X+8, Y+15, 2, 1, '#f4f0e8'); rect(g, X+11, Y+15, 2, 1, '#f4f0e8');
-    rect(g, X+21, Y+10, 3, 2, '#f2c090');
-    rect(g, X+20, Y+12, 5, 3, '#2b2b3a');
-    rect(g, X+18, Y+12, 2, 1, '#2b2b3a');
-    rect(g, X+20, Y+15, 2, 1, '#2b2b3a'); rect(g, X+23, Y+15, 2, 1, '#2b2b3a');
-    rect(g, X+15, Y+13, 2, 2, '#ffe066');
-    rect(g, X+3, Y+20, 26, 5, '#232330');
-    rect(g, X+3, Y+20, 26, 1, '#4a4a5c');
-    rect(g, X+7, Y+23, 1, 2, '#9a9aa8');
-    rect(g, X+6, Y+21, 3, 2, '#e8402f');
-    rect(g, X+15, Y+22, 2, 2, '#ffd23e');
-    rect(g, X+18, Y+22, 2, 2, '#3fa0ff');
-    rect(g, X+21, Y+22, 2, 2, '#4fd06a');
-    rect(g, X+24, Y+22, 2, 2, '#ff5aa0');
-    rect(g, X+8, Y+26, 16, 5, '#1b1620');
-    rect(g, X+10, Y+27, 2, 3, '#ffd23e');
-    drawPFont(g, X+13, Y+27, '100', '#ffd23e', 1);
-  }
-
   function drawBubbleCab(g, X, Y){
     rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
     rect(g, X+1, Y+1, 30, 30, '#102c44');
@@ -2132,36 +2220,6 @@
     rect(g, X+24, Y+7, 2, 2, '#a5803a');
   }
 
-  function drawPayphone(g, X, Y){
-    rect(g, X+1, Y+31, 14, 1, 'rgba(0,0,0,.35)');
-    rect(g, X+1, Y+1, 14, 30, '#6f7a82');
-    rect(g, X+2, Y+1, 12, 29, '#c8d2d8');
-    rect(g, X+1, Y, 14, 4, '#1f7a70');
-    rect(g, X+2, Y+1, 12, 2, '#2f9a8a');
-    rect(g, X+3, Y+1, 10, 1, '#8fe0d0');
-    rect(g, X+2, Y+5, 12, 16, '#3a5a70');
-    rect(g, X+3, Y+6, 10, 14, '#bfe4f4');
-    rect(g, X+4, Y+7, 2, 5, '#e8f8ff');
-    rect(g, X+5, Y+9, 7, 9, '#8a98a2');
-    rect(g, X+6, Y+10, 5, 7, '#dfe8ee');
-    rect(g, X+3, Y+8, 2, 6, '#2f5fa8');
-    rect(g, X+3, Y+8, 2, 2, '#5f8fd8');
-    rect(g, X+3, Y+12, 2, 2, '#1f4a88');
-    rect(g, X+6, Y+10, 5, 2, '#1a3a3a');
-    rect(g, X+7, Y+10, 3, 1, '#7fe0b0');
-    var bxp=[6,8,10];
-    for(var r=0;r<2;r++) for(var c=0;c<3;c++) rect(g, X+bxp[c], Y+13+r*2, 1, 1, '#3a4a5a');
-    rect(g, X+11, Y+10, 1, 3, '#3a4a5a');
-    rect(g, X+11, Y+10, 1, 1, '#ffd23e');
-    rect(g, X+6, Y+18, 4, 2, '#2a3a44');
-    rect(g, X+2, Y+21, 12, 9, '#2f5fa8');
-    rect(g, X+2, Y+21, 12, 1, '#5f8fd8');
-    rect(g, X+4, Y+23, 8, 5, '#ffd23e');
-    rect(g, X+5, Y+24, 2, 3, '#2a3a44'); rect(g, X+8, Y+24, 2, 3, '#2a3a44'); rect(g, X+6, Y+26, 3, 1, '#2a3a44');
-    rect(g, X+12, Y+2, 1, 27, '#9fb0ba');
-    rect(g, X+13, Y+24, 1, 4, '#1f3f7a');
-  }
-
   function drawGacha(g, X, Y){
     rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.3)');
     blob(g, X+8, Y+5, 5, 3, '#8fb8d0');
@@ -2232,25 +2290,6 @@
     rect(g, X+8, Y+7, 1, 3, '#9fd8f4');
     rect(g, X+7, Y+8, 1, 1, '#d8f0ff');
     rect(g, X+2, Y+3, 3, 1, '#e8404a');
-  }
-
-  function drawStudentDesk(g, X, Y){
-    rect(g, X+2, Y+14, 28, 2, 'rgba(0,0,0,.3)');
-    rect(g, X+1, Y+5, 22, 5, '#b07a45');
-    rect(g, X+1, Y+5, 22, 1, '#d9a468');
-    rect(g, X+1, Y+9, 22, 1, '#8a5a30');
-    rect(g, X+3, Y+10, 2, 5, '#7a5030');
-    rect(g, X+19, Y+10, 2, 5, '#7a5030');
-    rect(g, X+4, Y+6, 6, 3, '#f4f0e0');
-    rect(g, X+4, Y+6, 6, 1, '#c8c0a8');
-    rect(g, X+13, Y+6, 5, 1, '#ffd23e');
-    rect(g, X+12, Y+7, 1, 1, '#e8404a');
-    rect(g, X+24, Y+8, 7, 4, '#9a6a3c');
-    rect(g, X+24, Y+8, 7, 1, '#c9945e');
-    rect(g, X+28, Y+2, 3, 8, '#9a6a3c');
-    rect(g, X+28, Y+2, 1, 8, '#c9945e');
-    rect(g, X+24, Y+12, 2, 3, '#7a5030');
-    rect(g, X+29, Y+12, 2, 3, '#7a5030');
   }
 
   function drawLocker(g, X, Y){
@@ -2928,7 +2967,8 @@
       var f = R.furn[i];
       if(!f.npc) continue;
       var X = f.x*TILE, Y = f.y*TILE;
-      if(f.key === 'npc_ddakji') drawNpcDdakji(g, X, Y, ts);
+      if(f.key === 'npc_dog') drawNpcDog(g, X, Y, ts);
+      else if(f.key === 'npc_ddakji') drawNpcDdakji(g, X, Y, ts);
       else if(f.key === 'npc_run') drawNpcRun(g, X, Y, ts);
       else if(f.key === 'npc_milk') drawNpcMilk(g, X, Y, ts);
     }
@@ -2950,24 +2990,31 @@
     }
   }
 
+  /* =========================================================
+     장소별 문
+  ========================================================= */
   function drawDoor(g, doorX, th, kind){
     var X = doorX*TILE;
     if(!kind) kind = (th && th.kind) || 'room';
     switch(kind){
+      case 'yard': drawDoorWoodGate(g, X); return;
+      case 'hanok': drawDoorHanok(g, X); return;
+      case 'oldkitchen': drawDoorClass(g, X, true); return;
+      case 'rooftop': drawDoorRooftop(g, X); return;
+      case 'bookstore': drawDoorGlass(g, X, '#7a4a28'); return;
+      case 'academy': drawDoorGlass(g, X, '#2f5fa8'); return;
+      case 'storage': drawDoorStorage(g, X); return;
+      case 'living': drawDoorLiving(g, X); return;
+      case 'stationery': drawDoorGlass(g, X, '#2f7a4a'); return;
+      case 'super': drawDoorGlass(g, X, '#2f6fb0'); return;
+      case 'tteokbokki': drawDoorGlass(g, X, '#d23a2a'); return;
       case 'arcade': drawDoorArcade(g, X); return;
       case 'alley': drawDoorAlley(g, X); return;
       case 'schoolyard': drawDoorSchool(g, X); return;
-      case 'backyard': drawDoorWoodGate(g, X); return;
       case 'classroom': drawDoorClass(g, X); return;
-      case 'snack': drawDoorGlass(g, X, '#d23a2a'); return;
-      case 'mart': drawDoorGlass(g, X, '#2f6fb0'); return;
-      case 'kitchen': drawDoorClass(g, X, true); return;
-      case 'pcroom': drawDoorPc(g, X); return;
-      case 'library': drawDoorClass(g, X, false, true); return;
-      case 'video': drawDoorVideo(g, X); return;
       case 'comlab': drawDoorClass(g, X, true); return;
+      case 'video': drawDoorVideo(g, X); return;
     }
-    /* 기본: 실내 방 문 */
     rect(g,X-1,0,2,34,'#211528');
     rect(g,X+31,0,2,34,'#211528');
     rect(g,X,0,32,2,'#211528');
@@ -2978,6 +3025,48 @@
     rect(g,X+5,24,22,1,'#3a2540');
     rect(g,X+25,16,2,2,'#ffd05e');
     rect(g,X+3,30,26,2,'#7a5f3a');
+  }
+
+  function drawDoorHanok(g, X){
+    rect(g, X-1, 0, 34, 34, '#5a3f26');
+    rect(g, X+1, 2, 30, 31, '#7a5530'); rect(g, X+1, 2, 30, 2, '#a0703a');
+    rect(g, X+3, 5, 12, 27, '#f6edd4'); rect(g, X+17, 5, 12, 27, '#f6edd4');
+    for(var i=0;i<4;i++){ rect(g, X+3+i*4, 5, 1, 27, '#7a5530'); rect(g, X+17+i*4, 5, 1, 27, '#7a5530'); }
+    for(i=0;i<6;i++){ rect(g, X+3, 5+i*5, 12, 1, '#7a5530'); rect(g, X+17, 5+i*5, 12, 1, '#7a5530'); }
+    rect(g, X+1, 2, 30, 2, '#8a623c');
+    rect(g, X+14, 16, 2, 4, '#c9a04a'); rect(g, X+16, 16, 2, 4, '#c9a04a');
+    rect(g, X-1, 32, 34, 2, '#3f2c1a');
+  }
+
+  function drawDoorRooftop(g, X){
+    rect(g, X-1, 0, 34, 34, '#1c2036');
+    rect(g, X+1, 2, 30, 31, '#4a5670'); rect(g, X+1, 2, 30, 2, '#7a88a8');
+    rect(g, X+5, 6, 22, 12, '#1a2038'); rect(g, X+6, 7, 20, 10, '#ffd27a'); rect(g, X+6, 7, 20, 2, '#fff0b8'); rect(g, X+15, 7, 2, 10, '#8a5a2a');
+    rect(g, X+24, 20, 2, 4, '#d8d0b8');
+    rect(g, X+4, 22, 24, 8, '#3a4460'); rect(g, X+4, 22, 24, 1, '#5a688a');
+    ktext(g, X+6, 24, '옥탑방', '#bfe4ff', 5);
+    rect(g, X-1, 32, 34, 2, '#0c1020');
+  }
+
+  function drawDoorStorage(g, X){
+    rect(g, X-1, 0, 34, 34, '#2a2620');
+    rect(g, X+1, 2, 30, 31, '#6f7a80');
+    for(var i=0;i<7;i++){ rect(g, X+1, 3+i*5, 30, 3, '#8a949a'); rect(g, X+1, 5+i*5, 30, 1, '#4f585e'); }
+    rect(g, X+22, 18, 3, 5, '#c8a04a'); rect(g, X+23, 19, 1, 3, '#5a4a20');
+    R2(g, X+5, 25, 14, 6, '#c8403a'); ktext(g, X+7, 26, '창고', '#ffe9c0', 4);
+    rect(g, X-3, 0, 4, 34, '#3a352c'); rect(g, X+31, 0, 4, 34, '#3a352c');
+    rect(g, X-1, 32, 34, 2, '#1c1814');
+  }
+
+  function drawDoorLiving(g, X){
+    rect(g, X-1, 0, 34, 34, '#3a2c20');
+    rect(g, X+1, 2, 30, 31, '#8a6a4a'); rect(g, X+1, 2, 30, 2, '#b08a62');
+    rect(g, X+4, 5, 24, 8, '#c9a878'); rect(g, X+4, 5, 24, 1, '#e0c090'); rect(g, X+15, 5, 2, 8, '#8a6a4a');
+    rect(g, X+22, 18, 3, 3, '#d8d0b8');
+    rect(g, X+6, 16, 5, 2, '#c8403a');
+    rect(g, X+4, 22, 24, 9, '#7a5c40'); rect(g, X+4, 22, 24, 1, '#a07c58');
+    rect(g, X+8, 25, 16, 3, '#5a4230'); rect(g, X+10, 26, 12, 1, '#c8a878');
+    rect(g, X-1, 32, 34, 2, '#2a1e14');
   }
 
   function drawDoorArcade(g, X){
@@ -3083,6 +3172,697 @@
     rect(g, X+5, 20, 22, 10, '#1c2340');
     rect(g, X+10, 22, 12, 7, '#3fd6d0');
     drawPFont(g, X+13, 23, 'PC', '#0f1322', 1);
+  }
+
+  /* =========================================================
+     3차 : 17개 장소 시그니처 오브젝트 도트
+  ========================================================= */
+  function blitHalf(g, x, y, rows, pal){
+    for(var j=0; j<8; j++){
+      var row = rows[j*2] || '';
+      for(var i2=0; i2<8; i2++){
+        var ch = row.charAt(i2*2);
+        if(ch==='.' || ch===' ') continue;
+        var col = pal[ch]; if(!col) continue;
+        g.fillStyle = col; g.fillRect(x+i2, y+j, 1, 1);
+      }
+    }
+  }
+
+  /* ---------- 시골 할머니 마당 ---------- */
+  function drawDogBowl(g, X, Y){
+    blob(g, X+8, Y+13, 6, 2, 'rgba(0,0,0,.22)');
+    rect(g, X+2, Y+8, 12, 5, '#5a8fd0');
+    rect(g, X+2, Y+8, 12, 2, '#8ab8e8');
+    rect(g, X+3, Y+7, 10, 2, '#3a6aa8');
+    rect(g, X+4, Y+6, 8, 3, '#8a5a2a');
+    rect(g, X+5, Y+5, 2, 2, '#b07a3a'); rect(g, X+9, Y+6, 2, 1, '#b07a3a');
+    rect(g, X+7, Y+4, 3, 1, '#f4f0e6');
+    rect(g, X+6, Y+3, 1, 1, '#f4f0e6'); rect(g, X+10, Y+3, 1, 1, '#f4f0e6');
+    rect(g, X+4, Y+11, 8, 1, '#2f5a98');
+  }
+  function drawTractor(g, X, Y){
+    rect(g, X+2, Y+29, 28, 2, 'rgba(0,0,0,.28)');
+    blob(g, X+10, Y+22, 8, 8, '#1c1c22');
+    blob(g, X+10, Y+22, 6, 6, '#3a3a44');
+    blob(g, X+10, Y+22, 3, 3, '#c8c0a8');
+    rect(g, X+6, Y+16, 8, 2, '#1c1c22'); rect(g, X+6, Y+27, 8, 2, '#1c1c22');
+    rect(g, X+3, Y+21, 2, 3, '#1c1c22'); rect(g, X+15, Y+21, 2, 3, '#1c1c22');
+    blob(g, X+25, Y+25, 6, 6, '#1c1c22');
+    blob(g, X+25, Y+25, 4, 4, '#3a3a44');
+    blob(g, X+25, Y+25, 2, 2, '#c8c0a8');
+    rect(g, X+13, Y+12, 15, 7, '#c8302a'); rect(g, X+13, Y+12, 15, 2, '#e8544a');
+    rect(g, X+22, Y+10, 5, 3, '#b02822');
+    rect(g, X+14, Y+18, 13, 2, '#8a1c18');
+    rect(g, X+8, Y+6, 12, 2, '#e8544a'); rect(g, X+8, Y+6, 12, 1, '#ff8a70');
+    rect(g, X+9, Y+8, 2, 8, '#3a3a44'); rect(g, X+17, Y+8, 2, 8, '#3a3a44');
+    rect(g, X+11, Y+8, 6, 6, 'rgba(180,220,240,.55)');
+    rect(g, X+11, Y+13, 5, 3, '#3a2a20');
+    rect(g, X+18, Y+9, 1, 4, '#2a2a30'); rect(g, X+17, Y+8, 4, 1, '#2a2a30');
+    rect(g, X+24, Y+3, 2, 8, '#8a8f96'); rect(g, X+24, Y+2, 3, 2, '#5a5f66');
+    rect(g, X+27, Y+13, 2, 3, '#ffe08a');
+  }
+  function drawPump(g, X, Y){
+    rect(g, X+3, Y+13, 10, 2, 'rgba(0,0,0,.25)');
+    rect(g, X+6, Y+8, 4, 6, '#3f7a5a'); rect(g, X+6, Y+8, 1, 6, '#5fa07a');
+    rect(g, X+4, Y+12, 8, 2, '#2f5f46');
+    rect(g, X+9, Y+9, 5, 2, '#3f7a5a'); rect(g, X+13, Y+10, 1, 2, '#3f7a5a');
+    rect(g, X+7, Y+4, 2, 5, '#4f8f6a');
+    rect(g, X+4, Y+3, 8, 1, '#8fb8a0'); rect(g, X+11, Y+1, 2, 3, '#5a8f74');
+    rect(g, X+5, Y+1, 4, 1, '#8fb8a0');
+    rect(g, X+7, Y+12, 2, 1, '#bfe4f0');
+  }
+  function drawPepper(g, X, Y){
+    blob(g, X+16, Y+10, 14, 5, '#b89a5a'); blob(g, X+16, Y+9, 13, 4, '#d8bc78'); blob(g, X+16, Y+9, 11, 3, '#e8d090');
+    for(var i=0;i<9;i++){
+      var px = X+5 + (i*11)%22, py = Y+6 + (i*5)%6;
+      rect(g, px, py, 4, 2, '#d8302a'); rect(g, px+1, py, 2, 1, '#ff5a4a');
+      rect(g, px+4, py, 2, 1, '#3f8a3a');
+    }
+    for(i=0;i<5;i++) rect(g, X+8+(i*13)%18, Y+11, 3, 1, '#e8403a');
+  }
+  function drawPersimmon(g, X, Y){
+    rect(g, X+2, Y+29, 28, 2, 'rgba(0,0,0,.22)');
+    rect(g, X+14, Y+14, 4, 15, '#6b4a2c'); rect(g, X+14, Y+14, 1, 15, '#8a623c');
+    rect(g, X+10, Y+12, 5, 3, '#6b4a2c'); rect(g, X+17, Y+11, 5, 3, '#6b4a2c');
+    blob(g, X+15, Y+8, 13, 7, '#3f8a45'); blob(g, X+10, Y+6, 8, 5, '#4f9a55'); blob(g, X+21, Y+7, 8, 5, '#5cb063');
+    blob(g, X+15, Y+12, 10, 4, '#357a3c');
+    var kk=[[6,8],[13,10],[21,7],[24,12],[11,13],[17,13]];
+    for(var i=0;i<kk.length;i++){ rect(g, X+kk[i][0], Y+kk[i][1], 4, 4, '#f08a2a'); rect(g, X+kk[i][0], Y+kk[i][1], 2, 2, '#ffb04a'); rect(g, X+kk[i][0]+1, Y+kk[i][1], 2, 1, '#4a6a2a'); }
+    rect(g, X+15, Y+17, 2, 1, '#ffb04a'); rect(g, X+8, Y+18, 2, 2, '#ff9a3a');
+  }
+
+  /* ---------- 할머니 댁 안방 ---------- */
+  function drawJang(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+1, 30, 29, '#2a1810');
+    rect(g, X+2, Y+2, 28, 27, '#3a2218');
+    rect(g, X+2, Y+2, 28, 2, '#5a3a28');
+    rect(g, X+2, Y+9, 28, 1, '#1c0f0a');
+    for(var i=0;i<4;i++){ rect(g, X+3+i*7, Y+3, 6, 5, '#4a2c1e'); rect(g, X+4+i*7, Y+4, 4, 3, '#5c3a2a'); rect(g, X+5+i*7, Y+5, 2, 1, '#d8b060'); }
+    rect(g, X+3, Y+11, 12, 15, '#4a2c1e'); rect(g, X+17, Y+11, 12, 15, '#4a2c1e');
+    rect(g, X+4, Y+12, 10, 13, '#3a2218'); rect(g, X+18, Y+12, 10, 13, '#3a2218');
+    var flo = [[9,16,'#ffb8c4','#7fd0ff'],[9,20,'#ffe08a','#b8f0a0'],[23,16,'#7fd0ff','#ffb8c4'],[23,20,'#b8f0a0','#ffe08a']];
+    for(i=0;i<flo.length;i++){
+      var fx2=X+flo[i][0], fy2=Y+flo[i][1];
+      rect(g, fx2-1, fy2, 2, 2, flo[i][2]); rect(g, fx2+1, fy2, 2, 2, flo[i][2]);
+      rect(g, fx2, fy2-1, 2, 2, flo[i][2]); rect(g, fx2, fy2+1, 2, 2, flo[i][2]);
+      rect(g, fx2, fy2, 2, 2, flo[i][3]);
+      rect(g, fx2-2, fy2+2, 1, 2, '#7fbf8a'); rect(g, fx2+3, fy2+2, 1, 2, '#7fbf8a');
+    }
+    rect(g, X+13, Y+18, 2, 3, '#d8b060'); rect(g, X+17, Y+18, 2, 3, '#d8b060');
+    rect(g, X+1, Y+2, 1, 27, '#d8b060'); rect(g, X+30, Y+2, 1, 27, '#d8b060');
+    rect(g, X+3, Y+28, 3, 3, '#1c0f0a'); rect(g, X+26, Y+28, 3, 3, '#1c0f0a');
+  }
+  function drawYogang(g, X, Y){
+    rect(g, X+3, Y+14, 10, 2, 'rgba(0,0,0,.25)');
+    blob(g, X+8, Y+9, 5, 4, '#e8ecf0'); blob(g, X+8, Y+9, 4, 3, '#f8fafc');
+    rect(g, X+4, Y+6, 9, 2, '#c8d0d8');
+    rect(g, X+3, Y+4, 11, 2, '#dfe6ec'); rect(g, X+4, Y+3, 9, 2, '#f4f8fa');
+    rect(g, X+7, Y+1, 3, 2, '#2f5aa8'); rect(g, X+8, Y+2, 1, 1, '#8ab0e8');
+    rect(g, X+11, Y+5, 3, 4, '#c8d0d8');
+    rect(g, X+3, Y+9, 1, 4, '#2f5aa8'); rect(g, X+13, Y+9, 1, 4, '#2f5aa8');
+    rect(g, X+5, Y+8, 2, 2, '#2f5aa8');
+  }
+  function drawSoban(g, X, Y){
+    rect(g, X+1, Y+12, 14, 2, 'rgba(0,0,0,.25)');
+    rect(g, X+1, Y+6, 14, 3, '#6b3a1e'); rect(g, X+1, Y+6, 14, 1, '#9a5a30');
+    rect(g, X+2, Y+9, 2, 4, '#4a2610'); rect(g, X+12, Y+9, 2, 4, '#4a2610');
+    rect(g, X+2, Y+11, 12, 1, '#4a2610');
+    blob(g, X+6, Y+4, 3, 2, '#c8a030'); blob(g, X+6, Y+4, 2, 1, '#ffe08a');
+    rect(g, X+10, Y+3, 1, 4, '#8a8f96'); rect(g, X+11, Y+4, 1, 1, '#8a8f96');
+    rect(g, X+9, Y+5, 3, 1, '#e8e0c8');
+  }
+  function drawSewing(g, X, Y){
+    rect(g, X+2, Y+14, 28, 2, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+8, 30, 3, '#8a5a30'); rect(g, X+1, Y+8, 30, 1, '#b07a45');
+    rect(g, X+2, Y+11, 3, 5, '#5a3820'); rect(g, X+27, Y+11, 3, 5, '#5a3820');
+    rect(g, X+5, Y+4, 18, 4, '#1c1c22'); rect(g, X+5, Y+4, 18, 1, '#3a3a44');
+    rect(g, X+5, Y+2, 3, 3, '#1c1c22'); rect(g, X+20, Y+2, 4, 6, '#1c1c22');
+    rect(g, X+4, Y+2, 4, 1, '#3a3a44'); rect(g, X+19, Y+2, 5, 1, '#3a3a44');
+    rect(g, X+8, Y+5, 10, 1, '#d8b060');
+    rect(g, X+9, Y+6, 2, 1, '#d8b060'); rect(g, X+15, Y+6, 2, 1, '#d8b060');
+    rect(g, X+8, Y+7, 1, 2, '#c0c4cc'); rect(g, X+21, Y+2, 2, 2, '#c0c4cc');
+    blob(g, X+25, Y+4, 3, 3, '#2a2a32'); blob(g, X+25, Y+4, 1, 1, '#8a8f96');
+    rect(g, X+12, Y+7, 8, 2, '#e88fa3'); rect(g, X+13, Y+7, 2, 1, '#ffb8c8');
+  }
+  function drawBandaji(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+4, 30, 11, '#4a2c1e'); rect(g, X+2, Y+5, 28, 9, '#6b432a');
+    rect(g, X+1, Y+3, 30, 3, '#8a5a36'); rect(g, X+1, Y+3, 30, 1, '#ab7848');
+    rect(g, X+2, Y+8, 28, 1, '#3a2014');
+    rect(g, X+4, Y+5, 24, 3, '#5a3622');
+    rect(g, X+13, Y+4, 6, 5, '#d8b060'); rect(g, X+15, Y+5, 2, 3, '#8a5a20');
+    rect(g, X+5, Y+10, 6, 3, '#7a4f30'); rect(g, X+21, Y+10, 6, 3, '#7a4f30');
+    rect(g, X+3, Y+5, 1, 9, '#d8b060'); rect(g, X+28, Y+5, 1, 9, '#d8b060');
+    rect(g, X+2, Y+14, 2, 2, '#2a1810'); rect(g, X+28, Y+14, 2, 2, '#2a1810');
+  }
+
+  /* ---------- 시골 부엌 ---------- */
+  function drawAgungi(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+4, 30, 12, '#7a4230');
+    rect(g, X+2, Y+5, 28, 10, '#964e36');
+    for(var r=0;r<3;r++) R2(g, X+2, Y+6+r*3, 28, 1, '#6b3828');
+    for(var c=0;c<5;c++){ R2(g, X+8+c*5, Y+5, 1, 2, '#6b3828'); R2(g, X+5+c*5, Y+8, 1, 2, '#6b3828'); }
+    rect(g, X+7, Y+7, 18, 9, '#1a0f0a');
+    rect(g, X+9, Y+5, 14, 3, '#1a0f0a'); rect(g, X+11, Y+4, 10, 2, '#1a0f0a');
+    R2(g, X+7, Y+7, 18, 1, '#c8603a'); R2(g, X+9, Y+5, 14, 1, '#c8603a'); R2(g, X+11, Y+4, 10, 1, '#c8603a');
+    rect(g, X+9, Y+12, 14, 3, '#3a1a10');
+    rect(g, X+11, Y+12, 10, 2, '#a83a1a'); rect(g, X+13, Y+11, 6, 2, '#e8601a'); rect(g, X+15, Y+11, 2, 1, '#ffd23e');
+    rect(g, X+1, Y+2, 30, 3, '#5a4434'); rect(g, X+1, Y+2, 30, 1, '#7a6250');
+    rect(g, X+12, Y+1, 8, 2, '#3a2a20');
+  }
+  function drawGamasot(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.3)');
+    rect(g, X+2, Y+8, 28, 7, '#7a4230'); rect(g, X+3, Y+9, 26, 5, '#964e36');
+    R2(g, X+3, Y+11, 26, 1, '#6b3828'); R2(g, X+10, Y+9, 1, 6, '#6b3828'); R2(g, X+21, Y+9, 1, 6, '#6b3828');
+    rect(g, X+12, Y+12, 8, 3, '#1a0f0a'); rect(g, X+14, Y+13, 4, 2, '#e8601a');
+    blob(g, X+16, Y+7, 13, 4, '#1c1c20');
+    rect(g, X+3, Y+5, 26, 3, '#2a2a30'); rect(g, X+4, Y+5, 24, 1, '#4a4a54');
+    rect(g, X+2, Y+6, 28, 2, '#1c1c20');
+    rect(g, X+7, Y+2, 18, 3, '#a0703a'); rect(g, X+8, Y+1, 16, 2, '#c8944e');
+    rect(g, X+11, Y+2, 1, 2, '#7a5028'); rect(g, X+16, Y+2, 1, 2, '#7a5028'); rect(g, X+21, Y+2, 1, 2, '#7a5028');
+    rect(g, X+14, Y+0, 4, 2, '#d8a860'); rect(g, X+15, Y+0, 2, 1, '#f4d090');
+  }
+  function drawBujigaengi(g, X, Y){
+    rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.25)');
+    blob(g, X+9, Y+12, 5, 2, '#8a8478'); blob(g, X+9, Y+11, 4, 1, '#a8a294');
+    for(var i=0;i<10;i++) rect(g, X+3+i, Y+2+i, 2, 1, '#6b4a2c');
+    rect(g, X+12, Y+11, 2, 2, '#3a3a44'); rect(g, X+13, Y+9, 1, 2, '#3a3a44');
+    for(i=0;i<8;i++) rect(g, X+5+i, Y+13-Math.floor(i*0.5), 1, 1, '#c8944e');
+  }
+  function drawJangjak(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.28)');
+    function log(x, y, w){
+      rect(g, X+x, Y+y, w, 6, '#6b4a2c'); rect(g, X+x, Y+y, w, 1, '#8a623c');
+      rect(g, X+x, Y+y+4, w, 2, '#4a3220');
+      blob(g, X+x+w-3, Y+y+3, 3, 3, '#a0703a'); blob(g, X+x+w-3, Y+y+3, 2, 2, '#d8a860'); rect(g, X+x+w-3, Y+y+3, 1, 1, '#8a5a2c');
+    }
+    log(1, 10, 12); log(9, 10, 12); log(17, 10, 12);
+    log(5, 5, 12); log(13, 5, 12);
+    rect(g, X+6, Y+5, 1, 11, '#d8c48a'); rect(g, X+21, Y+5, 1, 11, '#d8c48a');
+  }
+  function drawHangari(g, X, Y){
+    rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.25)');
+    blob(g, X+8, Y+8, 6, 5, '#4a2a18'); blob(g, X+7, Y+7, 4, 4, '#6b3e24'); blob(g, X+6, Y+6, 2, 2, '#9a6238');
+    rect(g, X+4, Y+3, 9, 2, '#33200f'); rect(g, X+5, Y+2, 7, 1, '#a0704a'); rect(g, X+6, Y+1, 5, 1, '#7a5030');
+    rect(g, X+3, Y+10, 10, 1, '#3a2010');
+  }
+  function drawChansad(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+1, 30, 14, '#5a3a20'); rect(g, X+2, Y+2, 28, 12, '#8a5a32');
+    rect(g, X+3, Y+3, 12, 5, '#cfe4ee'); rect(g, X+17, Y+3, 12, 5, '#cfe4ee');
+    for(var i=0;i<4;i++){ blob(g, X+5+i*3, Y+6, 2, 1, '#f4f0e0'); blob(g, X+19+i*3, Y+6, 2, 1, '#f4f0e0'); }
+    rect(g, X+3, Y+9, 12, 4, '#6b4326'); rect(g, X+17, Y+9, 12, 4, '#6b4326');
+    rect(g, X+5, Y+11, 8, 1, '#c0a070'); rect(g, X+19, Y+11, 8, 1, '#c0a070');
+    rect(g, X+15, Y+4, 1, 8, '#5a3a20'); rect(g, X+9, Y+10, 2, 1, '#d8b060'); rect(g, X+21, Y+10, 2, 1, '#d8b060');
+  }
+
+  /* ---------- 옥탑방 ---------- */
+  function drawBottlePot(g, X, Y){
+    rect(g, X+3, Y+14, 10, 2, 'rgba(0,0,0,.2)');
+    rect(g, X+5, Y+6, 6, 8, 'rgba(200,230,240,.65)'); rect(g, X+4, Y+8, 8, 6, 'rgba(180,220,240,.55)');
+    rect(g, X+5, Y+6, 1, 8, '#e8f6ff');
+    rect(g, X+5, Y+10, 6, 4, '#6b4a2c'); rect(g, X+6, Y+10, 4, 2, '#8a5f3a');
+    rect(g, X+5, Y+8, 6, 2, '#9fd8f4');
+    rect(g, X+7, Y+5, 1, 4, '#4fa04a'); rect(g, X+4, Y+4, 1, 4, '#3f8a42'); rect(g, X+10, Y+3, 1, 5, '#5cb063');
+    rect(g, X+3, Y+3, 2, 2, '#5cb063'); rect(g, X+10, Y+2, 2, 2, '#6fc070');
+    rect(g, X+7, Y+3, 3, 1, '#7fd070');
+  }
+  function drawStyropot(g, X, Y){
+    rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.2)');
+    rect(g, X+1, Y+7, 14, 7, '#eef0ec'); rect(g, X+2, Y+8, 12, 5, '#ffffff');
+    rect(g, X+2, Y+11, 12, 1, '#cfd4cc'); rect(g, X+3, Y+12, 3, 1, '#d8dcd4'); rect(g, X+9, Y+9, 3, 1, '#d8dcd4');
+    rect(g, X+2, Y+6, 12, 2, '#5a3f26'); rect(g, X+3, Y+6, 10, 1, '#7a5734');
+    for(var i=0;i<5;i++){ var lx=X+3+i*2; rect(g, lx, Y+3+(i%2), 2, 3, i%2?'#5cb063':'#4fa04a'); rect(g, lx, Y+2+(i%2), 1, 2, '#7fd070'); }
+    rect(g, X+12, Y+4, 1, 3, '#4fa04a'); rect(g, X+13, Y+3, 1, 2, '#6fc070');
+  }
+
+  /* ---------- 옛날 서점 ---------- */
+  function drawMathBook(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+1, 30, 29, '#5a3c20'); rect(g, X+2, Y+2, 28, 27, '#3a2614');
+    rect(g, X+1, Y+1, 30, 2, '#8a5a32');
+    rect(g, X+2, Y+15, 28, 2, '#8a5a32');
+    var cols = ['#3f6fb0','#3f9a6a','#c8403a','#e0a02a','#7a4fb0'];
+    /* 윗칸 : 수학의 정석 책등이 나란히 */
+    for(var i=0;i<5;i++){
+      var bx = X+4+i*5;
+      rect(g, bx, Y+3, 4, 12, '#f4f0e0'); rect(g, bx, Y+3, 4, 2, cols[i]);
+      rect(g, bx, Y+8, 4, 2, cols[i]); rect(g, bx+1, Y+4, 1, 1, '#c8c0a8');
+      rect(g, bx, Y+12, 4, 1, cols[i]); rect(g, bx, Y+14, 4, 1, '#b8b0a0');
+    }
+    /* 아랫칸 : 정석 한 질 + 전집 몇 권 */
+    for(i=0;i<3;i++){ var b2 = X+3+i*4; rect(g, b2, Y+18, 3, 11, '#f4f0e8'); rect(g, b2, Y+18, 3, 3, cols[i]); rect(g, b2, Y+24, 3, 2, cols[i]); rect(g, b2, Y+18, 1, 11, '#d8d0b8'); }
+    for(i=0;i<3;i++) rect(g, X+19+i*3, Y+18, 2, 11, ['#8a2a2a','#2a4a8a','#2a6a4a'][i]);
+    /* 책등 제목 (세로) */
+    ktext(g, X+26, Y+1, '수학의 정석', '#ffe9a0', 5, {rot: Math.PI/2});
+    /* 앞면에 세워 둔 '수학의 정석' 표지 */
+    rect(g, X+12, Y+10, 13, 18, '#fff6d8');
+    rect(g, X+12, Y+10, 13, 4, '#e8b02a');
+    ktext(g, X+13, Y+15, '수학의', '#2a3a6a', 6, {bold:true});
+    ktext(g, X+13, Y+21, '정석', '#2a3a6a', 6, {bold:true});
+    rect(g, X+12, Y+27, 13, 1, '#c8b880');
+  }
+  function drawRefShelf(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+1, 30, 14, '#5a3c20'); rect(g, X+2, Y+2, 28, 12, '#2a1a10');
+    var cs = ['#2f8a4a','#3f6fb0','#c8403a','#e0a02a','#7a4fb0','#c85a2a'];
+    for(var i=0;i<6;i++){ rect(g, X+3+i*2, Y+3, 2, 5, cs[i]); rect(g, X+3+i*2, Y+3, 2, 1, '#fff3c4'); }
+    for(i=0;i<6;i++){ rect(g, X+3+i*2, Y+9, 2, 5, cs[(i+2)%6]); rect(g, X+3+i*2, Y+9, 2, 1, '#fff3c4'); }
+    /* 성문영어 */
+    rect(g, X+16, Y+2, 14, 12, '#e8f0e0'); rect(g, X+16, Y+2, 14, 3, '#2f8a4a');
+    ktext(g, X+17, Y+5, '성문', '#1f6a3a', 5, {bold:true}); ktext(g, X+17, Y+10, '영어', '#1f6a3a', 6, {bold:true});
+    rect(g, X+1, Y+1, 30, 1, '#8a5a32'); rect(g, X+1, Y+8, 30, 1, '#8a5a32');
+  }
+  function drawCollection(g, X, Y){
+    rect(g, X+1, Y+15, 46, 1, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+1, 46, 14, '#4a2f18'); rect(g, X+2, Y+2, 44, 12, '#2a1a10');
+    var cols = ['#8a2a2a','#2a4a8a','#2a6a4a'];
+    for(var i=0;i<21;i++){
+      var bx = X+3 + i*2;
+      var c = cols[Math.floor(i/7)];
+      rect(g, bx, Y+3, 2, 10, c);
+      rect(g, bx, Y+3, 2, 1, '#e0c060'); rect(g, bx, Y+6, 2, 1, '#e0c060'); rect(g, bx, Y+11, 2, 1, '#e0c060');
+      if(i%7===0){ drawPFont(g, bx, Y+8, String(1+Math.floor(i/7)), '#ffe9a0', 1); }
+    }
+    rect(g, X+16, Y+1, 16, 5, '#f4e8c8'); ktext(g, X+18, Y+1, '전집', '#5a2a1a', 5, {bold:true});
+    rect(g, X+1, Y+1, 46, 1, '#8a5a32');
+  }
+  function drawBookCounter(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+6, 30, 9, '#6b4326'); rect(g, X+2, Y+7, 28, 7, '#8a5a34');
+    rect(g, X+1, Y+5, 30, 2, '#c9945a'); rect(g, X+1, Y+5, 30, 1, '#e8b878');
+    rect(g, X+2, Y+10, 26, 1, '#5a3820');
+    rect(g, X+4, Y+0, 11, 6, '#8a8f98'); rect(g, X+5, Y+1, 9, 5, '#d8d4c8'); rect(g, X+6, Y+1, 5, 2, '#2a4a3a');
+    rect(g, X+12, Y+2, 2, 3, '#3a3a44'); rect(g, X+6, Y+4, 7, 1, '#b0aca0');
+    rect(g, X+18, Y+2, 10, 2, '#c15b6b'); rect(g, X+18, Y+4, 10, 2, '#4f8fc9'); rect(g, X+19, Y+1, 8, 1, '#e0b34f');
+    blob(g, X+27, Y+2, 3, 2, '#ffd23e'); rect(g, X+29, Y+4, 1, 2, '#8a5a20');
+    ktext(g, X+4, Y+11, '계산대', '#e8d0a0', 4);
+  }
+
+  /* ---------- 학원 ---------- */
+  function drawCubicle(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+0, 30, 8, '#7f8fa4'); rect(g, X+2, Y+1, 28, 6, '#9fb0c4');
+    rect(g, X+1, Y+0, 30, 1, '#c0d0e0');
+    rect(g, X+1, Y+0, 2, 12, '#6a7a8e'); rect(g, X+29, Y+0, 2, 12, '#6a7a8e');
+    rect(g, X+2, Y+8, 28, 4, '#c9945a'); rect(g, X+2, Y+8, 28, 1, '#e8b878'); rect(g, X+2, Y+11, 28, 1, '#7a4f2c');
+    rect(g, X+4, Y+12, 2, 4, '#5a3820'); rect(g, X+26, Y+12, 2, 4, '#5a3820');
+    rect(g, X+6, Y+9, 9, 3, '#f4f0e0'); rect(g, X+10, Y+9, 1, 3, '#c8c0a8'); rect(g, X+7, Y+10, 2, 1, '#5a6474'); rect(g, X+12, Y+10, 2, 1, '#5a6474');
+    rect(g, X+17, Y+9, 6, 3, '#ffe08a'); rect(g, X+18, Y+10, 4, 1, '#5a4a2a');
+    rect(g, X+24, Y+9, 1, 4, '#e8404a');
+    ktext(g, X+3, Y+2, '자습', '#2f3f54', 5, {bold:true});
+  }
+  function drawVending(g, X, Y){
+    rect(g, X+1, Y+31, 14, 1, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+1, 14, 30, '#2a2e38'); rect(g, X+2, Y+2, 12, 28, '#3a6fb0');
+    rect(g, X+2, Y+2, 12, 3, '#e8403a'); rect(g, X+3, Y+3, 10, 1, '#ff8a70');
+    rect(g, X+3, Y+6, 10, 15, '#16202a'); rect(g, X+4, Y+7, 8, 13, '#bfe4f4');
+    var cans = ['#e8404a','#ffd23e','#4fd06a','#ff8a4a','#ff6aa8','#4fa8ff'];
+    for(var r=0;r<4;r++){
+      var sy = Y+8 + r*3;
+      rect(g, X+4, sy+2, 8, 1, '#8fabbe');
+      for(var c=0;c<3;c++) rect(g, X+5+c*2, sy, 1, 2, cans[(r*2+c)%cans.length]);
+    }
+    rect(g, X+5, Y+7, 1, 13, '#eefbff'); rect(g, X+10, Y+7, 1, 13, '#eefbff');
+    rect(g, X+3, Y+22, 10, 3, '#2a3a50');
+    for(var b=0;b<5;b++) rect(g, X+4+b*2, Y+23, 1, 1, b%2?'#ffd23e':'#7fe0b0');
+    rect(g, X+10, Y+26, 2, 2, '#ffd23e');
+    rect(g, X+3, Y+26, 7, 4, '#161c24'); rect(g, X+4, Y+27, 5, 2, '#0c1016');
+  }
+  function drawAdesk(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+5, 30, 5, '#8a5a34'); rect(g, X+1, Y+5, 30, 1, '#b9824c'); rect(g, X+1, Y+9, 30, 1, '#5a3820');
+    rect(g, X+3, Y+10, 26, 4, '#6b4326'); rect(g, X+5, Y+11, 22, 2, '#8a5a34');
+    rect(g, X+4, Y+2, 9, 4, '#f4f0e0'); rect(g, X+8, Y+2, 1, 4, '#c8c0a8'); rect(g, X+5, Y+3, 3, 1, '#5a6474');
+    rect(g, X+15, Y+3, 1, 3, '#2a2a30'); rect(g, X+14, Y+1, 3, 2, '#4a4a54');
+    rect(g, X+20, Y+2, 4, 4, '#e8404a'); rect(g, X+21, Y+1, 2, 1, '#f4f0e0'); rect(g, X+26, Y+3, 4, 1, '#ffffff');
+  }
+
+  /* ---------- 창고 ---------- */
+  function drawBoxPile(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.3)');
+    function boxc(x, y, w, h, col, col2, label){
+      rect(g, X+x, Y+y, w, h, col2); rect(g, X+x+1, Y+y+1, w-2, h-2, col);
+      rect(g, X+x+1, Y+y+1, w-2, 1, '#e8c89a');
+      rect(g, X+x+Math.floor(w/2)-1, Y+y, 3, h, '#d8c08a');
+      rect(g, X+x+Math.floor(w/2)-1, Y+y, 3, 1, '#f0dca8');
+      if(label) ktext(g, X+x+2, Y+y+3, label, '#3a2a1a', 6);
+    }
+    boxc(1, 17, 15, 13, '#b98a54', '#8a6238', '책');
+    boxc(16, 19, 15, 11, '#a87a48', '#7a5630', '주방');
+    boxc(5, 5, 16, 12, '#c4945c', '#94683a', '이사');
+    boxc(18, 7, 12, 10, '#b98a54', '#8a6238', '겨울');
+    rect(g, X+24, Y+22, 3, 1, '#e8403a'); rect(g, X+25, Y+21, 1, 1, '#e8403a'); rect(g, X+25, Y+23, 1, 1, '#e8403a');
+  }
+  function drawTapeBox(g, X, Y){
+    rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.25)');
+    rect(g, X+1, Y+4, 14, 10, '#8a6238'); rect(g, X+2, Y+5, 12, 8, '#b98a54'); rect(g, X+2, Y+5, 12, 1, '#e0c08a');
+    rect(g, X+7, Y+4, 2, 10, '#e0cc94'); rect(g, X+7, Y+4, 2, 1, '#f4e4b8');
+    rect(g, X+3, Y+8, 3, 1, '#5a4020'); rect(g, X+3, Y+10, 4, 1, '#5a4020');
+    rect(g, X+11, Y+9, 3, 1, '#e8403a');
+  }
+  function drawOldFan(g, X, Y){
+    rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.25)');
+    rect(g, X+4, Y+13, 8, 2, '#8a98a4'); rect(g, X+7, Y+8, 2, 5, '#9aa8b4');
+    blob(g, X+8, Y+5, 6, 6, '#c0ccd4'); blob(g, X+8, Y+5, 5, 5, '#e8f0f4');
+    blob(g, X+8, Y+5, 4, 4, '#3f7fb0'); rect(g, X+8, Y+2, 1, 6, '#e8f0f4'); rect(g, X+5, Y+5, 6, 1, '#e8f0f4');
+    blob(g, X+8, Y+5, 1, 1, '#2a3a4a');
+    rect(g, X+4, Y+8, 1, 2, '#a86a3a'); rect(g, X+11, Y+2, 1, 1, '#a86a3a');
+  }
+  function drawRustBike(g, X, Y){
+    rect(g, X+2, Y+14, 28, 1, 'rgba(0,0,0,.3)');
+    var wheels=[X+3, X+20];
+    for(var i=0;i<2;i++){
+      var wx=wheels[i];
+      rect(g, wx+2, Y+6, 6, 8, '#23262c'); rect(g, wx+1, Y+7, 8, 6, '#23262c');
+      rect(g, wx+3, Y+7, 4, 6, '#4a4238'); rect(g, wx+2, Y+8, 6, 4, '#4a4238');
+      rect(g, wx+4, Y+8, 2, 4, '#8a7a6a'); rect(g, wx+3, Y+9, 4, 2, '#8a7a6a');
+      rect(g, wx+4, Y+9, 2, 2, '#c0a890');
+    }
+    rect(g, X+7, Y+8, 10, 1, '#9a5a36'); rect(g, X+8, Y+5, 10, 1, '#a8643c');
+    rect(g, X+12, Y+7, 8, 1, '#8a4f2e'); rect(g, X+11, Y+9, 1, 4, '#a8643c'); rect(g, X+18, Y+6, 1, 5, '#a8643c');
+    rect(g, X+6, Y+7, 1, 4, '#8a8f96'); rect(g, X+17, Y+5, 1, 2, '#8a8f96');
+    rect(g, X+12, Y+4, 4, 1, '#3a2a20'); rect(g, X+22, Y+4, 3, 1, '#9a9aa4'); rect(g, X+21, Y+5, 1, 2, '#8a8f96');
+    rect(g, X+22, Y+6, 6, 4, '#9a8a6a'); rect(g, X+22, Y+6, 6, 1, '#b8a884');
+    rect(g, X+24, Y+7, 2, 2, '#6a5a40'); rect(g, X+4, Y+10, 1, 2, '#a8643c');
+  }
+  function drawOldShelf(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+1, 30, 14, '#6f7a82'); rect(g, X+2, Y+2, 28, 5, '#3f4850'); rect(g, X+2, Y+9, 28, 5, '#3f4850');
+    rect(g, X+1, Y+1, 30, 1, '#98a4ac'); rect(g, X+1, Y+8, 30, 1, '#98a4ac');
+    rect(g, X+3, Y+3, 5, 4, '#4f8fc9'); rect(g, X+3, Y+3, 5, 1, '#9fc8e8'); rect(g, X+9, Y+4, 3, 3, '#e0b34f');
+    rect(g, X+13, Y+3, 4, 4, '#c85a4a'); rect(g, X+18, Y+4, 2, 3, '#7fbf8a'); rect(g, X+22, Y+3, 5, 4, '#b48ce0');
+    rect(g, X+3, Y+10, 7, 4, '#a87a48'); rect(g, X+12, Y+10, 4, 4, '#8a949c'); rect(g, X+17, Y+11, 5, 3, '#5f8a5a'); rect(g, X+24, Y+10, 4, 4, '#c9945a');
+  }
+
+  /* ---------- 그 시절 거실 ---------- */
+  function drawTvOld(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+3, 30, 11, '#5a3a20'); rect(g, X+2, Y+4, 28, 9, '#8a5a34'); rect(g, X+2, Y+4, 28, 1, '#b9824c');
+    rect(g, X+3, Y+5, 17, 7, '#1a1a22'); rect(g, X+4, Y+6, 15, 5, '#6a8aa8'); rect(g, X+4, Y+6, 15, 1, '#a8c8e0');
+    rect(g, X+5, Y+7, 13, 1, '#8fb0c8');
+    blob(g, X+23, Y+7, 2, 2, '#2a2a30'); blob(g, X+23, Y+7, 1, 1, '#d8d0b8');
+    blob(g, X+27, Y+7, 2, 2, '#2a2a30'); blob(g, X+27, Y+7, 1, 1, '#d8d0b8');
+    for(var i=0;i<3;i++) rect(g, X+23, Y+10+i, 6, 1, '#4a2c18');
+    rect(g, X+10, Y+0, 1, 3, '#8a8f96'); rect(g, X+9, Y+0, 1, 1, '#8a8f96'); rect(g, X+8, Y+0, 1, 1, '#8a8f96');
+    rect(g, X+19, Y+1, 1, 2, '#8a8f96'); rect(g, X+20, Y+1, 1, 1, '#8a8f96');
+    rect(g, X+4, Y+13, 2, 1, '#3a2412'); rect(g, X+26, Y+13, 2, 1, '#3a2412');
+  }
+  function drawSofa(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+3, 30, 8, '#7a5a3a'); rect(g, X+2, Y+4, 28, 6, '#9a7450');
+    rect(g, X+2, Y+4, 28, 1, '#b89068');
+    rect(g, X+3, Y+6, 12, 5, '#8a6444'); rect(g, X+17, Y+6, 12, 5, '#8a6444');
+    rect(g, X+1, Y+9, 30, 4, '#6b4c30'); rect(g, X+1, Y+9, 30, 1, '#8a6444');
+    rect(g, X+3, Y+10, 12, 2, '#a8805a'); rect(g, X+17, Y+10, 12, 2, '#a8805a');
+    for(var i=0;i<4;i++){ rect(g, X+5+i*3, Y+11, 1, 1, '#d8b080'); rect(g, X+19+i*3, Y+11, 1, 1, '#d8b080'); }
+    rect(g, X+2, Y+13, 2, 2, '#3a2412'); rect(g, X+28, Y+13, 2, 2, '#3a2412');
+  }
+  function drawVcr(g, X, Y){
+    rect(g, X+1, Y+13, 14, 2, 'rgba(0,0,0,.25)');
+    rect(g, X+1, Y+5, 14, 8, '#2a2a32'); rect(g, X+2, Y+6, 12, 6, '#3f3f4a'); rect(g, X+2, Y+6, 12, 1, '#5a5a68');
+    rect(g, X+3, Y+9, 10, 2, '#16161c'); rect(g, X+4, Y+10, 8, 1, '#6a6a78');
+    rect(g, X+10, Y+7, 3, 2, '#7fe0b0'); rect(g, X+11, Y+7, 1, 1, '#1a3a2a');
+    rect(g, X+3, Y+7, 4, 1, '#c8c0a8');
+    rect(g, X+4, Y+2, 8, 3, '#1c1c22'); rect(g, X+5, Y+2, 6, 1, '#e8404a'); rect(g, X+6, Y+3, 4, 1, '#f4f0e0');
+  }
+
+  /* ---------- 문방구 ---------- */
+  function drawPaperBoard(g, X, Y){
+    rect(g, X+1, Y+15, 30, 1, 'rgba(0,0,0,.3)');
+    rect(g, X+3, Y+12, 3, 4, '#6b4a2c'); rect(g, X+26, Y+12, 3, 4, '#6b4a2c');
+    rect(g, X+1, Y+1, 30, 12, '#8a5a34'); rect(g, X+2, Y+2, 28, 10, '#ffe9c0');
+    rect(g, X+2, Y+2, 28, 3, '#e8404a');
+    ktext(g, X+4, Y+2, '100원 뽑기', '#ffffff', 5, {bold:true});
+    var cs = ['#ff8fb8','#ffd23e','#7fd0ff','#9ae86a','#ff8a4a','#c49af0'];
+    for(var r=0;r<3;r++) for(var c=0;c<6;c++){
+      var px = X+4+c*4, py = Y+6+r*2;
+      rect(g, px, py, 3, 2, cs[(r*6+c)%cs.length]);
+      rect(g, px+1, py, 1, 1, '#ffffff');
+    }
+    rect(g, X+24, Y+10, 4, 2, '#5a3822'); rect(g, X+25, Y+9, 2, 1, '#c8c0a8');
+  }
+  function drawSnackRack(g, X, Y){
+    rect(g, X+1, Y+30, 46, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+1, 46, 29, '#8a1a20'); rect(g, X+2, Y+2, 44, 27, '#c8322a');
+    rect(g, X+2, Y+2, 44, 2, '#e85a4a');
+    rect(g, X+2, Y+13, 44, 2, '#fff3dc');
+    rect(g, X+2, Y+25, 44, 2, '#fff3dc');
+    var keys = ['kkoedori','matgicha','apollo','jjondeugi','saewookang','kkulkkwa','chitos','batdureong','bullyang','cup'];
+    for(var i=0;i<10;i++){
+      var cx = X+4 + (i%5)*9, cy = Y+4 + Math.floor(i/5)*12;
+      rect(g, cx, cy, 8, 8, '#fff6e0');
+      var si = SNACK_ICON[keys[i]];
+      if(si) blitHalf(g, cx, cy, si.rows, si.pal);
+    }
+    rect(g, X+1, Y+1, 46, 1, '#ffd23e'); rect(g, X+1, Y+28, 46, 2, '#5a1418');
+    ktext(g, X+3, Y+26.5, '옛날 간식', '#ffe9a0', 5);
+  }
+
+  /* ---------- 동네 슈퍼·떡볶이집 ---------- */
+  function drawOdeng(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+6, 30, 8, '#8a98a4'); rect(g, X+2, Y+7, 28, 6, '#c4ced4');
+    rect(g, X+1, Y+5, 30, 2, '#eef4f8');
+    rect(g, X+3, Y+6, 26, 3, '#e8b840'); rect(g, X+4, Y+6, 24, 1, '#ffd870');
+    for(var i=0;i<4;i++){
+      var sx = X+5 + i*6;
+      rect(g, sx+2, Y+0, 1, 9, '#d8b878');
+      rect(g, sx, Y+2, 5, 4, '#f4e0b0'); rect(g, sx, Y+2, 5, 1, '#fff3d4'); rect(g, sx+1, Y+5, 3, 1, '#c8a868');
+      rect(g, sx+2, Y+3, 1, 1, '#ff8a4a');
+    }
+    rect(g, X+6, Y+8, 2, 1, '#4fa04a'); rect(g, X+17, Y+8, 2, 1, '#4fa04a');
+    rect(g, X+24, Y+5, 6, 1, '#9aa8b4');
+    rect(g, X+29, Y+2, 1, 3, '#9aa8b4');
+    rect(g, X+26, Y+10, 4, 4, '#f4f0e0'); rect(g, X+26, Y+10, 4, 1, '#2f5fb0');
+  }
+
+  /* ---------- 오락실 : 커다란 기체들 ---------- */
+  function drawTekken(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
+    /* 커다란 캐비닛 본체 */
+    rect(g, X+0, Y+0, 32, 22, '#3a1620');
+    rect(g, X+1, Y+0, 30, 21, '#c8202e');
+    rect(g, X+1, Y+0, 30, 2, '#ff5a3c');
+    /* 마퀴 : 철권 2 */
+    rect(g, X+3, Y+0, 26, 5, '#ffd23e'); rect(g, X+4, Y+1, 24, 4, '#b0141c');
+    ktext(g, X+6, Y+1, '철권 2', '#ffe9a0', 5, {bold:true});
+    drawPFont(g, X+20, Y+2, '3D', '#ffd23e', 1);
+    /* 스크린 : 두 파이터가 맞붙은 화면 */
+    rect(g, X+3, Y+5, 26, 11, '#15121c'); rect(g, X+4, Y+6, 24, 9, '#1b1430');
+    rect(g, X+4, Y+13, 24, 2, '#5a4a3a'); rect(g, X+4, Y+13, 24, 1, '#8a7458');
+    rect(g, X+6, Y+7, 8, 1, '#ffd23e'); rect(g, X+6, Y+8, 3, 2, '#f2c090'); rect(g, X+6, Y+10, 8, 3, '#f4f0e8');
+    rect(g, X+7, Y+11, 2, 2, '#f4f0e8'); rect(g, X+11, Y+11, 2, 2, '#f4f0e8'); rect(g, X+6, Y+9, 3, 1, '#ffd23e');
+    rect(g, X+18, Y+7, 8, 1, '#ff4a3a'); rect(g, X+23, Y+8, 3, 2, '#f2c090'); rect(g, X+18, Y+10, 8, 3, '#2b2b3a');
+    rect(g, X+19, Y+11, 2, 2, '#2b2b3a'); rect(g, X+23, Y+11, 2, 2, '#2b2b3a'); rect(g, X+23, Y+9, 3, 1, '#ff4a3a');
+    rect(g, X+14, Y+9, 4, 2, '#ffb02a'); rect(g, X+15, Y+8, 2, 4, '#ffb02a');
+    rect(g, X+5, Y+6, 10, 1, '#ffe066'); rect(g, X+17, Y+6, 10, 1, '#ff5a4a'); rect(g, X+15, Y+6, 2, 1, '#ffffff');
+    /* 2인용 컨트롤 패널 (나란히 조이스틱·버튼) */
+    rect(g, X+1, Y+16, 30, 5, '#232330'); rect(g, X+1, Y+16, 30, 1, '#4a4a5c');
+    for(var p=0;p<2;p++){
+      var bx = X + 4 + p*14;
+      rect(g, bx+1, Y+17, 1, 3, '#c0c8d0'); rect(g, bx, Y+17, 3, 2, p? '#3fa0ff' : '#e8402f');
+      rect(g, bx+4, Y+18, 2, 2, '#ffd23e'); rect(g, bx+7, Y+18, 2, 2, p? '#4fd06a' : '#3fa0ff');
+      rect(g, bx+10, Y+18, 2, 2, p? '#ff5aa0' : '#4fd06a'); rect(g, bx+4, Y+16, 8, 1, '#5a5a6c');
+    }
+    /* 2인용 의자 (캐비닛 앞에 나란히 붙은 스툴 2개) */
+    for(p=0;p<2;p++){
+      var sx = X + 2 + p*16;
+      rect(g, sx+1, Y+29, 12, 2, 'rgba(0,0,0,.4)');
+      rect(g, sx+4, Y+25, 6, 4, '#6a7078');
+      blob(g, sx+7, Y+24, 6, 3, p ? '#2f5fb0' : '#b01f2e');
+      blob(g, sx+7, Y+23, 6, 2, p ? '#4a8ae0' : '#e8404a');
+      blob(g, sx+6, Y+22, 3, 1, p ? '#9fc0f0' : '#ff8a8a');
+    }
+  }
+  function drawDDR(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
+    rect(g, X+8, Y+0, 16, 16, '#3a3f5a'); rect(g, X+9, Y+1, 14, 14, '#22263c');
+    rect(g, X+8, Y+0, 16, 2, '#5fd0c9'); rect(g, X+8, Y+14, 16, 2, '#ff4fb8');
+    rect(g, X+9, Y+2, 14, 4, '#151020'); ktext(g, X+10, Y+2, 'DDR', '#ffd23e', 6, {bold:true});
+    rect(g, X+10, Y+6, 12, 8, '#101828');
+    var ac = ['#ff4fa8','#4fa8ff','#4fd06a','#ffd23e'];
+    rect(g, X+11, Y+7, 2, 2, ac[0]); rect(g, X+15, Y+7, 2, 2, ac[1]); rect(g, X+19, Y+7, 2, 2, ac[2]);
+    rect(g, X+11, Y+10, 2, 2, ac[3]); rect(g, X+15, Y+10, 2, 2, ac[0]); rect(g, X+19, Y+10, 2, 2, ac[1]);
+    rect(g, X+4, Y+2, 3, 26, '#8a94a8'); rect(g, X+25, Y+2, 3, 26, '#8a94a8');
+    rect(g, X+4, Y+2, 1, 26, '#c0c8d8'); rect(g, X+25, Y+2, 1, 26, '#c0c8d8');
+    rect(g, X+14, Y+12, 4, 5, '#4a4f66'); rect(g, X+14, Y+12, 4, 1, '#7a8098');
+    /* 두 발판 : 화살표가 빛난다 */
+    for(var p=0;p<2;p++){
+      var px = X+1 + p*16, py = Y+17;
+      rect(g, px, py, 14, 14, '#3a3f5a'); rect(g, px+1, py+1, 12, 12, '#5a6080');
+      rect(g, px+1, py+1, 12, 1, '#8a90b0');
+      var arr = [[5,1,'#4fa8ff'],[5,8,'#ff4fa8'],[1,5,'#ffd23e'],[9,5,'#4fd06a']];
+      for(var a=0;a<4;a++){
+        var ax = px+arr[a][0], ay = py+arr[a][1], c = arr[a][2];
+        rect(g, ax+1, ay, 2, 1, c); rect(g, ax, ay+1, 5, 2, c); rect(g, ax+1, ay, 2, 4, c);
+      }
+      rect(g, px+5, py+5, 4, 4, '#2a2e44');
+      rect(g, px+2, py+2, 1, 1, '#ffffff'); rect(g, px+11, py+11, 1, 1, '#ffffff');
+    }
+    rect(g, X+4, Y+27, 3, 3, '#5fd0c9'); rect(g, X+25, Y+27, 3, 3, '#ff4fb8');
+  }
+  function drawRacing(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
+    rect(g, X+3, Y+0, 26, 15, '#2a3f66'); rect(g, X+4, Y+1, 24, 13, '#3f6fb0');
+    rect(g, X+4, Y+1, 24, 2, '#ffd23e'); ktext(g, X+8, Y+1, 'RACE', '#8a2a1a', 5, {bold:true});
+    rect(g, X+6, Y+4, 20, 9, '#101a2a');
+    rect(g, X+14, Y+5, 4, 8, '#4a4a5a'); rect(g, X+15, Y+4, 2, 1, '#4a4a5a');
+    for(var i=0;i<4;i++){ var w = 4 + i*3; rect(g, X+16 - Math.floor(w/2), Y+5+i*2, w, 1, '#5a5a6a'); }
+    rect(g, X+15, Y+6, 1, 2, '#ffffff'); rect(g, X+16, Y+8, 1, 3, '#ffffff');
+    rect(g, X+11, Y+11, 3, 2, '#e8403a'); rect(g, X+18, Y+11, 3, 2, '#e8403a');
+    rect(g, X+7, Y+5, 3, 3, '#3f8a4a'); rect(g, X+22, Y+5, 3, 3, '#3f8a4a');
+    /* 대시보드와 핸들 */
+    rect(g, X+2, Y+15, 28, 9, '#1c2434'); rect(g, X+2, Y+15, 28, 2, '#3a4860');
+    blob(g, X+16, Y+20, 6, 4, '#2a2a30'); blob(g, X+16, Y+20, 4, 3, '#e8403a'); rect(g, X+15, Y+18, 2, 2, '#ff8a70'); rect(g, X+16, Y+20, 1, 3, '#2a2a30');
+    rect(g, X+5, Y+18, 2, 5, '#8a94a8'); rect(g, X+4, Y+17, 4, 2, '#ffd23e');
+    rect(g, X+25, Y+18, 2, 5, '#8a94a8'); rect(g, X+24, Y+17, 4, 2, '#4fa8ff');
+    /* 운전석 */
+    rect(g, X+7, Y+24, 18, 7, '#7a2a2a'); rect(g, X+8, Y+24, 16, 5, '#c8403a'); rect(g, X+9, Y+25, 14, 1, '#e86a5a');
+    rect(g, X+8, Y+29, 4, 2, '#5a1a1a'); rect(g, X+20, Y+29, 4, 2, '#5a1a1a');
+  }
+  function drawShoeCover(g, X, Y){
+    rect(g, X+1, Y+14, 14, 2, 'rgba(0,0,0,.25)');
+    rect(g, X+2, Y+6, 12, 8, '#8a98a4'); rect(g, X+3, Y+7, 10, 6, '#dfe8ee'); rect(g, X+3, Y+7, 10, 1, '#ffffff');
+    var cs = ['#4fa8ff','#7fc4ff','#3f8fe0'];
+    for(var i=0;i<3;i++){ rect(g, X+4+i*3, Y+9, 3, 3, cs[i]); rect(g, X+4+i*3, Y+9, 3, 1, '#bfe4ff'); }
+    rect(g, X+2, Y+3, 12, 3, '#f4f0dc'); rect(g, X+4, Y+4, 8, 1, '#2f5fa8');
+    rect(g, X+1, Y+13, 14, 1, '#5f7a8a');
+  }
+
+  /* ---------- 공중전화 부스 (1541 콜렉트콜) : 2×2 ---------- */
+  function drawPayphone(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
+    rect(g, X+2, Y+0, 28, 30, '#5f7a80'); rect(g, X+3, Y+1, 26, 28, '#9fb4bc');
+    rect(g, X+1, Y+0, 30, 9, '#1f7a70'); rect(g, X+2, Y+1, 28, 7, '#2f9a8a');
+    drawPFont(g, X+3, Y+2, '1541', '#fff6c0', 1);
+    ktext(g, X+15, Y+1, '콜렉트콜', '#e8fff8', 4);
+    rect(g, X+4, Y+10, 24, 17, '#3a5a70'); rect(g, X+5, Y+11, 22, 15, '#bfe4f4');
+    rect(g, X+6, Y+12, 3, 8, '#e8f8ff'); rect(g, X+20, Y+12, 2, 4, '#e8f8ff');
+    rect(g, X+15, Y+11, 1, 15, '#8fa4ae');
+    rect(g, X+7, Y+12, 10, 12, '#8a98a2'); rect(g, X+8, Y+13, 8, 10, '#dfe8ee');
+    rect(g, X+8, Y+14, 8, 3, '#1a3a3a'); rect(g, X+9, Y+15, 4, 1, '#7fe0b0');
+    for(var r=0;r<3;r++) for(var c=0;c<3;c++) rect(g, X+9+c*2, Y+18+r*2, 1, 1, '#3a4a5a');
+    rect(g, X+7, Y+23, 4, 2, '#2a3a44'); rect(g, X+12, Y+23, 3, 2, '#2a3a44');
+    rect(g, X+4, Y+13, 3, 9, '#2f5fa8'); rect(g, X+4, Y+13, 3, 3, '#5f8fd8'); rect(g, X+4, Y+19, 3, 3, '#1f4a88');
+    rect(g, X+19, Y+22, 6, 3, '#1f3f7a'); rect(g, X+20, Y+23, 4, 1, '#ffd23e');
+    rect(g, X+2, Y+27, 28, 3, '#2f5fa8'); rect(g, X+4, Y+28, 24, 1, '#7fb0e8');
+    rect(g, X+2, Y+30, 3, 2, '#3a4a54'); rect(g, X+27, Y+30, 3, 2, '#3a4a54');
+  }
+
+  /* ---------- 교실 뒤편 : 책걸상 (책상 + 의자) ---------- */
+  function drawStudentDesk(g, X, Y){
+    rect(g, X+2, Y+15, 28, 1, 'rgba(0,0,0,.3)');
+    /* 책상 상판 */
+    rect(g, X+1, Y+1, 30, 6, '#b07a45');
+    rect(g, X+1, Y+1, 30, 1, '#d9a468');
+    rect(g, X+1, Y+6, 30, 1, '#8a5a30');
+    rect(g, X+2, Y+7, 28, 2, '#7a5030');
+    /* 책상 위 : 공책·연필·교과서·필통 */
+    rect(g, X+4, Y+2, 8, 3, '#f4f0e0'); rect(g, X+4, Y+2, 8, 1, '#c8c0a8'); rect(g, X+5, Y+3, 6, 1, '#8a94a8');
+    rect(g, X+14, Y+3, 6, 3, '#e8b84a'); rect(g, X+14, Y+3, 6, 1, '#ffd87a');
+    rect(g, X+22, Y+2, 5, 2, '#3f7fd0'); rect(g, X+23, Y+2, 2, 1, '#7fb0e8');
+    rect(g, X+21, Y+4, 7, 1, '#e8404a');
+    /* 의자 등받이 (앞사람 뒤에 붙은 의자) */
+    rect(g, X+7, Y+9, 18, 5, '#9a6a3c');
+    rect(g, X+7, Y+9, 18, 1, '#c9945e');
+    rect(g, X+8, Y+11, 16, 1, '#7a5030');
+    rect(g, X+9, Y+14, 2, 2, '#5a3820'); rect(g, X+21, Y+14, 2, 2, '#5a3820');
+    rect(g, X+6, Y+12, 2, 3, '#7a5030'); rect(g, X+24, Y+12, 2, 3, '#7a5030');
+  }
+  function drawTdeskCom(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+4, 30, 4, '#8a5a32'); rect(g, X+1, Y+4, 30, 1, '#b9824c');
+    rect(g, X+3, Y+8, 26, 6, '#a36f40'); rect(g, X+3, Y+8, 26, 1, '#6b4526');
+    rect(g, X+6, Y+1, 12, 7, '#9a9482'); rect(g, X+7, Y+1, 10, 6, '#e6dcc0'); rect(g, X+8, Y+2, 8, 4, '#0f2a18');
+    rect(g, X+9, Y+3, 6, 1, '#7fe0b0'); rect(g, X+9, Y+5, 4, 1, '#7fe0b0');
+    rect(g, X+22, Y+2, 6, 4, '#f4f0e0'); rect(g, X+23, Y+3, 4, 1, '#5a6474');
+    rect(g, X+4, Y+10, 14, 1, '#efe8d2');
+  }
+
+  /* ---------- 누렁이 (강아지 NPC) : 꼬리 흔들림 ---------- */
+  function drawNpcDog(g, X, Y, ts){
+    var fr = Math.floor(ts/160) % 2;
+    var wag = fr ? 3 : 0;
+    var b = Math.floor(ts/520) % 2;
+    g.globalAlpha = 0.26; g.fillStyle = '#1a1408';
+    g.fillRect(X+4, Y+27, 22, 3);
+    g.globalAlpha = 1;
+    rect(g, X+23+wag, Y+14+b, 4, 3, '#d89a3a'); rect(g, X+26+wag, Y+11+b, 3, 4, '#e0a84a'); rect(g, X+27+wag, Y+9+b, 2, 2, '#f0c070');
+    blob(g, X+13, Y+20+b, 8, 7, '#d89a3a'); rect(g, X+7, Y+14+b, 12, 11, '#e0a84a');
+    rect(g, X+10, Y+19+b, 8, 8, '#f4d488');
+    rect(g, X+8, Y+24+b, 4, 4, '#e0a84a'); rect(g, X+15, Y+24+b, 4, 4, '#e0a84a');
+    rect(g, X+8, Y+27+b, 4, 1, '#b07a2a'); rect(g, X+15, Y+27+b, 4, 1, '#b07a2a');
+    rect(g, X+8, Y+15+b, 11, 2, '#d8302a'); rect(g, X+11, Y+17+b, 2, 2, '#ffd23e');
+    blob(g, X+13, Y+9+b, 7, 5, '#e0a84a'); rect(g, X+7, Y+6+b, 12, 8, '#e0a84a');
+    rect(g, X+9, Y+12+b, 8, 3, '#f4d488');
+    rect(g, X+5, Y+5+b, 4, 6, '#b07a2a'); rect(g, X+4, Y+8+b, 3, 4, '#9a6a24');
+    rect(g, X+17, Y+5+b, 4, 6, '#b07a2a'); rect(g, X+18, Y+8+b, 3, 4, '#9a6a24');
+    rect(g, X+10, Y+9+b, 2, 2, '#2a1a10'); rect(g, X+15, Y+9+b, 2, 2, '#2a1a10');
+    rect(g, X+10, Y+9+b, 1, 1, '#ffffff'); rect(g, X+15, Y+9+b, 1, 1, '#ffffff');
+    rect(g, X+12, Y+11+b, 3, 2, '#2a1a10');
+    if(fr) rect(g, X+13, Y+13+b, 2, 2, '#ff7a8a');
+  }
+
+  /* ---------- 장소별 미세 애니메이션 (잠자리·불·별·DDR) ---------- */
+  function drawKindFx(g, ts){
+    if(!R || !R.theme) return;
+    var k = R.theme.kind, i, f;
+    if(k === 'yard'){
+      /* 가을 잠자리 3마리 */
+      for(i=0;i<3;i++){
+        var dx0 = 60 + i*58 + Math.sin(ts/900 + i*2)*24;
+        var dy0 = 64 + i*24 + Math.sin(ts/560 + i)*10;
+        var wing = Math.sin(ts/60 + i) > 0 ? 2 : 0;
+        R2(g, dx0|0, dy0|0, 2, 1, '#e84a3a');
+        R2(g, (dx0|0)+2, (dy0|0)-1, 1, 1, '#3a3a44');
+        g.globalAlpha = .7;
+        R2(g, (dx0|0)-2, (dy0|0)-wing, 2, 1, '#dff2ff'); R2(g, (dx0|0), (dy0|0)-wing, 2, 1, '#dff2ff');
+        g.globalAlpha = 1;
+      }
+    } else if(k === 'oldkitchen'){
+      for(i=0;i<R.furn.length;i++){
+        f = R.furn[i];
+        if(f.key === 'agungi'){
+          var X=f.x*TILE, Y=f.y*TILE;
+          var fl = Math.floor(ts/140)%3;
+          var fx0 = X+12, fy0 = Y+11;
+          R2(g, fx0, fy0+1, 10, 2, '#ff7a1a');
+          R2(g, fx0+2, fy0-2+fl, 2, 3, '#ffd23e');
+          R2(g, fx0+5, fy0-3+(3-fl), 2, 4, '#ffb02a');
+          R2(g, fx0+8, fy0-1+fl, 2, 2, '#ffd23e');
+        } else if(f.key === 'gamasot'){
+          var X2=f.x*TILE, Y2=f.y*TILE;
+          var p = Math.floor(ts/500)%3;
+          g.globalAlpha = .55;
+          R2(g, X2+8, Y2-3-p, 3, 2, '#ffffff'); R2(g, X2+16, Y2-5-(p?1:0), 4, 2, '#ffffff');
+          g.globalAlpha = 1;
+        }
+      }
+    } else if(k === 'rooftop'){
+      for(i=0;i<18;i++){
+        var sx=(i*53+17)%CW, sy=(i*29+5)%26;
+        if(Math.sin(ts/450 + i*1.7) > 0.55){
+          g.globalAlpha=.9; R2(g, sx-1, sy, 3, 1, '#fff8d0'); R2(g, sx, sy-1, 1, 3, '#fff8d0'); g.globalAlpha=1;
+        }
+      }
+    } else if(k === 'arcade'){
+      for(i=0;i<R.furn.length;i++){
+        f = R.furn[i];
+        if(f.key === 'ddr'){
+          var X3=f.x*TILE, Y3=f.y*TILE;
+          var ph = Math.floor(ts/220)%4;
+          var cols = ['#4fa8ff','#ff4fa8','#ffd23e','#4fd06a'];
+          g.globalAlpha = .55;
+          R2(g, X3+6, Y3+18+ph, 4, 2, cols[ph]);
+          R2(g, X3+22, Y3+18+((ph+2)%4), 4, 2, cols[(ph+2)%4]);
+          g.globalAlpha = 1;
+        }
+      }
+    }
   }
 
   /* ---------------- player sprites ---------------- */
@@ -3475,499 +4255,805 @@
   /* =========================================================
      장소별 배경/바닥/벽(하늘) 렌더
   ========================================================= */
-  function drawBackdrop(g, kind, th, R){
-    var fy, fx, i, alt, h1, vx;
-    switch(kind){
+  /* =========================================================
+     3차 : 17개 장소 전용 배경 — 장소마다 벽·바닥·하늘 구조가 다르다
+  ========================================================= */
+  function ktext(g, x, y, str, color, px, opt){
+    opt = opt || {};
+    g.save();
+    g.translate(x, y);
+    if(opt.rot) g.rotate(opt.rot);
+    g.font = (opt.bold ? 'bold ' : '') + px + 'px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    g.textBaseline = 'top'; g.textAlign = opt.align || 'left';
+    g.fillStyle = color;
+    g.fillText(str, 0, 0);
+    g.restore();
+  }
 
-      /* ---------- 오락실 : 어두운 네온 + 격자 카펫 ---------- */
-      case 'arcade': {
-        for(var y=0; y<WALL_ROWS; y++) for(var x=0; x<COLS; x++)
-          R2(g, x*TILE, y*TILE, TILE, TILE, y===0 ? '#1c1433' : '#221940');
-        g.globalAlpha = 0.35;
-        for(vx=0; vx<CW; vx+=16) R2(g, vx, 0, 1, 32, '#120c24');
-        R2(g, 0, 16, CW, 1, '#120c24');
-        g.globalAlpha = 1;
-        R2(g, 0, 0, CW, 2, '#ff4fb8');
-        R2(g, 0, 2, CW, 1, '#7a2f6a');
-        R2(g, 0, 30, CW, 2, '#12d6d0');
-        var asegs = wallSlots(R.doorX);
-        for(i=0; i<asegs.length; i++){
-          var asg = asegs[i];
-          if(asg.w >= 96){
-            var gw = pfontW('GAME', 2);
-            var gx = asg.x + Math.floor((asg.w - gw)/2);
-            drawPFont(g, gx, 8, 'GAME', '#ff4fb8', 2);
-            R2(g, gx-8, 6, 2, 10, '#3fd6d0'); R2(g, gx+gw+6, 6, 2, 10, '#3fd6d0');
-            poster(g, asg.x+6, 6, 18, 20, 'fight');
-            poster(g, asg.x+asg.w-26, 6, 18, 20, 'bubble');
-          } else if(asg.w >= 44){
-            poster(g, asg.x+4, 6, 18, 20, i===0 ? 'fight' : 'neon');
-            R2(g, asg.x+asg.w-14, 8, 6, 6, '#ff4fb8'); R2(g, asg.x+asg.w-13, 9, 4, 4, '#ffd23e');
-          } else if(asg.w >= 12){
-            R2(g, asg.x+4, 8, 4, 4, '#3fd6d0');
-          }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#2a2148' : '#231b3d');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#3a2d64');
-          R2(g, fx*TILE, fy*TILE, 1, TILE, '#3a2d64');
-          var pt = (fx*7 + fy*13) % 5;
-          var pc = pt===0 ? '#3fd6d0' : (pt===2 ? '#ff4fb8' : (pt===4 ? '#ffd23e' : '#4a3a7c'));
-          R2(g, fx*TILE+7, fy*TILE+7, 2, 2, pc);
-        }
-        g.globalAlpha = 0.18;
-        for(var ly=WALL_ROWS; ly<ROWS; ly++) R2(g, 0, ly*TILE, CW, 1, '#000000');
-        g.globalAlpha = 1;
-        break;
-      }
+  /* ---------- 1. 시골 할머니 마당 : 하늘·산·논두렁·흙 마당 ---------- */
+  function bdYard(g, th, R){
+    var x, y, fy, fx, i, alt, h1;
+    R2(g,0,0,CW,4,'#58a8e0'); R2(g,0,4,CW,4,'#74bce8'); R2(g,0,8,CW,4,'#92cef0'); R2(g,0,12,CW,4,'#b2e0f6'); R2(g,0,16,CW,4,'#cfeafc');
+    blob(g, 204, 7, 7, 7, '#fff6c0'); blob(g, 204, 7, 5, 5, '#fffbe4');
+    cloud(g, 12, 3, 30); cloud(g, 92, 1, 24); cloud(g, 150, 5, 26);
+    /* 뒤로 보이는 산 (두 겹) */
+    for(x=0; x<CW; x++){
+      var mh1 = Math.round(15 + 5*Math.sin(x*0.034+0.7) + 2*Math.sin(x*0.11+1.1));
+      R2(g, x, mh1, 1, 30-mh1, '#86aab8');
+    }
+    for(x=0; x<CW; x++){
+      var mh2 = Math.round(21 + 4*Math.sin(x*0.05+2.2) + 2*Math.sin(x*0.13));
+      R2(g, x, mh2, 1, 30-mh2, '#5c9a62');
+      if((x*7)%13===0) R2(g, x, mh2+2, 1, 2, '#45804e');
+    }
+    /* 논두렁 + 논 (물에 비친 하늘·벼 줄) */
+    R2(g,0,24,CW,2,'#8f9a54'); R2(g,0,24,CW,1,'#a9b46a');
+    R2(g,0,26,CW,6,'#9fd2e2'); R2(g,0,26,CW,1,'#c2e8f4');
+    for(var vx=4; vx<CW; vx+=7){
+      R2(g, vx, 27, 1, 2, '#6fb84e'); R2(g, vx+1, 29, 1, 2, '#5aa842');
+      R2(g, vx+3, 28, 1, 2, '#7fc85a');
+    }
+    for(var bank=56; bank<CW; bank+=58){ R2(g, bank, 25, 3, 7, '#8a7a44'); R2(g, bank, 25, 1, 7, '#a89a60'); }
+    /* 마당 흙바닥 */
+    R2(g,0,31,CW,1,'#94743f');
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c9a26a' : '#c19a62');
+      h1 = (fx*41 + fy*67) % 7;
+      R2(g, fx*TILE+3+h1, fy*TILE+5, 1, 1, '#aa8450');
+      R2(g, fx*TILE+11, fy*TILE+11-(h1%3), 2, 1, '#dab680');
+      if(h1===0) R2(g, fx*TILE+6, fy*TILE+9, 3, 1, '#9a7846');
+      if(h1===3) R2(g, fx*TILE+4, fy*TILE+12, 1, 2, '#6fa04a');
+    }
+    /* 빗자루로 쓴 자국 */
+    g.globalAlpha = 0.2;
+    for(y=44; y<172; y+=6) R2(g, 96 + ((y*3)%14), y, 44, 1, '#8f7040');
+    g.globalAlpha = 1;
+    /* 대문 앞 디딤돌 */
+    R2(g, R.doorX*TILE-2, 32, 36, 5, '#cfc6b0'); R2(g, R.doorX*TILE-2, 32, 36, 1, '#ece4d0'); R2(g, R.doorX*TILE-2, 36, 36, 1, '#8f8674');
+  }
 
-      /* ---------- 동네 골목 : 맑은 하늘 + 담벼락 + 전봇대 ---------- */
-      case 'alley': {
-        var awx = R.weather || 'clear';
-        if(awx === 'sunset'){
-          R2(g, 0, 0, CW, 6, '#d8623a'); R2(g, 0, 6, CW, 6, '#f08a45'); R2(g, 0, 12, CW, 6, '#f8b866');
-          blob(g, 196, 15, 10, 8, '#ffe08a'); blob(g, 196, 15, 7, 6, '#fff3c0');
-          cloud(g, 16, 4, 30); cloud(g, 88, 2, 26); R2(g, 18, 7, 26, 2, '#f5a45c'); R2(g, 90, 5, 22, 2, '#f7b878');
-        } else if(awx === 'snow'){
-          R2(g, 0, 0, CW, 7, '#8ea4b8'); R2(g, 0, 7, CW, 6, '#a8bccd'); R2(g, 0, 13, CW, 5, '#c8d8e4');
-          cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
-        } else {
-          R2(g, 0, 0, CW, 7, '#6fbdec'); R2(g, 0, 7, CW, 6, '#8fd0f2'); R2(g, 0, 13, CW, 5, '#b0e0f8');
-          cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
-        }
-        R2(g, 0, 16, CW, 16, '#a8614c');
-        R2(g, 0, 16, CW, 2, '#d8d2c4');
-        R2(g, 0, 18, CW, 1, '#8a4a38');
-        g.globalAlpha = 0.55;
-        for(var by=22; by<32; by+=5) R2(g, 0, by, CW, 1, '#6f3a2c');
-        for(var ry=18; ry<32; ry+=5){
-          for(var bx=((ry%10===3)?0:6); bx<CW; bx+=12) R2(g, bx, ry+1, 1, 4, '#6f3a2c');
-        }
-        g.globalAlpha = 1;
-        R2(g, 40, 15, 3, 2, '#4f9a55'); R2(g, 130, 15, 4, 2, '#4f9a55'); R2(g, 200, 15, 3, 2, '#4f9a55');
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#9a9f9c' : '#939893');
-          h1 = (fx*73 + fy*191) % 7;
-          R2(g, fx*TILE + 3 + h1, fy*TILE + 4, 1, 1, '#7f8480');
-          R2(g, fx*TILE + 11 - (h1%5), fy*TILE + 10, 1, 1, '#adb2ae');
-          if(h1===0) R2(g, fx*TILE+6, fy*TILE+12, 3, 1, '#8a8f8a');
-        }
-        var cracks = [[3,5],[7,3],[11,7],[2,9],[8,8],[12,4]];
-        for(i=0;i<cracks.length;i++){
-          var cx0=cracks[i][0]*TILE+4, cy0=cracks[i][1]*TILE+3;
-          R2(g, cx0, cy0, 4, 1, '#747974'); R2(g, cx0+4, cy0+1, 3, 1, '#747974'); R2(g, cx0+7, cy0+2, 2, 1, '#747974');
-        }
-        drawPole(g, 4, 46);
-        drawPole(g, 230, 46);
-        drawWire(g, 4, 4, 236, 4, 4, '#23262c');
-        drawWire(g, 4, 9, 236, 8, 5, '#2d3038');
-        drawWire(g, 4, 14, 236, 13, 6, '#23262c');
-        if(awx === 'sunset'){ g.globalAlpha = 0.14; R2(g, 0, 32, CW, CH-32, '#ff8a30'); g.globalAlpha = 1; }
-        else if(awx === 'snow'){ g.globalAlpha = 0.18; R2(g, 0, 32, CW, CH-32, '#eef8ff'); g.globalAlpha = 1; R2(g, 0, 16, CW, 2, '#f4f8fc'); }
-        break;
-      }
-
-      /* ---------- 학교 운동장 : 하늘 + 학교 건물 + 모래 + 트랙 ---------- */
-      case 'schoolyard': {
-        var swx = R.weather || 'clear';
-        if(swx === 'sunset'){
-          R2(g, 0, 0, CW, 7, '#d8623a'); R2(g, 0, 7, CW, 6, '#f08a45'); R2(g, 0, 13, CW, 3, '#f8c070');
-          blob(g, 58, 10, 12, 8, '#ffe08a'); blob(g, 58, 10, 8, 6, '#fff3c0');
-          cloud(g, 8, 2, 26); cloud(g, 198, 2, 26);
-        } else if(swx === 'snow'){
-          R2(g, 0, 0, CW, 8, '#8ea4b8'); R2(g, 0, 8, CW, 5, '#a8bccd');
-          cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
-        } else {
-          R2(g, 0, 0, CW, 8, '#6fbdec'); R2(g, 0, 8, CW, 5, '#8fd0f2');
-          cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
-        }
-        R2(g, 0, 10, CW, 22, swx === 'snow' ? '#efe8d2' : '#e6d7b2');
-        R2(g, 0, 10, CW, 2, '#c9b68a');
-        R2(g, 0, 29, CW, 3, '#c9b68a');
-        g.globalAlpha = 0.25;
-        for(vx=0; vx<CW; vx+=16) R2(g, vx, 12, 1, 18, '#c9b68a');
-        g.globalAlpha = 1;
-        for(var wxi=8; wxi<CW-12; wxi+=24){
-          R2(g, wxi, 15, 14, 10, '#f4f0e0');
-          R2(g, wxi+1, 16, 12, 8, '#7fb4d8');
-          R2(g, wxi+1, 16, 12, 2, '#a8d0ec');
-          R2(g, wxi+6, 16, 2, 8, '#f4f0e0');
-          R2(g, wxi+1, 19, 12, 1, '#f4f0e0');
-        }
-        var wseg = biggestSlot(wallFreeSegs(R.doorX));
-        if(wseg && wseg.w >= 30){
-          var clx = wseg.x + Math.floor(wseg.w/2) - 7;
-          R2(g, clx, 11, 14, 13, '#f4f0e0'); R2(g, clx+1, 12, 12, 11, '#ffffff');
-          R2(g, clx+1, 12, 12, 1, '#c9b68a');
-          R2(g, clx+6, 13, 1, 4, '#2a2a33'); R2(g, clx+6, 16, 4, 1, '#2a2a33');
-          R2(g, clx+2, 13, 2, 1, '#e8404a'); R2(g, clx+10, 14, 1, 1, '#2a2a33');
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#dcb87a' : '#d4b072');
-          h1 = (fx*53 + fy*97) % 6;
-          R2(g, fx*TILE+2+h1, fy*TILE+5, 1, 1, '#bf9c62');
-          R2(g, fx*TILE+12-(h1%4), fy*TILE+11, 1, 1, '#eed29a');
-          if(h1===0) R2(g, fx*TILE+7, fy*TILE+9, 2, 1, '#a88a58');
-        }
-        roundedTrack(g, 8, 40, 224, 132, 18, '#f4f0e4');
-        roundedTrack(g, 22, 52, 196, 108, 14, '#f4f0e4');
-        R2(g, 8, 98, 14, 3, '#f4f0e4');
-        if(swx === 'sunset'){ g.globalAlpha = 0.13; R2(g, 0, 32, CW, CH-32, '#ff8a30'); g.globalAlpha = 1; }
-        else if(swx === 'snow'){ g.globalAlpha = 0.2; R2(g, 0, 32, CW, CH-32, '#f0f8ff'); g.globalAlpha = 1; }
-        break;
-      }
-
-      /* ---------- 교실/학원 : 칠판 + 태극기 + 시계 + 나무 마루 ---------- */
-      case 'classroom': {
-        R2(g, 0, 0, CW, 15, '#e6e2cc');
-        R2(g, 0, 15, CW, 17, '#7fa37a');
-        R2(g, 0, 15, CW, 1, '#5f8260');
-        R2(g, 0, 24, CW, 1, '#6c8f68');
-        g.globalAlpha = 0.25;
-        for(vx=0; vx<CW; vx+=16) R2(g, vx, 16, 1, 16, '#6c8f68');
-        g.globalAlpha = 1;
-        drawTaegeuk(g, 5, 5);
-        var cslots = wallSlots(R.doorX).filter(function(s){ return s.x >= 26; });
-        var cpanel = pickPanel(cslots, 112, 56);
-        if(cpanel){
-          var cw2 = cpanel.w, cbx = cpanel.x;
-          R2(g, cbx, 4, cw2, 22, '#7a4f2c');
-          R2(g, cbx+2, 6, cw2-4, 17, '#2f6b48');
-          R2(g, cbx+2, 6, cw2-4, 1, '#245a3a');
-          var chalkY = [9, 12, 15, 18, 21];
-          for(i=0; i<5; i++){
-            var len = (cw2 - 18) - ((i*13) % 26);
-            for(var cx2=0; cx2<len; cx2+=4) R2(g, cbx+6+cx2, chalkY[i], 3, 1, i===0 ? '#ffd23e' : '#e8f0e4');
-          }
-          R2(g, cbx+4, 23, cw2-8, 2, '#6b4526');
-          R2(g, cbx+10, 23, 4, 1, '#ffffff'); R2(g, cbx+16, 23, 3, 1, '#ffd23e');
-        }
-        for(i=0; i<cslots.length; i++){
-          var csg = cslots[i], ckx = -1;
-          if(cpanel && csg === cpanel.slot){
-            if(cpanel.x - csg.x >= 16) ckx = csg.x + 2;
-            else if((csg.x + csg.w) - (cpanel.x + cpanel.w) >= 16) ckx = cpanel.x + cpanel.w + 2;
-          } else if(csg.w >= 18){
-            ckx = csg.x + Math.floor((csg.w - 12)/2);
-          }
-          if(ckx >= 0){ drawSmallClock(g, ckx, 6); break; }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c9a06c' : '#c19861');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#a37e4e');
-          if((fx*3+fy)%2===0) R2(g, fx*TILE+4, fy*TILE+8, 1, 8, '#a37e4e');
-        }
-        break;
-      }
-
-      /* ---------- 떡볶이집 : 메뉴판 + 장판 ---------- */
-      case 'snack': {
-        R2(g, 0, 0, CW, 32, '#dcc9a4');
-        R2(g, 0, 0, CW, 2, '#c4ae86');
-        R2(g, 0, 25, CW, 7, '#8a4a38');
-        R2(g, 0, 25, CW, 1, '#b06a52');
-        g.globalAlpha = 0.18;
-        for(vx=0; vx<CW; vx+=16) R2(g, vx, 2, 1, 23, '#8a744e');
-        g.globalAlpha = 1;
-        // 왼쪽 벗어난 자리에 옛날 달력
-        R2(g, 6, 5, 16, 19, '#8a5a32');
-        R2(g, 7, 6, 14, 17, '#fff8e6');
-        R2(g, 7, 6, 14, 3, '#d23a2a');
-        R2(g, 9, 11, 2, 2, '#8a8474'); R2(g, 13, 11, 2, 2, '#8a8474'); R2(g, 17, 11, 2, 2, '#d23a2a');
-        R2(g, 9, 15, 2, 2, '#8a8474'); R2(g, 13, 15, 2, 2, '#8a8474'); R2(g, 17, 15, 2, 2, '#8a8474');
-        var sslots = wallSlots(R.doorX).filter(function(s){ return s.x >= 26; });
-        var spanel = pickPanel(sslots, 96, 60);
-        if(spanel){
-          var mw = spanel.w, mx = spanel.x;
-          R2(g, mx-1, 3, mw+2, 23, '#5a3822');
-          R2(g, mx, 4, mw, 21, '#fff6dc');
-          R2(g, mx, 4, mw, 4, '#d23a2a');
-          R2(g, mx+3, 5, 10, 1, '#ffffff'); R2(g, mx+mw-16, 5, 10, 2, '#ffe0a0');
-          drawMenuText(g, mx+3, 9);
-        }
-        for(i=0; i<sslots.length; i++){
-          var ssg = sslots[i], sck = -1;
-          if(spanel && ssg === spanel.slot){
-            if(spanel.x - ssg.x >= 16) sck = ssg.x + 2;
-            else if((ssg.x + ssg.w) - (spanel.x + spanel.w) >= 16) sck = spanel.x + spanel.w + 2;
-          } else if(ssg.w >= 18){
-            sck = ssg.x + Math.floor((ssg.w - 12)/2);
-          }
-          if(sck >= 0){ drawSmallClock(g, sck, 6); break; }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#d9cba8' : '#cfc09b');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#b8a784');
-          R2(g, fx*TILE, fy*TILE, 1, TILE, '#b8a784');
-        }
-        break;
-      }
-
-      /* ---------- 부엌 : 흰 타일 벽 + 체크 타일 ---------- */
-      case 'kitchen': {
-        R2(g, 0, 0, CW, 32, '#e4ecee');
-        g.globalAlpha = 0.6;
-        for(vx=0; vx<CW; vx+=8) R2(g, vx, 0, 1, 32, '#b4c6cc');
-        for(var vy=0; vy<32; vy+=8) R2(g, 0, vy, CW, 1, '#b4c6cc');
-        g.globalAlpha = 1;
-        for(var px2=2; px2<COLS; px2+=4) R2(g, px2*TILE+8, 8, 8, 8, '#cfe6ee');
-        R2(g, 0, 30, CW, 2, '#7a9aa4');
-        var kseg = biggestSlot(wallSlots(R.doorX).filter(function(s){ return s.x >= 26; }));
-        if(kseg && kseg.w >= 38){
-          drawSmallClock(g, kseg.x + Math.floor((kseg.w - 12)/2), 6);
-        } else if(kseg && kseg.w >= 14){
-          drawSmallClock(g, kseg.x + 1, 6);
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c4d2d6' : '#e0e8ea');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#9fb4ba');
-          R2(g, fx*TILE, fy*TILE, 1, TILE, '#9fb4ba');
-        }
-        break;
-      }
-
-      /* ---------- 문방구/슈퍼 : 매달린 과자 + 장판 ---------- */
-      case 'mart': {
-        R2(g, 0, 0, CW, 32, '#d2c4a2');
-        R2(g, 0, 0, CW, 2, '#b8a884');
-        R2(g, 0, 29, CW, 3, '#8a7a58');
-        var fsegs = wallFreeSegs(R.doorX);
-        var cols = ['#ffd23e','#ff6aa8','#4fa8ff','#4fd06a','#ff8a4a','#b48ce0','#e8404a'];
-        for(i=0; i<fsegs.length; i++){
-          var fsg = fsegs[i];
-          R2(g, fsg.x, 6, fsg.w, 1, '#8a949c');
-          for(var mbx=fsg.x+2; mbx<fsg.x+fsg.w-5; mbx+=7){
-            var mci = ((mbx*7 + i*3)|0) % cols.length;
-            R2(g, mbx, 7, 5, 7, cols[mci]);
-            R2(g, mbx, 7, 5, 1, '#ffffff');
-            R2(g, mbx+1, 10, 3, 2, '#fff8e0');
-            R2(g, mbx+2, 6, 1, 1, '#5a5f66');
-          }
-          R2(g, fsg.x, 18, fsg.w, 1, '#8a7a58');
-          for(var mbx2=fsg.x+2; mbx2<fsg.x+fsg.w-4; mbx2+=5){
-            var mci2 = ((mbx2*5 + i*7)|0) % cols.length;
-            R2(g, mbx2, 19, 4, 6, cols[(mci2+3)%cols.length]);
-            R2(g, mbx2, 19, 4, 1, '#ffffff');
-            R2(g, mbx2+1, 21, 2, 2, '#fff8e0');
-          }
-        }
-        /* 동네 슈퍼 간판 : 90년대 구멍가게 '담배' 표지판 */
-        if(th && th.name === '동네 슈퍼'){
-          var dslot = biggestSlot(wallSlots(R.doorX));
-          if(dslot && dslot.w >= 40){
-            var dsx = dslot.x + Math.floor((dslot.w - 34)/2);
-            R2(g, dsx-2, 1, 38, 26, '#16285a');
-            R2(g, dsx-1, 2, 36, 24, '#ffffff');
-            R2(g, dsx+2, 5, 11, 11, '#e0302a'); R2(g, dsx+4, 7, 7, 7, '#ffffff'); R2(g, dsx+5, 8, 5, 5, '#e0302a');
-            R2(g, dsx+3, 6, 2, 2, '#ff8a80');
-            g.save(); g.textBaseline = 'top'; g.font = 'bold 11px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
-            g.fillStyle = '#1a3a90'; g.fillText('담배', dsx+15, 4);
-            g.fillStyle = '#e0302a'; g.fillRect(dsx+15, 18, 17, 2);
-            g.fillStyle = '#1a3a90'; g.fillRect(dsx+15, 22, 12, 1);
-            g.restore();
-            R2(g, dsx-1, 25, 36, 1, '#16285a');
-          }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c2c6b4' : '#b8bca8');
-          h1 = (fx*31 + fy*57) % 6;
-          R2(g, fx*TILE+3+h1, fy*TILE+4, 1, 1, '#a4a894');
-          R2(g, fx*TILE+10, fy*TILE+11-(h1%3), 1, 1, '#d4d8c8');
-        }
-        R2(g, 0, 32, CW, 1, '#8a8e7e');
-        break;
-      }
-
-      /* ---------- PC방 : 어두운 벽 + 네온 PC + 카펫 ---------- */
-      case 'pcroom': {
-        R2(g, 0, 0, CW, 32, '#1f2540');
-        R2(g, 0, 0, CW, 2, '#2f3a60');
-        R2(g, 0, 30, CW, 2, '#12c6c0');
-        g.globalAlpha = 0.4;
-        for(vx=0; vx<CW; vx+=16) R2(g, vx, 2, 1, 28, '#161b30');
-        g.globalAlpha = 1;
-        var psegs = wallSlots(R.doorX);
-        var pbig = biggestSlot(psegs);
-        if(pbig && pbig.w >= 54){
-          var pw = pfontW('PC', 2);
-          var ptx = pbig.x + Math.floor((pbig.w - pw)/2);
-          R2(g, ptx-5, 2, 1, 15, '#ff4fb8'); R2(g, ptx+pw+4, 2, 1, 15, '#ff4fb8');
-          R2(g, ptx-5, 2, pw+10, 1, '#ff4fb8'); R2(g, ptx-5, 16, pw+10, 1, '#ff4fb8');
-          drawPFont(g, ptx+1, 7, 'PC', '#1f8a9a', 2);
-          drawPFont(g, ptx, 6, 'PC', '#3fe0d8', 2);
-          if(pbig.w >= 86) poster(g, pbig.x + pbig.w - 24, 5, 18, 21, 'neon');
-          else poster(g, pbig.x + 5, 5, 18, 21, 'neon');
-        } else if(pbig && pbig.w >= 24){
-          poster(g, pbig.x + Math.floor((pbig.w-18)/2), 5, 18, 21, 'neon');
-        }
-        for(i=0; i<psegs.length; i++){
-          var psg = psegs[i];
-          if(psg === pbig) continue;
-          if(psg.w >= 22) poster(g, psg.x + 5, 5, 16, 20, 'fight');
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#2e344e' : '#292f47');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#3c4466');
-          R2(g, fx*TILE, fy*TILE, 1, TILE, '#3c4466');
-          if((fx*5+fy*3)%7===0) R2(g, fx*TILE+7, fy*TILE+7, 2, 1, '#4a5580');
-        }
-        break;
-      }
-
-      /* ---------- 뒷마당/캠핑 : 하늘 + 나무 울타리 + 잔디 ---------- */
-      case 'backyard': {
-        R2(g, 0, 0, CW, 15, '#7fc8ee'); R2(g, 0, 8, CW, 7, '#a2d8f4');
-        cloud(g, 14, 1, 28); cloud(g, 150, 2, 30);
-        R2(g, 0, 15, CW, 17, '#a67a46');
-        R2(g, 0, 15, CW, 2, '#c89a60');
-        g.globalAlpha = 0.55;
-        for(vx=0; vx<CW; vx+=8) R2(g, vx, 17, 1, 15, '#7a5228');
-        g.globalAlpha = 1;
-        R2(g, 0, 24, CW, 1, '#7a5228');
-        for(var vx2=4; vx2<CW; vx2+=31){
-          R2(g, vx2, 13, 8, 4, '#4f9a55'); R2(g, vx2+2, 11, 4, 3, '#5cb063'); R2(g, vx2+5, 14, 2, 2, '#3f8a45');
-        }
-        drawTree(g, 16, 32); drawTree(g, 228, 32);
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#74a058' : '#6b9650');
-          h1 = (fx*29 + fy*61) % 7;
-          R2(g, fx*TILE+3+h1, fy*TILE+3, 1, 2, '#568040');
-          R2(g, fx*TILE+11, fy*TILE+9, 1, 2, '#8ab86a');
-          R2(g, fx*TILE+6, fy*TILE+12, 2, 1, '#5a8a44');
-        }
-        blob(g, 86, 140, 26, 15, '#9a7a52'); blob(g, 86, 139, 22, 11, '#a8875e');
-        blob(g, 178, 60, 14, 8, '#9a7a52');
-        break;
-      }
-
-      /* ---------- 도서관/서점/만화방 : 높은 책장 벽 ---------- */
-      case 'library': {
-        R2(g, 0, 0, CW, 32, '#3f2a18');
-        var lsegs = wallFreeSegs(R.doorX);
-        var lcols = ['#c15b6b','#4f8fc9','#8fbf6a','#e0b34f','#b48ce0','#e08f4f','#7fe0b0','#e8e0c8','#d96a6a'];
-        for(i=0; i<lsegs.length; i++){
-          var lsg = lsegs[i];
-          R2(g, lsg.x, 0, lsg.w, 32, '#5a3c20');
-          for(var lrow=0; lrow<2; lrow++){
-            var lsy = 3 + lrow*15;
-            R2(g, lsg.x+1, lsy, lsg.w-2, 11, '#2a1a10');
-            for(var lbx=lsg.x+2; lbx<lsg.x+lsg.w-2; lbx+=4){
-              var lhi = ((lbx*13 + lrow*7 + i*5)|0) % lcols.length;
-              var lbh = 8 + ((lbx*3)|0) % 3;
-              R2(g, lbx, lsy + (11-lbh), 3, lbh, lcols[lhi]);
-              R2(g, lbx, lsy + (11-lbh), 3, 1, '#fff3c4');
-              if(((lbx+lrow)|0)%3===0) R2(g, lbx+1, lsy+(11-lbh)+2, 1, 2, '#2a1a10');
-            }
-            R2(g, lsg.x, lsy+11, lsg.w, 2, '#8a5a30');
-          }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#7a5a3c' : '#73543a');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#5c422a');
-          if((fx+fy*2)%3===0) R2(g, fx*TILE+5, fy*TILE+6, 1, 10, '#5c422a');
-        }
-        break;
-      }
-
-      /* ---------- 비디오 대여점 : 보라 네온 벽 + VHS + 레트로 포스터 ---------- */
-      case 'video': {
-        R2(g, 0, 0, CW, 32, '#2b2350');
-        R2(g, 0, 0, CW, 2, '#4a3a80');
-        R2(g, 0, 30, CW, 2, '#ff4fb8');
-        g.globalAlpha = 0.35;
-        for(vx=0; vx<CW; vx+=16) R2(g, vx, 2, 1, 28, '#1c1638');
-        R2(g, 0, 16, CW, 1, '#1c1638');
-        g.globalAlpha = 1;
-        var vsegs = wallSlots(R.doorX);
-        for(i=0; i<vsegs.length; i++){
-          var vsg = vsegs[i];
-          if(vsg.w >= 84){
-            var vw2 = pfontW('VIDEO', 2);
-            var vtx = vsg.x + Math.floor((vsg.w - vw2)/2);
-            R2(g, vtx-5, 2, vw2+10, 14, '#140c28');
-            R2(g, vtx-5, 2, vw2+10, 1, '#ff4fb8'); R2(g, vtx-5, 15, vw2+10, 1, '#ff4fb8');
-            drawPFont(g, vtx, 4, 'VIDEO', '#3fd6d0', 2);
-            retroPoster(g, vsg.x+3, 5, 20, 23, 'dino');
-            retroPoster(g, vsg.x+vsg.w-23, 5, 20, 23, i===0 ? 'space' : 'magic');
-          } else if(vsg.w >= 48){
-            retroPoster(g, vsg.x+3, 5, 20, 23, i===0 ? 'dino' : 'space');
-            retroPoster(g, vsg.x+vsg.w-23, 5, 20, 23, 'magic');
-          } else if(vsg.w >= 14){
-            retroPoster(g, vsg.x+Math.floor((vsg.w-18)/2), 6, 18, 21, 'magic');
-          }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#3a3160' : '#342b56');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#4a3f78');
-          if((fx*7+fy*11)%5===0) R2(g, fx*TILE+7, fy*TILE+8, 2, 1, '#5a4f88');
-        }
-        break;
-      }
-
-      /* ---------- 학교 컴퓨터실 : 밝은 벽 + 타일 바닥 ---------- */
-      case 'comlab': {
-        R2(g, 0, 0, CW, 20, '#e2dec8');
-        R2(g, 0, 20, CW, 12, '#b4c4d0');
-        R2(g, 0, 0, CW, 2, '#c8c2a8');
-        R2(g, 0, 20, CW, 1, '#8fa4b2');
-        R2(g, 0, 31, CW, 1, '#7a8a96');
-        var csegs = wallSlots(R.doorX);
-        for(i=0; i<csegs.length; i++){
-          var cs2 = csegs[i];
-          if(cs2.w >= 52){
-            R2(g, cs2.x+4, 4, 32, 18, '#8a5a32'); R2(g, cs2.x+5, 5, 30, 16, '#f4f0dc');
-            R2(g, cs2.x+5, 5, 30, 3, '#4f8fc9');
-            for(var rr2=0; rr2<4; rr2++) R2(g, cs2.x+7, 10+rr2*3, 26, 1, '#b0bac8');
-            R2(g, cs2.x+cs2.w-17, 6, 12, 12, '#e8d9b8'); R2(g, cs2.x+cs2.w-16, 7, 10, 10, '#fff8e6');
-            R2(g, cs2.x+cs2.w-12, 8, 2, 4, '#2a2a33'); R2(g, cs2.x+cs2.w-11, 11, 3, 1, '#2a2a33');
-          } else if(cs2.w >= 18){
-            drawSmallClock(g, cs2.x+Math.floor((cs2.w-12)/2), 6);
-          }
-        }
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy)&1)===0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#b8c0c8' : '#acb5bf');
-          R2(g, fx*TILE, fy*TILE, TILE, 1, '#9aa4b0');
-          R2(g, fx*TILE, fy*TILE, 1, TILE, '#9aa4b0');
-        }
-        break;
-      }
-
-      /* ---------- 기본(실내 방) : 기존 벽지 + 마루 ---------- */
-      default: {
-        for(var wy=0; wy<WALL_ROWS; wy++) for(var wx2=0; wx2<COLS; wx2++)
-          R2(g, wx2*TILE, wy*TILE, TILE, TILE, wy===0 ? th.wall : th.wallLight);
-        g.globalAlpha = 0.22;
-        for(var sx2=0; sx2<COLS; sx2+=2) R2(g, sx2*TILE+3, 0, 2, WALL_ROWS*TILE, th.wallStripe);
-        g.globalAlpha = 1;
-        R2(g, 0, WALL_ROWS*TILE-4, CW, 4, th.wallDark);
-        R2(g, 0, WALL_ROWS*TILE-1, CW, 1, th.floorDark);
-        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
-          alt = ((fx+fy) & 1) === 0;
-          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? th.floor : th.floor2);
-          g.globalAlpha = 0.5;
-          R2(g, fx*TILE+2, fy*TILE+7, 5, 1, th.floorLine);
-          R2(g, fx*TILE+9, fy*TILE+12, 4, 1, th.floorLine);
-          g.globalAlpha = 1;
-        }
-        g.globalAlpha = 0.14;
-        for(var ly2=WALL_ROWS; ly2<ROWS; ly2++) R2(g, 0, ly2*TILE, CW, 1, '#000000');
-        g.globalAlpha = 1;
-        break;
+  /* ---------- 2. 할머니 댁 안방 : 한지 벽·미닫이문·노란 장판 ---------- */
+  function bdHanok(g, th, R){
+    var fy, fx, i, alt, vx;
+    R2(g,0,0,CW,32,'#ecdfc2');
+    g.globalAlpha = .45;
+    for(i=0;i<40;i++){ var px=(i*47+13)%CW, py=(i*23+3)%28; R2(g, px, py, 3, 1, '#d8c9a4'); }
+    g.globalAlpha = 1;
+    R2(g,0,0,CW,3,'#6b4a2c'); R2(g,0,3,CW,1,'#3f2c1a'); R2(g,0,4,CW,1,'#94683e');
+    R2(g,0,28,CW,4,'#8a623c'); R2(g,0,28,CW,1,'#ab7c4c'); R2(g,0,31,CW,1,'#5a3f26');
+    /* 한지 미닫이문 (문살 격자) */
+    var slots = wallSlots(R.doorX);
+    var big = biggestSlot(slots);
+    if(big && big.w >= 44){
+      var pw = Math.min(70, big.w - 10), px2 = big.x + Math.floor((big.w - pw)/2), py2 = 6;
+      R2(g, px2-2, py2-1, pw+4, 24, '#6b4a2c');
+      R2(g, px2, py2, pw, 22, '#f6edd4');
+      for(var lx=px2+4; lx<px2+pw; lx+=8) R2(g, lx, py2, 1, 22, '#7a5530');
+      for(var ly=py2+5; ly<py2+22; ly+=6) R2(g, px2, ly, pw, 1, '#7a5530');
+      R2(g, px2+pw-8, py2+9, 2, 4, '#c9a04a');
+      g.globalAlpha = .35; R2(g, px2+pw-20, py2+6, 10, 10, '#ffe9a8'); g.globalAlpha = 1;
+    } else if(big && big.w >= 18){
+      var px3 = big.x + Math.floor((big.w-14)/2);
+      R2(g, px3-1, 5, 16, 20, '#6b4a2c'); R2(g, px3, 6, 14, 18, '#f6edd4');
+      R2(g, px3+4, 6, 1, 18, '#7a5530'); R2(g, px3+9, 6, 1, 18, '#7a5530'); R2(g, px3, 13, 14, 1, '#7a5530');
+    }
+    /* 벽시계와 복(福) 자 */
+    for(i=0;i<slots.length;i++){
+      var sg = slots[i];
+      if(sg === big) continue;
+      if(sg.w >= 30){
+        drawSmallClock(g, sg.x + 4, 6);
+        R2(g, sg.x+sg.w-18, 5, 14, 14, '#c8403a'); R2(g, sg.x+sg.w-16, 7, 10, 10, '#e8685a');
+        ktext(g, sg.x+sg.w-15, 7, '복', '#ffe9a8', 8, {bold:true});
+      } else if(sg.w >= 14){
+        R2(g, sg.x+Math.floor((sg.w-14)/2)-1, 6, 14, 12, '#8a5a34'); R2(g, sg.x+Math.floor((sg.w-14)/2), 7, 12, 10, '#d8c8a8');
       }
     }
+    /* 노란 바닥 장판 */
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#e9c95f' : '#e2bf55');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#f2d67a');
+      if(((fx*3+fy)%4)===0) R2(g, fx*TILE+4, fy*TILE+9, 6, 1, '#cfaa42');
+    }
+    for(vx=0; vx<CW; vx+=48) R2(g, vx, 32, 1, CH-32, '#c49c38');
+    g.globalAlpha = .10; R2(g, 0, 40, CW, 12, '#fff2a8'); R2(g, 0, 120, CW, 10, '#fff2a8'); g.globalAlpha = 1;
+    R2(g, 0, 32, CW, 2, '#b8923a');
   }
+
+  /* ---------- 3. 시골 부엌 : 그을린 회벽·나무창·시멘트 바닥 ---------- */
+  function bdOldKitchen(g, th, R){
+    var fy, fx, i, alt, x, y;
+    R2(g,0,0,CW,32,'#d4ccb6');
+    R2(g,0,0,CW,3,'#5f4f3a'); R2(g,0,3,CW,1,'#3f3324');
+    g.globalAlpha = .35; R2(g,0,22,CW,10,'#6b5a46'); g.globalAlpha = 1;
+    for(i=0;i<10;i++){ x=(i*53+7)%CW; y=8+(i*11)%18; R2(g, x, y, 2, 1, '#c2b8a0'); R2(g, x+6, y+4, 1, 1, '#c2b8a0'); }
+    /* 작은 나무 창 : 밖에 마당 초록 */
+    var big = biggestSlot(wallSlots(R.doorX));
+    if(big && big.w >= 40){
+      var wx = big.x + Math.floor((big.w-26)/2), wy = 5;
+      R2(g, wx-2, wy-1, 30, 20, '#5a3f24');
+      R2(g, wx, wy, 26, 18, '#8fc4e0'); R2(g, wx, wy+10, 26, 8, '#6aa85a'); R2(g, wx+4, wy+6, 8, 5, '#4f8a4a');
+      R2(g, wx+12, wy, 2, 18, '#5a3f24'); R2(g, wx, wy+8, 26, 2, '#5a3f24');
+      R2(g, wx+4, wy+2, 3, 5, '#e8f6ff');
+    }
+    /* 천장에 매단 바가지·국자·마늘 */
+    for(i=0;i<5;i++){
+      x = 14 + i*46 + ((R.doorX*7+i*13)%9);
+      R2(g, x, 4, 1, 4, '#7a5a30');
+      if(i%3===0){ blob(g, x+4, 10, 3, 3, '#c9a45c'); blob(g, x+4, 10, 2, 2, '#e0be78'); R2(g, x+3, 7, 2, 1, '#8a6a34'); }
+      else if(i%3===1){ R2(g, x+2, 8, 5, 4, '#9aa4ac'); R2(g, x+1, 9, 7, 2, '#c0c8d0'); R2(g, x+4, 6, 1, 2, '#7a848c'); }
+      else { for(var g2=0;g2<3;g2++){ blob(g, x+4+(g2-1)*2, 10+(g2%2), 2, 2, '#f0e8d8'); } R2(g, x+3, 7, 2, 2, '#d8cfa8'); }
+    }
+    /* 시멘트 바닥 */
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#9a8c74' : '#93856e');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#847761');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#847761');
+      if(((fx*7+fy*11)%6)===0) R2(g, fx*TILE+5, fy*TILE+7, 3, 1, '#7f725d');
+    }
+    R2(g, 0, 32, CW, 2, '#6f6250');
+    g.globalAlpha = .4; blob(g, 80, 150, 14, 6, '#5a5044'); g.globalAlpha = 1;
+  }
+
+  /* ---------- 4. 옥탑방 : 밤하늘·달·별·난간·양철 지붕·초록 우레탄 ---------- */
+  function bdRooftop(g, th, R){
+    var fy, fx, i, alt, x, y;
+    R2(g,0,0,CW,6,'#0a1030'); R2(g,0,6,CW,6,'#101842'); R2(g,0,12,CW,6,'#162252'); R2(g,0,18,CW,6,'#1e2e64'); R2(g,0,24,CW,8,'#283a76');
+    for(i=0;i<80;i++){
+      x=(i*53+17)%CW; y=(i*29+5)%30;
+      if(i%7===5) continue;
+      R2(g, x, y, (i%11===0)?2:1, 1, i%5===0 ? '#fff3c0' : '#dbe6ff');
+    }
+    blob(g, 152, 9, 11, 11, 'rgba(255,247,200,.16)');
+    blob(g, 152, 9, 7, 7, '#fff4c4'); blob(g, 149, 7, 2, 2, '#e8d898'); blob(g, 155, 12, 2, 2, '#e8d898'); blob(g, 153, 6, 1, 1, '#e8d898');
+    /* 멀리 아파트 불빛 */
+    for(i=0;i<9;i++){
+      var bx = i*27 + 2, bh = 6 + ((i*7)%9), by = 32 - bh - 4;
+      R2(g, bx, by, 18, bh+4, '#141c3c');
+      for(var wy=by+2; wy<32; wy+=4) for(var wx=bx+2; wx<bx+16; wx+=4) if((wx+wy+i)%3===0) R2(g, wx, wy, 1, 2, (wx+wy)%2 ? '#ffd86a' : '#9ad8ff');
+    }
+    /* 철제 난간 */
+    for(x=0; x<240; x+=2) R2(g, x, 30, 2, 2, '#4a5878');
+    for(x=4; x<240; x+=24) R2(g, x, 26, 2, 12, '#3c4864');
+    R2(g, 0, 26, CW, 1, '#6a7a9a'); R2(g, 0, 36, CW, 1, '#2c3650');
+    /* 옥탑방 벽체 + 양철 지붕 처마 (오른쪽) */
+    R2(g, 176, 8, 64, 24, '#3a3f56'); R2(g, 176, 8, 64, 2, '#5a6280');
+    for(x=176; x<240; x+=4) R2(g, x, 10, 1, 22, '#2c3044');
+    R2(g, 170, 5, 70, 5, '#6a7590'); for(x=170; x<240; x+=5){ R2(g, x, 5, 2, 5, '#8a95b0'); R2(g, x+2, 5, 1, 5, '#4a546e'); }
+    R2(g, 186, 14, 18, 13, '#2a2e42'); R2(g, 187, 15, 16, 11, '#ffd27a'); R2(g, 187, 15, 16, 2, '#fff0b8'); R2(g, 194, 15, 1, 11, '#8a5a2a'); R2(g, 187, 20, 16, 1, '#8a5a2a');
+    g.globalAlpha = .16; blob(g, 195, 20, 26, 14, '#ffd27a'); g.globalAlpha = 1;
+    /* 초록 우레탄 옥상 바닥 */
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#2f4a44' : '#2a433e');
+      if(fy*TILE>=40) R2(g, fx*TILE, fy*TILE, TILE, 1, '#3a5a52');
+      if(((fx*13+fy*7)%9)===0) R2(g, fx*TILE+6, fy*TILE+8, 4, 2, '#243a36');
+    }
+    for(var jx=0; jx<CW; jx+=48) R2(g, jx, 34, 1, CH-34, '#203532');
+    g.globalAlpha = .22; blob(g, 60, 120, 30, 10, '#1c2e2c'); blob(g, 170, 150, 26, 9, '#1c2e2c'); g.globalAlpha = 1;
+    R2(g, 0, 32, CW, 2, '#1c2e2c');
+  }
+
+  /* ---------- 5. 옛날 서점 : 천장까지 닿은 책장 + 낡은 타일 ---------- */
+  function bdBookstore(g, th, R){
+    var fy, fx, i, alt;
+    R2(g,0,0,CW,32,'#4f3320');
+    R2(g,0,0,CW,2,'#7a4f2c');
+    var segs = wallFreeSegs(R.doorX);
+    var cols = ['#c15b6b','#4f8fc9','#8fbf6a','#e0b34f','#b48ce0','#e08f4f','#7fe0b0','#e8e0c8','#d96a6a','#3f6f9f'];
+    for(i=0; i<segs.length; i++){
+      var sg = segs[i];
+      R2(g, sg.x, 2, sg.w, 29, '#5a3a22');
+      for(var r=0; r<3; r++){
+        var sy = 4 + r*9;
+        R2(g, sg.x+1, sy, sg.w-2, 8, '#2a1a10');
+        for(var bx=sg.x+2; bx<sg.x+sg.w-2; bx+=3){
+          var ci = ((bx*13 + r*7 + i*5)|0) % cols.length;
+          var bh2 = 5 + ((bx*3)|0)%3;
+          R2(g, bx, sy + (8-bh2), 2, bh2, cols[ci]);
+          R2(g, bx, sy + (8-bh2), 2, 1, '#fff3c4');
+        }
+        R2(g, sg.x, sy+8, sg.w, 1, '#8a5a30');
+      }
+    }
+    var big = biggestSlot(wallSlots(R.doorX));
+    if(big && big.w >= 60){
+      var sw = Math.min(64, big.w - 16), sx = big.x + Math.floor((big.w - sw)/2);
+      R2(g, sx-2, 0, sw+4, 10, '#2a1c10'); R2(g, sx, 1, sw, 8, '#f2e4c0');
+      ktext(g, sx + Math.floor(sw/2), 2, '옛날 서점', '#3a2414', 8, {align:'center', bold:true});
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#a88a5c' : '#9c7e52');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#8a6c44');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#8a6c44');
+      if(((fx*5+fy*9)%7)===0) R2(g, fx*TILE+6, fy*TILE+6, 3, 1, '#8a6c44');
+    }
+  }
+
+  /* ---------- 6. 학원 : 빽빽한 칠판 판서 + 수강 시간표 + 회색 장판 ---------- */
+  function bdAcademy(g, th, R){
+    var fy, fx, i, alt;
+    R2(g,0,0,CW,32,'#d6d8dc'); R2(g,0,0,CW,2,'#b4b8c0'); R2(g,0,30,CW,2,'#9aa0aa');
+    var asegs = wallSlots(R.doorX);
+    var bs = biggestSlot(asegs);
+    if(bs && bs.w >= 70){
+      var bw = bs.w - 6, bx = bs.x + 3, by = 2, bh = 27;
+      R2(g, bx-2, by, bw+4, bh, '#8a5a34'); R2(g, bx, by+2, bw, bh-4, '#2c5a44');
+      R2(g, bx, by+2, bw, 1, '#1f4634'); R2(g, bx, by+bh-6, bw, 3, '#6b4526');
+      var chalk = ['#f2f4ee','#ffe06a','#ff9ab0','#9fe0ff'];
+      for(var ln=0; ln<7; ln++){
+        var ly2 = by + 14 + ln*2;
+        var c = chalk[ln%4];
+        var xx2 = bx + 4;
+        while(xx2 < bx + bw - 8 - ((ln*17)%20)){
+          var wlen = 3 + ((xx2*7 + ln*3) % 9);
+          R2(g, xx2, ly2, wlen, 1, c);
+          xx2 += wlen + 2 + ((xx2+ln)%3);
+        }
+      }
+      ktext(g, bx+5, by+3, 'x + 2y = 7', '#fff6c0', 6);
+      ktext(g, bx+5, by+9, 'f(x) = x2 - 3x + 2', '#9fe0ff', 6);
+      ktext(g, bx+5, by+15, '숙제: 문제집 p.34~38', '#f2f4ee', 6);
+      R2(g, bx+8, by+23, 26, 1, '#ffe06a'); R2(g, bx+10, by+22, 22, 1, '#ffe06a');
+      R2(g, bx+bw-42, by+8, 16, 1, '#ff9ab0'); R2(g, bx+bw-42, by+8, 1, 8, '#ff9ab0'); R2(g, bx+bw-27, by+8, 1, 8, '#ff9ab0'); R2(g, bx+bw-42, by+15, 16, 1, '#ff9ab0');
+      ktext(g, bx+bw-40, by+17, '영어 12과 암기', '#ffd0dc', 5);
+      ktext(g, bx+bw-40, by+10, 'A+B', '#ffe06a', 6);
+      R2(g, bx+6, by+bh-5, 4, 1, '#ffffff'); R2(g, bx+12, by+bh-5, 4, 1, '#ffe06a'); R2(g, bx+bw-14, by+bh-5, 8, 2, '#3a3a44');
+      for(i=0; i<asegs.length; i++){
+        var sg = asegs[i];
+        if(sg === bs) continue;
+        if(sg.w >= 24){
+          var tx = sg.x + Math.floor((sg.w-24)/2), ty = 4;
+          R2(g, tx-1, ty-1, 26, 24, '#2a2a33'); R2(g, tx, ty, 24, 22, '#ffffff'); R2(g, tx, ty, 24, 4, '#3f6fb0');
+          ktext(g, tx+2, ty, '수강 시간표', '#ffffff', 5, {bold:true});
+          var tcol = ['#ffd23e','#ffb0c0','#9fd8ff','#b8f0a0'];
+          for(var tr=0; tr<4; tr++){
+            R2(g, tx+1, ty+5+tr*4, 22, 1, '#c8ccd4');
+            R2(g, tx+1, ty+6+tr*4, 6, 3, tcol[tr]);
+            R2(g, tx+8, ty+6+tr*4, 14, 3, '#eef0f4');
+            R2(g, tx+9, ty+6+tr*4, 8, 1, '#5a6474');
+          }
+        } else if(sg.w >= 12){
+          drawSmallClock(g, sg.x + Math.floor((sg.w-12)/2), 6);
+        }
+      }
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#9aa0aa' : '#9399a4');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#858b96');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#858b96');
+      if(((fx+fy)%3)===0) R2(g, fx*TILE+5, fy*TILE+8, 4, 1, '#aab0ba');
+    }
+    R2(g, 0, 32, CW, 2, '#7a808a');
+  }
+
+  /* ---------- 7. 창고 : 콘크리트 블록 벽·작은 창·거미줄·먼지 바닥 ---------- */
+  function bdStorage(g, th, R){
+    var fy, fx, i, alt, x, y;
+    R2(g,0,0,CW,32,'#5f574c');
+    g.globalAlpha = .3;
+    for(y=4; y<32; y+=8) R2(g, 0, y, CW, 1, '#473f36');
+    for(y=4, i=0; y<32; y+=8, i++) for(x=(i%2?0:8); x<CW; x+=20) R2(g, x, y, 1, 8, '#473f36');
+    g.globalAlpha = 1;
+    R2(g,0,0,CW,3,'#3a332b'); R2(g,0,29,CW,3,'#3a332b');
+    /* 높은 작은 창 + 사선 빛줄기 */
+    R2(g, 196, 5, 24, 14, '#2a2620'); R2(g, 198, 7, 20, 10, '#9fb6c8'); R2(g, 198, 7, 20, 3, '#c8dcec');
+    for(i=0;i<4;i++){ R2(g, 200+i*5, 7, 1, 10, '#2a2620'); R2(g, 198, 9+i*3, 20, 1, '#2a2620'); }
+    g.globalAlpha = .16;
+    for(i=0;i<7;i++) R2(g, 190 - i*12, 21 + i*8, 30 + i*12, 5, '#fff3c0');
+    g.globalAlpha = 1;
+    /* 벽 파이프 */
+    R2(g, 0, 21, CW, 2, '#3a3a3a'); R2(g, 40, 20, 6, 4, '#5a5a5a'); R2(g, 120, 20, 4, 4, '#7a3a2a');
+    /* 거미줄 (양쪽 위 모서리) */
+    for(i=0;i<5;i++){
+      R2(g, i*3, 0, 1, 14 - i*2, 'rgba(230,235,240,.5)');
+      R2(g, CW-1-i*3, 0, 1, 14 - i*2, 'rgba(230,235,240,.5)');
+      R2(g, 0, i*3, 16 - i*2, 1, 'rgba(230,235,240,.45)');
+      R2(g, CW-(16 - i*2), i*3, 16 - i*2, 1, 'rgba(230,235,240,.45)');
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#837b6e' : '#7b7366');
+      var h1 = (fx*37 + fy*61) % 9;
+      R2(g, fx*TILE+2+h1, fy*TILE+4, 1, 1, '#6b6458');
+      R2(g, fx*TILE+10, fy*TILE+10, 2, 1, '#928a7c');
+      if(h1===0) R2(g, fx*TILE+5, fy*TILE+11, 4, 1, '#665f54');
+    }
+    g.globalAlpha = .28; blob(g, 70, 120, 26, 10, '#5f584d'); blob(g, 180, 80, 18, 8, '#5f584d'); blob(g, 120, 160, 22, 7, '#5f584d'); g.globalAlpha = 1;
+    R2(g, 0, 32, CW, 2, '#4f483e');
+  }
+
+  /* ---------- 8. 그 시절 거실 : 꽃무늬 벽지·벽 달력·마루 장판 ---------- */
+  function bdLiving(g, th, R){
+    var fy, fx, i, alt, x, y;
+    R2(g,0,0,CW,32,'#d9c9a8');
+    for(y=4; y<26; y+=8) for(x=4; x<CW; x+=12){
+      var ox = ((y/8)%2)?6:0;
+      R2(g, x+ox, y, 2, 1, '#c4b08a'); R2(g, x+ox, y+2, 2, 1, '#c4b08a'); R2(g, x+ox+1, y+1, 1, 1, '#b89a6a');
+      R2(g, x+ox-3, y+3, 1, 2, '#a8b88a'); R2(g, x+ox+4, y+3, 1, 2, '#a8b88a');
+    }
+    R2(g,0,0,CW,3,'#8a7a5c'); R2(g,0,3,CW,1,'#6b5e46');
+    R2(g,0,27,CW,5,'#a8916c'); R2(g,0,27,CW,1,'#c4ac84');
+    /* 벽 달력 */
+    var slots = wallSlots(R.doorX);
+    var big = biggestSlot(slots);
+    if(big && big.w >= 34){
+      var cx2 = big.x + Math.floor((big.w-24)/2), cy2 = 4;
+      R2(g, cx2-1, cy2-1, 26, 25, '#6b4a2c'); R2(g, cx2, cy2, 24, 23, '#fffaf0');
+      R2(g, cx2, cy2, 24, 5, '#c8403a'); ktext(g, cx2+3, cy2, '12월', '#ffffff', 5, {bold:true});
+      R2(g, cx2+2, cy2+7, 20, 8, '#7fb4d8'); R2(g, cx2+2, cy2+12, 20, 3, '#6aa85a'); R2(g, cx2+14, cy2+8, 3, 3, '#ffe08a');
+      for(var dr=0; dr<2; dr++) for(var dc=0; dc<7; dc++){
+        R2(g, cx2+3+dc*3, cy2+17+dr*3, 1, 1, (dr===0&&dc===4) ? '#c8403a' : '#5a5a64');
+      }
+      R2(g, cx2+12, cy2+16, 7, 6, 'rgba(200,64,58,.35)'); R2(g, cx2+10, cy2+18, 11, 2, '#c8403a');
+    }
+    for(i=0;i<slots.length;i++){
+      var sg = slots[i];
+      if(sg === big) continue;
+      if(sg.w >= 30){ R2(g, sg.x+Math.floor((sg.w-18)/2), 6, 18, 14, '#8a5a34'); R2(g, sg.x+Math.floor((sg.w-18)/2)+1, 7, 16, 12, '#7fa8c9'); R2(g, sg.x+Math.floor((sg.w-18)/2)+4, 13, 10, 5, '#7fbf8a'); }
+      else if(sg.w >= 12) drawSmallClock(g, sg.x+1, 6);
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#b58a5a' : '#ab8253');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#c49a68');
+      if((fx*3+fy)%2===0) R2(g, fx*TILE+3, fy*TILE+8, 7, 1, '#9c7448');
+    }
+    g.globalAlpha = .14; for(y=40; y<176; y+=24) R2(g, 0, y, CW, 1, '#000000'); g.globalAlpha = 1;
+    R2(g, 0, 32, CW, 2, '#8f6a40');
+  }
+
+  /* ---------- 9. 문방구 : 문구 진열 벽·문방구 간판·연두 체크 장판 ---------- */
+  function bdStationery(g, th, R){
+    var fy, fx, i, alt;
+    R2(g,0,0,CW,32,'#efe6c8');
+    R2(g,0,0,CW,3,'#c9b98c'); R2(g,0,3,CW,1,'#a8986c');
+    R2(g,0,28,CW,4,'#7fa37a'); R2(g,0,28,CW,1,'#5f8260');
+    var cols2 = ['#e84a3a','#3f7fd0','#ffd23e','#4fb06a','#ff8fb8','#b48ce0','#ff8a2a'];
+    var segs = wallFreeSegs(R.doorX);
+    for(i=0;i<segs.length;i++){
+      var sg = segs[i];
+      R2(g, sg.x, 13, sg.w, 1, '#8a949c');
+      for(var px=sg.x+2; px<sg.x+sg.w-6; px+=9){
+        var ci = (px*7 + i*3) % cols2.length;
+        if((px+i)%3===0){ R2(g, px, 14, 6, 8, '#ffffff'); R2(g, px, 14, 6, 2, cols2[ci]); R2(g, px+1, 18, 4, 1, '#c8c0a8'); R2(g, px+1, 20, 4, 1, '#c8c0a8'); }
+        else if((px+i)%3===1){ R2(g, px+1, 14, 4, 9, cols2[ci]); R2(g, px+1, 14, 4, 1, '#ffffff'); R2(g, px+2, 16, 2, 3, '#ffffff'); }
+        else { R2(g, px, 15, 6, 2, cols2[ci]); R2(g, px+1, 18, 5, 2, cols2[(ci+2)%cols2.length]); R2(g, px+2, 21, 2, 2, cols2[(ci+6)%cols2.length]); }
+        R2(g, px+3, 12, 1, 2, '#5a5f66');
+      }
+    }
+    var big = biggestSlot(wallSlots(R.doorX));
+    if(big && big.w >= 44){
+      var sw = 46, sx = big.x + Math.floor((big.w - sw)/2);
+      R2(g, sx-2, 0, sw+4, 11, '#2a5a3a'); R2(g, sx, 1, sw, 9, '#fff6d8');
+      ktext(g, sx + Math.floor(sw/2), 2, '문방구', '#c8281e', 8, {align:'center', bold:true});
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#b8c4a8' : '#a9b698');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#9aa88a');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#9aa88a');
+      if(((fx*3+fy*5)%8)===0) R2(g, fx*TILE+5, fy*TILE+7, 4, 1, '#93a084');
+    }
+  }
+
+  /* ---------- 10. 동네 슈퍼 : 매달린 과자·「담배」 표지판·과자 상자 ---------- */
+  function bdSuper(g, th, R){
+    var fy, fx, i, alt;
+    R2(g,0,0,CW,32,'#d2c4a2'); R2(g,0,0,CW,2,'#b8a884'); R2(g,0,29,CW,3,'#8a7a58');
+    var fsegs = wallFreeSegs(R.doorX);
+    var cols = ['#ffd23e','#ff6aa8','#4fa8ff','#4fd06a','#ff8a4a','#b48ce0','#e8404a'];
+    for(i=0; i<fsegs.length; i++){
+      var fsg = fsegs[i];
+      R2(g, fsg.x, 19, fsg.w, 1, '#8a949c');
+      for(var mbx=fsg.x+2; mbx<fsg.x+fsg.w-5; mbx+=7){
+        var mci = ((mbx*7 + i*3)|0) % cols.length;
+        R2(g, mbx, 20, 5, 6, cols[mci]); R2(g, mbx, 20, 5, 1, '#ffffff'); R2(g, mbx+1, 22, 3, 2, '#fff8e0');
+      }
+    }
+    /* 「담배」 표지판 + 담배 진열 */
+    var ssegs = wallSlots(R.doorX);
+    var dslot = biggestSlot(ssegs);
+    if(dslot && dslot.w >= 44){
+      var dsx = dslot.x + Math.floor((dslot.w - 42)/2);
+      R2(g, dsx-2, 1, 46, 28, '#16285a'); R2(g, dsx-1, 2, 44, 26, '#ffffff');
+      R2(g, dsx+2, 5, 12, 12, '#e0302a'); R2(g, dsx+4, 7, 8, 8, '#ffffff'); R2(g, dsx+5, 8, 6, 6, '#e0302a');
+      R2(g, dsx+3, 6, 2, 2, '#ff8a80');
+      ktext(g, dsx+18, 4, '담배', '#1a3a90', 10, {bold:true});
+      R2(g, dsx+18, 16, 18, 1, '#e0302a');
+      for(var ci2=0; ci2<6; ci2++) R2(g, dsx+18+ci2*3, 18, 2, 5, cols[ci2]);
+      R2(g, dsx-1, 27, 44, 1, '#16285a');
+    }
+    for(i=0;i<ssegs.length;i++){
+      var sg = ssegs[i];
+      if(sg === dslot) continue;
+      if(sg.w >= 20){
+        R2(g, sg.x+2, 5, sg.w-4, 22, '#8a7a58');
+        for(var by2=0; by2<3; by2++){
+          R2(g, sg.x+3, 7+by2*7, sg.w-6, 5, '#5a4a30');
+          for(var bx2=sg.x+4; bx2<sg.x+sg.w-6; bx2+=5) R2(g, bx2, 8+by2*7, 4, 4, cols[(bx2+by2)%cols.length]);
+        }
+      }
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c2c6b4' : '#b8bca8');
+      var h1 = (fx*31 + fy*57) % 6;
+      R2(g, fx*TILE+3+h1, fy*TILE+4, 1, 1, '#a4a894');
+      R2(g, fx*TILE+10, fy*TILE+11-(h1%3), 1, 1, '#d4d8c8');
+    }
+    R2(g, 0, 32, CW, 1, '#8a8e7e');
+    R2(g, R.doorX*TILE-4, 34, 40, 6, '#7a5a4a'); R2(g, R.doorX*TILE-2, 35, 36, 4, '#9a7a64');
+  }
+
+  /* ---------- 11. 떡볶이집 : 벽 타일·빨간 어닝·500원 메뉴판·장판 ---------- */
+  function bdTteokbokki(g, th, R){
+    var fy, fx, i, alt, vx;
+    R2(g,0,0,CW,32,'#e6d2b0');
+    g.globalAlpha = .55;
+    for(vx=0; vx<CW; vx+=10) R2(g, vx, 10, 1, 20, '#cdb48c');
+    for(var vy=12; vy<31; vy+=6) R2(g, 0, vy, CW, 1, '#cdb48c');
+    g.globalAlpha = 1;
+    R2(g,0,0,CW,4,'#c8402a'); R2(g,0,4,CW,2,'#8a2a1c');
+    var slots = wallSlots(R.doorX);
+    var big = biggestSlot(slots);
+    if(big && big.w >= 60){
+      var mw = Math.min(96, big.w-14), mx = big.x + Math.floor((big.w-mw)/2);
+      R2(g, mx-2, 4, mw+4, 26, '#5a3822'); R2(g, mx, 6, mw, 22, '#fff3d4');
+      R2(g, mx, 6, mw, 5, '#d23a2a');
+      ktext(g, mx+4, 6, '분식', '#ffffff', 6, {bold:true});
+      ktext(g, mx+4, 12, '떡볶이 500원', '#c8281e', 7, {bold:true});
+      ktext(g, mx+4, 21, '컵떡볶이 · 순대 · 오뎅 · 튀김', '#3a2414', 5);
+      R2(g, mx+mw-26, 12, 24, 15, '#ffe08a'); R2(g, mx+mw-24, 14, 20, 11, '#e8402a'); ktext(g, mx+mw-23, 16, '500', '#ffffff', 6, {bold:true});
+      R2(g, mx+4, 20, mw-54, 1, '#c8b07a');
+    }
+    for(i=0;i<slots.length;i++){
+      var sg=slots[i];
+      if(sg===big) continue;
+      if(sg.w >= 18) drawSmallClock(g, sg.x + Math.floor((sg.w-12)/2), 7);
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#d8c8a2' : '#cfbf98');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#bfae84');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#bfae84');
+      if(((fx*7+fy*3)%11)===0) R2(g, fx*TILE+4, fy*TILE+8, 3, 2, '#c8a890');
+    }
+  }
+
+  /* ---------- 12. 오락실 : 어두운 네온 + 격자 카펫 ---------- */
+  function bdArcade(g, th, R){
+    var fy, fx, i, alt, vx;
+    for(var y=0; y<WALL_ROWS; y++) for(var x=0; x<COLS; x++)
+      R2(g, x*TILE, y*TILE, TILE, TILE, y===0 ? '#1c1433' : '#221940');
+    g.globalAlpha = 0.35;
+    for(vx=0; vx<CW; vx+=16) R2(g, vx, 0, 1, 32, '#120c24');
+    R2(g, 0, 16, CW, 1, '#120c24');
+    g.globalAlpha = 1;
+    R2(g, 0, 0, CW, 2, '#ff4fb8');
+    R2(g, 0, 2, CW, 1, '#7a2f6a');
+    R2(g, 0, 30, CW, 2, '#12d6d0');
+    var asegs = wallSlots(R.doorX);
+    for(i=0; i<asegs.length; i++){
+      var asg = asegs[i];
+      if(asg.w >= 96){
+        var gw = pfontW('GAME', 2);
+        var gx = asg.x + Math.floor((asg.w - gw)/2);
+        drawPFont(g, gx, 8, 'GAME', '#ff4fb8', 2);
+        R2(g, gx-8, 6, 2, 10, '#3fd6d0'); R2(g, gx+gw+6, 6, 2, 10, '#3fd6d0');
+        poster(g, asg.x+6, 6, 18, 20, 'fight');
+        poster(g, asg.x+asg.w-26, 6, 18, 20, 'bubble');
+      } else if(asg.w >= 44){
+        poster(g, asg.x+4, 6, 18, 20, i===0 ? 'fight' : 'neon');
+        R2(g, asg.x+asg.w-14, 8, 6, 6, '#ff4fb8'); R2(g, asg.x+asg.w-13, 9, 4, 4, '#ffd23e');
+      } else if(asg.w >= 12){
+        R2(g, asg.x+4, 8, 4, 4, '#3fd6d0');
+      }
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#2a2148' : '#231b3d');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#3a2d64');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#3a2d64');
+      var pt = (fx*7 + fy*13) % 5;
+      var pc = pt===0 ? '#3fd6d0' : (pt===2 ? '#ff4fb8' : (pt===4 ? '#ffd23e' : '#4a3a7c'));
+      R2(g, fx*TILE+7, fy*TILE+7, 2, 2, pc);
+    }
+    g.globalAlpha = 0.18;
+    for(var ly=WALL_ROWS; ly<ROWS; ly++) R2(g, 0, ly*TILE, CW, 1, '#000000');
+    g.globalAlpha = 1;
+  }
+
+  /* ---------- 13. 비디오 대여점 : 보라 네온 벽 + VHS + 레트로 포스터 ---------- */
+  function bdVideo(g, th, R){
+    var fy, fx, i, alt, vx;
+    R2(g, 0, 0, CW, 32, '#2b2350');
+    R2(g, 0, 0, CW, 2, '#4a3a80');
+    R2(g, 0, 30, CW, 2, '#ff4fb8');
+    g.globalAlpha = 0.35;
+    for(vx=0; vx<CW; vx+=16) R2(g, vx, 2, 1, 28, '#1c1638');
+    R2(g, 0, 16, CW, 1, '#1c1638');
+    g.globalAlpha = 1;
+    var vsegs = wallSlots(R.doorX);
+    for(i=0; i<vsegs.length; i++){
+      var vsg = vsegs[i];
+      if(vsg.w >= 84){
+        var vw2 = pfontW('VIDEO', 2);
+        var vtx = vsg.x + Math.floor((vsg.w - vw2)/2);
+        R2(g, vtx-5, 2, vw2+10, 14, '#140c28');
+        R2(g, vtx-5, 2, vw2+10, 1, '#ff4fb8'); R2(g, vtx-5, 15, vw2+10, 1, '#ff4fb8');
+        drawPFont(g, vtx, 4, 'VIDEO', '#3fd6d0', 2);
+        retroPoster(g, vsg.x+3, 5, 20, 23, 'dino');
+        retroPoster(g, vsg.x+vsg.w-23, 5, 20, 23, i===0 ? 'space' : 'magic');
+      } else if(vsg.w >= 48){
+        retroPoster(g, vsg.x+3, 5, 20, 23, i===0 ? 'dino' : 'space');
+        retroPoster(g, vsg.x+vsg.w-23, 5, 20, 23, 'magic');
+      } else if(vsg.w >= 14){
+        retroPoster(g, vsg.x+Math.floor((vsg.w-18)/2), 6, 18, 21, 'magic');
+      }
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#3a3160' : '#342b56');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#4a3f78');
+      if((fx*7+fy*11)%5===0) R2(g, fx*TILE+7, fy*TILE+8, 2, 1, '#5a4f88');
+    }
+  }
+
+  /* ---------- 14. 동네 골목 : 맑은 하늘 + 담벼락 + 전봇대·전선 ---------- */
+  function bdAlley(g, th, R){
+    var fy, fx, i, alt, h1, vx;
+    var awx = R.weather || 'clear';
+    if(awx === 'sunset'){
+      R2(g, 0, 0, CW, 6, '#d8623a'); R2(g, 0, 6, CW, 6, '#f08a45'); R2(g, 0, 12, CW, 6, '#f8b866');
+      blob(g, 196, 15, 10, 8, '#ffe08a'); blob(g, 196, 15, 7, 6, '#fff3c0');
+      cloud(g, 16, 4, 30); cloud(g, 88, 2, 26); R2(g, 18, 7, 26, 2, '#f5a45c'); R2(g, 90, 5, 22, 2, '#f7b878');
+    } else if(awx === 'snow'){
+      R2(g, 0, 0, CW, 7, '#8ea4b8'); R2(g, 0, 7, CW, 6, '#a8bccd'); R2(g, 0, 13, CW, 5, '#c8d8e4');
+      cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
+    } else {
+      R2(g, 0, 0, CW, 7, '#5fb2ea'); R2(g, 0, 7, CW, 6, '#86ccf4'); R2(g, 0, 13, CW, 5, '#b2e2fa');
+      cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
+    }
+    R2(g, 0, 16, CW, 16, '#a8614c');
+    R2(g, 0, 16, CW, 2, '#d8d2c4');
+    R2(g, 0, 18, CW, 1, '#8a4a38');
+    g.globalAlpha = 0.55;
+    for(var by=22; by<32; by+=5) R2(g, 0, by, CW, 1, '#6f3a2c');
+    for(var ry=18; ry<32; ry+=5){
+      for(var bx=((ry%10===3)?0:6); bx<CW; bx+=12) R2(g, bx, ry+1, 1, 4, '#6f3a2c');
+    }
+    g.globalAlpha = 1;
+    R2(g, 40, 15, 3, 2, '#4f9a55'); R2(g, 130, 15, 4, 2, '#4f9a55'); R2(g, 200, 15, 3, 2, '#4f9a55');
+    /* 담벼락에 붙어 남은 낡은 벽보 자국 */
+    R2(g, 74, 20, 14, 9, 'rgba(244,240,232,.45)'); R2(g, 76, 22, 10, 1, 'rgba(120,90,70,.5)'); R2(g, 76, 25, 8, 1, 'rgba(120,90,70,.5)');
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#9a9f9c' : '#939893');
+      h1 = (fx*73 + fy*191) % 7;
+      R2(g, fx*TILE + 3 + h1, fy*TILE + 4, 1, 1, '#7f8480');
+      R2(g, fx*TILE + 11 - (h1%5), fy*TILE + 10, 1, 1, '#adb2ae');
+      if(h1===0) R2(g, fx*TILE+6, fy*TILE+12, 3, 1, '#8a8f8a');
+    }
+    var cracks = [[3,5],[7,3],[11,7],[2,9],[8,8],[12,4]];
+    for(i=0;i<cracks.length;i++){
+      var cx0=cracks[i][0]*TILE+4, cy0=cracks[i][1]*TILE+3;
+      R2(g, cx0, cy0, 4, 1, '#747974'); R2(g, cx0+4, cy0+1, 3, 1, '#747974'); R2(g, cx0+7, cy0+2, 2, 1, '#747974');
+    }
+    drawPole(g, 4, 46);
+    drawPole(g, 230, 46);
+    drawWire(g, 4, 4, 236, 4, 4, '#23262c');
+    drawWire(g, 4, 9, 236, 8, 5, '#2d3038');
+    drawWire(g, 4, 14, 236, 13, 6, '#23262c');
+    if(awx === 'sunset'){ g.globalAlpha = 0.14; R2(g, 0, 32, CW, CH-32, '#ff8a30'); g.globalAlpha = 1; }
+    else if(awx === 'snow'){ g.globalAlpha = 0.18; R2(g, 0, 32, CW, CH-32, '#eef8ff'); g.globalAlpha = 1; R2(g, 0, 16, CW, 2, '#f4f8fc'); }
+  }
+
+  /* ---------- 15. 학교 운동장 : 하늘 + 학교 건물 + 붉은 흙 + 트랙 ---------- */
+  function bdSchoolyard(g, th, R){
+    var fy, fx, i, alt, vx, h1;
+    var swx = R.weather || 'clear';
+    if(swx === 'sunset'){
+      R2(g, 0, 0, CW, 7, '#d8623a'); R2(g, 0, 7, CW, 6, '#f08a45'); R2(g, 0, 13, CW, 3, '#f8c070');
+      blob(g, 58, 10, 12, 8, '#ffe08a'); blob(g, 58, 10, 8, 6, '#fff3c0');
+      cloud(g, 8, 2, 26); cloud(g, 198, 2, 26);
+    } else if(swx === 'snow'){
+      R2(g, 0, 0, CW, 8, '#8ea4b8'); R2(g, 0, 8, CW, 5, '#a8bccd');
+      cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
+    } else {
+      R2(g, 0, 0, CW, 8, '#5fb0e8'); R2(g, 0, 8, CW, 5, '#86c8f0');
+      cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
+    }
+    R2(g, 0, 10, CW, 22, swx === 'snow' ? '#efe8d2' : '#e8d9b4');
+    R2(g, 0, 10, CW, 2, '#c9b68a');
+    R2(g, 0, 29, CW, 3, '#c9b68a');
+    g.globalAlpha = 0.25;
+    for(vx=0; vx<CW; vx+=16) R2(g, vx, 12, 1, 18, '#c9b68a');
+    g.globalAlpha = 1;
+    for(var wxi=8; wxi<CW-12; wxi+=24){
+      if(wxi > R.doorX*TILE-12 && wxi < R.doorX*TILE+44) continue;
+      R2(g, wxi, 14, 14, 10, '#f4f0e0');
+      R2(g, wxi+1, 15, 12, 8, '#7fb4d8');
+      R2(g, wxi+1, 15, 12, 2, '#a8d0ec');
+      R2(g, wxi+6, 15, 2, 8, '#f4f0e0');
+      R2(g, wxi+1, 18, 12, 1, '#f4f0e0');
+    }
+    var wseg = biggestSlot(wallFreeSegs(R.doorX));
+    if(wseg && wseg.w >= 30){
+      var clx = wseg.x + Math.floor(wseg.w/2) - 7;
+      R2(g, clx, 11, 14, 13, '#f4f0e0'); R2(g, clx+1, 12, 12, 11, '#ffffff');
+      R2(g, clx+1, 12, 12, 1, '#c9b68a');
+      R2(g, clx+6, 13, 1, 4, '#2a2a33'); R2(g, clx+6, 16, 4, 1, '#2a2a33');
+      R2(g, clx+2, 13, 2, 1, '#e8404a');
+    }
+    /* 붉은 흙 운동장 */
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c9754f' : '#c06c48');
+      h1 = (fx*53 + fy*97) % 6;
+      R2(g, fx*TILE+2+h1, fy*TILE+5, 2, 1, '#a85a38');
+      R2(g, fx*TILE+12-(h1%4), fy*TILE+11, 2, 1, '#d98a62');
+      if(h1===0) R2(g, fx*TILE+7, fy*TILE+9, 3, 1, '#9c5434');
+    }
+    roundedTrack(g, 8, 42, 224, 128, 18, '#f4eadc');
+    roundedTrack(g, 22, 54, 196, 104, 14, '#f4eadc');
+    R2(g, 8, 98, 16, 4, '#f4eadc');
+    if(swx === 'sunset'){ g.globalAlpha = 0.13; R2(g, 0, 32, CW, CH-32, '#ff8a30'); g.globalAlpha = 1; }
+    else if(swx === 'snow'){ g.globalAlpha = 0.22; R2(g, 0, 32, CW, CH-32, '#f0f8ff'); g.globalAlpha = 1; R2(g, 0, 10, CW, 2, '#f4f8fc'); }
+  }
+
+  /* ---------- 16. 교실 뒤편 : 칠판·태극기·창문·나무 마루 ---------- */
+  function bdClassroom(g, th, R){
+    var fy, fx, i, alt, vx;
+    R2(g, 0, 0, CW, 13, '#eae6d2');
+    R2(g, 0, 13, CW, 19, '#7fa37a');
+    R2(g, 0, 13, CW, 1, '#5f8260');
+    R2(g, 0, 24, CW, 1, '#6c8f68');
+    var dslot = wallSlots(R.doorX);
+    var big = biggestSlot(dslot);
+    /* 칠판 */
+    if(big && big.w >= 90){
+      var bw = Math.min(122, big.w - 16), bx = big.x + Math.floor((big.w - bw)/2);
+      R2(g, bx, 3, bw, 24, '#7a4f2c');
+      R2(g, bx+2, 5, bw-4, 19, '#2f5a44');
+      R2(g, bx+2, 5, bw-4, 1, '#234834');
+      var ch = ['#e8f0e4','#ffd23e','#ffb8c4','#bfe8ff'];
+      for(i=0; i<5; i++){
+        var ly = 7 + i*3;
+        var cxx = bx+5;
+        while(cxx < bx + bw - 12 - ((i*19)%24)){
+          var wl = 3 + ((cxx*7 + i*3) % 8);
+          R2(g, cxx, ly, wl, 1, ch[i]);
+          cxx += wl + 2;
+        }
+      }
+      ktext(g, bx+6, 15, '오늘의 숙제: 수학 익힘 34쪽', '#ffe06a', 5);
+      ktext(g, bx+bw-46, 7, '국어 · 사회 · 과학', '#e8f0e4', 5);
+      R2(g, bx+2, 23, bw-4, 2, '#6b4526');
+      R2(g, bx+8, 23, 4, 1, '#ffffff'); R2(g, bx+14, 23, 3, 1, '#ffd23e');
+      drawSmallClock(g, bx+bw-16, 6);
+      /* 칠판 양옆 창문 */
+      if(bx - big.x >= 20){
+        var wl0 = big.x + 3;
+        R2(g, wl0-1, 4, 20, 20, '#f4f0e0'); R2(g, wl0, 5, 18, 18, '#9fd0ea');
+        R2(g, wl0, 5, 18, 4, '#c8ecf8'); R2(g, wl0+9, 5, 1, 18, '#f4f0e0'); R2(g, wl0, 13, 18, 1, '#f4f0e0');
+        R2(g, wl0+3, 7, 2, 5, '#e8f8ff');
+      }
+      if((big.x + big.w) - (bx + bw) >= 20){
+        var wr0 = bx + bw + 4;
+        R2(g, wr0-1, 4, 20, 20, '#f4f0e0'); R2(g, wr0, 5, 18, 18, '#9fd0ea');
+        R2(g, wr0, 5, 18, 4, '#c8ecf8'); R2(g, wr0+9, 5, 1, 18, '#f4f0e0'); R2(g, wr0, 13, 18, 1, '#f4f0e0');
+        R2(g, wr0+3, 7, 2, 5, '#e8f8ff');
+      }
+    }
+    drawTaegeuk(g, 3, 3);
+    /* 나머지 벽면 : 창문 (좁은 칸은 태극기 자리로 남긴다) */
+    for(i=0; i<dslot.length; i++){
+      var sg = dslot[i];
+      if(sg === big) continue;
+      if(sg.w >= 34){
+        var ww = Math.min(40, sg.w-6), wx0 = sg.x + Math.floor((sg.w-ww)/2);
+        R2(g, wx0-1, 4, ww+2, 20, '#f4f0e0'); R2(g, wx0, 5, ww, 18, '#9fd0ea');
+        R2(g, wx0, 5, ww, 4, '#c8ecf8'); R2(g, wx0+Math.floor(ww/2), 5, 1, 18, '#f4f0e0'); R2(g, wx0, 13, ww, 1, '#f4f0e0');
+        R2(g, wx0+3, 7, 2, 5, '#e8f8ff');
+      }
+    }
+    /* 나무 마루 */
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c9a06c' : '#c19861');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#a37e4e');
+      if((fx*3+fy)%2===0) R2(g, fx*TILE+4, fy*TILE+8, 1, 8, '#a37e4e');
+      if((fx*5+fy)%5===0) R2(g, fx*TILE+10, fy*TILE+11, 3, 1, '#b08a58');
+    }
+  }
+
+  /* ---------- 17. 학교 컴퓨터실 : 컴퓨터실 안내판·창문·타일 바닥 ---------- */
+  function bdComlab(g, th, R){
+    var fy, fx, i, alt;
+    R2(g, 0, 0, CW, 14, '#e4e0cc');
+    R2(g, 0, 14, CW, 18, '#b4c4d0');
+    R2(g, 0, 0, CW, 2, '#c8c2a8');
+    R2(g, 0, 14, CW, 1, '#8fa4b2');
+    R2(g, 0, 31, CW, 1, '#7a8a96');
+    var csegs = wallSlots(R.doorX);
+    var big = biggestSlot(csegs);
+    for(i=0; i<csegs.length; i++){
+      var sg = csegs[i];
+      if(sg === big && sg.w >= 46){
+        var pw = Math.min(64, sg.w-10), px2 = sg.x + Math.floor((sg.w-pw)/2);
+        R2(g, px2-1, 3, pw+2, 22, '#3a5a78'); R2(g, px2, 4, pw, 20, '#f4f0dc'); R2(g, px2, 4, pw, 5, '#3f6fb0');
+        ktext(g, px2+3, 4, '컴퓨터실', '#ffffff', 6, {bold:true});
+        ktext(g, px2+3, 11, '1. 신발 커버 신기', '#3a4a5a', 5);
+        ktext(g, px2+3, 17, '2. 조용히 앉기', '#3a4a5a', 5);
+        R2(g, px2+3, 23, pw-8, 1, '#8a94a4');
+      } else if(sg.w >= 18){
+        var ww2 = Math.min(26, sg.w-6), wx2 = sg.x + Math.floor((sg.w-ww2)/2);
+        R2(g, wx2-1, 4, ww2+2, 20, '#f4f8fa');
+        R2(g, wx2, 5, ww2, 18, '#9fd0ea');
+        R2(g, wx2, 5, ww2, 4, '#c8ecf8');
+        R2(g, wx2+Math.floor(ww2/2), 5, 1, 18, '#f4f8fa');
+        R2(g, wx2, 13, ww2, 1, '#f4f8fa');
+      }
+    }
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#b8c0c8' : '#acb5bf');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#9aa4b0');
+      R2(g, fx*TILE, fy*TILE, 1, TILE, '#9aa4b0');
+      if(((fx+fy*2)%4)===0) R2(g, fx*TILE+6, fy*TILE+9, 3, 1, '#c8d0d8');
+    }
+    R2(g, R.doorX*TILE-2, 32, 36, 2, '#7a8a96');
+  }
+
+  /* ---------- 기본(예비) : 벽지 + 마루 ---------- */
+  function bdGeneric(g, th, R){
+    var fy, fx, alt;
+    for(var wy=0; wy<WALL_ROWS; wy++) for(var wx2=0; wx2<COLS; wx2++)
+      R2(g, wx2*TILE, wy*TILE, TILE, TILE, wy===0 ? th.wall : th.wallLight);
+    g.globalAlpha = 0.22;
+    for(var sx2=0; sx2<COLS; sx2+=2) R2(g, sx2*TILE+3, 0, 2, WALL_ROWS*TILE, th.wallStripe);
+    g.globalAlpha = 1;
+    R2(g, 0, WALL_ROWS*TILE-4, CW, 4, th.wallDark);
+    R2(g, 0, WALL_ROWS*TILE-1, CW, 1, th.floorDark);
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy) & 1) === 0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? th.floor : th.floor2);
+      g.globalAlpha = 0.5;
+      R2(g, fx*TILE+2, fy*TILE+7, 5, 1, th.floorLine);
+      R2(g, fx*TILE+9, fy*TILE+12, 4, 1, th.floorLine);
+      g.globalAlpha = 1;
+    }
+  }
+
+  function drawBackdrop(g, kind, th, R){
+    switch(kind){
+      case 'yard': bdYard(g, th, R); break;
+      case 'hanok': bdHanok(g, th, R); break;
+      case 'oldkitchen': bdOldKitchen(g, th, R); break;
+      case 'rooftop': bdRooftop(g, th, R); break;
+      case 'bookstore': bdBookstore(g, th, R); break;
+      case 'academy': bdAcademy(g, th, R); break;
+      case 'storage': bdStorage(g, th, R); break;
+      case 'living': bdLiving(g, th, R); break;
+      case 'stationery': bdStationery(g, th, R); break;
+      case 'super': bdSuper(g, th, R); break;
+      case 'tteokbokki': bdTteokbokki(g, th, R); break;
+      case 'arcade': bdArcade(g, th, R); break;
+      case 'video': bdVideo(g, th, R); break;
+      case 'alley': bdAlley(g, th, R); break;
+      case 'schoolyard': bdSchoolyard(g, th, R); break;
+      case 'classroom': bdClassroom(g, th, R); break;
+      case 'comlab': bdComlab(g, th, R); break;
+      default: bdGeneric(g, th, R); break;
+    }
+  }
+
 
   function renderRoomStatic(){
     var c = document.createElement('canvas');
@@ -4098,6 +5184,7 @@
     ctx.clearRect(0,0,CW,CH);
     ctx.drawImage(roomCanvas, 0, 0);
     drawSparkles(ctx, ts);
+    drawKindFx(ctx, ts);
     drawNPCs(ctx, ts);
     drawPlayer(ctx, ts);
     drawDoorHint(ctx, ts);
@@ -4234,6 +5321,11 @@
   }
 
   var NPC_LINES = {
+    npc_dog: [
+      '누렁이가 꼬리를 세차게 흔들며 “멍!” 하고 짖는다. “밥 줘!” 하는 것 같다.',
+      '누렁이가 마당을 한 바퀴 돌다가 발치에 엎드렸다. 꼬리가 살랑살랑거린다.',
+      '누렁이 머리를 쓰다듬었다. 붉은 목줄이 해져서 살짝 풀려 있다. “문방구 갈래?” 하듯 쳐다본다.'
+    ],
     npc_ddakji: [
       '딱지치는 애들이 나를 보더니 “야, 문방구 갈래?” 하며 딱지를 내민다. “한 판 쳐요!”',
       '“내일 준비물 뭐냐? 딱지 가져와라!” 애들이 웃으며 쪽지를 건넨다.',
@@ -4282,11 +5374,11 @@
     var knd = (R && R.theme) ? (R.theme.kind || 'room') : 'room';
     var tname = (R && R.theme) ? R.theme.name : '';
     if(!f.npc){
-      if(f.key === 'freezer' && knd === 'mart'){ openFreezer(f); return; }
-      if(f.key === 'eggacha' && knd === 'mart'){ openPaperDraw(f); return; }
+      if(f.key === 'freezer' && knd === 'super'){ openFreezer(f); return; }
+      if((f.key === 'eggacha' || f.key === 'paperboard') && knd === 'stationery'){ openPaperDraw(f); return; }
       if(f.key === 'gacha' && knd === 'alley'){ openJjan(f); return; }
       if(f.key === 'payphone'){ openPayphoneMenu(f); return; }
-      if(f.key === 'tv' && knd === 'room'){ openTvSneak(f); return; }
+      if(f.key === 'tv' && knd === 'living'){ openTvSneak(f); return; }
       if(f.key === 'comdesk' && knd === 'comlab'){ openTypingGame(f); return; }
       if(f.key === 'puzzleposter' && knd === 'video'){ openPosterPuzzle(f); return; }
       if(f.key === 'circus' && knd === 'arcade'){ openCircusGame(f); return; }
@@ -4364,7 +5456,7 @@
   function rollItem(f){
     /* 문방구/슈퍼 간식 가구에서는 옛날 간식이 자주 나온다 */
     var knd = (R && R.theme) ? (R.theme.kind || 'room') : 'room';
-    if(knd === 'mart' && f && (f.key === 'eggacha' || f.key === 'snackshelf' || f.key === 'freezer' || f.key === 'counter')){
+    if((knd === 'stationery' || knd === 'super') && f && (f.key === 'eggacha' || f.key === 'paperboard' || f.key === 'snackrack' || f.key === 'snackshelf' || f.key === 'freezer' || f.key === 'counter')){
       if(SNACK_IDS.length && Math.random() < 0.7){
         var missS = [];
         for(var si=0; si<SNACK_IDS.length; si++) if(!COLLECTED.has(SNACK_IDS[si])) missS.push(SNACK_IDS[si]);
@@ -4475,7 +5567,7 @@
       setTimeout(function(){ if(running) toast('🔊 딩동댕동~ 아아, 교무실에서 알려드립니다.\n' + pick(SCHOOL_ANNOUNCE), 3200); }, 900);
     }
     if(S.room % 5 === 0) addStamp();
-    if((knd === 'snack' || knd === 'mart') && (hash32(Math.imul(S.seed, 7) + S.room*31 + 11) % 4 === 0)){
+    if((knd === 'tteokbokki' || knd === 'stationery' || knd === 'super') && (hash32(Math.imul(S.seed, 7) + S.room*31 + 11) % 4 === 0)){
       setTimeout(function(){ if(running && modalRoot.hidden) showAllowanceEvent(); }, 900);
     }
   }
@@ -4579,7 +5671,7 @@
       var ul2 = el('ul');
       ['방 바닥에서 반짝이는 칸 위에 서서 [줍기].',
        '가구 앞에 서서 그쪽을 바라보고 [줍기] — 서랍·책장·옷장은 3번까지 뒤질 수 있어요.',
-       '골목의 애들·공중전화나 운동장 친구들 앞에서 [줍기] — 말을 걸거나 이야기를 들어 보세요.',
+       '골목의 애들·1541 공중전화·운동장 친구들·마당의 누렁이 앞에서 [줍기] — 말을 걸거나 이야기를 들어 보세요.',
        '문 앞(위쪽 벽)에서 위로 걸어가면 다음 방으로. 방이 바뀌면 배치도 새로 생겨요.',
        '가끔은 먼지만 풀풀 날립니다. 그게 이 게임의 맛.'].forEach(function(t){
         var li = el('li'); li.textContent = t; ul2.appendChild(li);
@@ -5248,7 +6340,7 @@
   function openJjan(f){
     openView(function(){
       var w = el('div');
-      w.appendChild(el('p','minilead','✊ 문방구 앞 미니 오락기! 100원 짱깸뽀 — 가위·바위·보를 내고 이기면 보너스다!'));
+      w.appendChild(el('p','minilead','✊ 동네 골목 어귀 미니 오락기! 100원 짱깸뽀 — 가위·바위·보를 내고 이기면 보너스다!'));
       var hands = el('div','jjanhands');
       var me = el('div','jjanhand','❔');
       var vs = el('div', null, 'VS'); vs.style.color = 'var(--gold)';
@@ -6251,8 +7343,9 @@
   var titleRoom = null, titleRoomCanvas = null;
 
   function buildTitleRoom(){
+    var tth = THEMES.filter(function(t){ return t.name === '할머니 댁 안방'; });
     titleRoom = {
-      theme: THEMES[0],
+      theme: tth[0] || THEMES[0],
       doorX: 7,
       wallItems: [{key:'clock', x:2, y:1}, {key:'frame', x:12, y:1}],
       sparkles: [{x:3,y:4},{x:10,y:3},{x:13,y:6},{x:1,y:6}],
