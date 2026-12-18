@@ -305,6 +305,153 @@
   .menulist button{background:var(--ink3);}
   .confirm{padding:4px 0;}
   .confirm p{font-size:13px; line-height:1.7; margin:0 0 12px; color:#e6dcc8;}
+  /* ---------- 2차 확장 : 토스트 · 미니게임 · 앨범 · 메모 ---------- */
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%);
+    top:calc(8px + env(safe-area-inset-top)); z-index:80;
+    max-width:min(92vw,470px); padding:8px 12px;
+    background:rgba(18,11,30,.96); color:#fff6dd;
+    border:2px solid var(--gold); box-shadow:0 0 0 2px #0b0713, 0 4px 0 rgba(0,0,0,.4);
+    font-size:12px; line-height:1.5; text-align:center; pointer-events:none; white-space:pre-line; word-break:keep-all;
+    animation:toastin .18s ease-out;
+  }
+  @keyframes toastin{from{opacity:0; transform:translateX(-50%) translateY(-6px);}to{opacity:1; transform:translateX(-50%) translateY(0);}}
+
+  .choicebox{display:flex; flex-direction:column; gap:8px;}
+  .choicebox button{text-align:left; line-height:1.45;}
+  .choicebox button b{display:block; font-weight:normal;}
+  .choicebox button small{display:block; font-size:10.5px; opacity:.7; margin-top:2px;}
+  .minilead{font-size:12.5px; color:#e6dcc8; line-height:1.65; margin:0 0 8px; word-break:keep-all; white-space:pre-line;}
+  .minires{margin:8px 0 0; padding:8px 10px; background:#120a1e; border:1px solid #3a2a4a; font-size:12.5px; line-height:1.6; color:#fff3c4; min-height:20px; white-space:pre-line; word-break:keep-all;}
+
+  .drawgrid{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:4px 0 2px;}
+  .drawcell{
+    aspect-ratio:4/5; padding:0; display:flex; align-items:center; justify-content:center;
+    font-size:16px; background:#f4ecd4; color:#8a6a3a; border:2px solid #3a2a1a;
+    box-shadow:0 2px 0 #2a1c10; font-family:'Press Start 2P',monospace;
+  }
+  .drawcell.picked{font-size:10.5px; font-family:inherit; padding:2px; line-height:1.2;}
+  .drawcell.r1{background:#ffe066; box-shadow:0 0 0 2px #ffd05e; color:#6a2a00;}
+  .drawcell.r2{background:#e6d4ff; color:#4a2a80;}
+  .drawcell.r3{background:#d6f5dd; color:#1a5a3a;}
+  .drawcell.r4{background:#e8e8e8; color:#555;}
+  .drawcell.r5{background:#c8c0b0; color:#666;}
+  .drawcell:disabled{opacity:1;}
+
+  .jjanhands{display:flex; align-items:center; justify-content:center; gap:18px; padding:10px 0 4px;}
+  .jjanhand{width:74px; height:74px; display:flex; align-items:center; justify-content:center; font-size:40px; background:#241736; border:2px solid var(--edge); box-shadow:0 3px 0 var(--edge);}
+  .jjanhand.win{outline:2px solid var(--gold); outline-offset:-2px;}
+  .jjanbtns{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px;}
+  .jjanbtns button{font-size:18px; padding:10px 0;}
+  .jjanscore{text-align:center; font-size:12px; color:var(--muted); margin-top:2px;}
+
+  .pagerlist{display:flex; flex-direction:column; gap:5px; margin-bottom:8px;}
+  .pagerrow{display:flex; align-items:center; gap:8px; padding:5px 8px; background:#241736; border:2px solid var(--edge); font-size:12.5px;}
+  .pagerrow .num{font-family:'Press Start 2P',monospace; font-size:11px; color:var(--gold); min-width:52px;}
+  .pagerrow.solved .mean{color:#7fe0b0;}
+  .pagerrow .mean{color:var(--muted);}
+  .pagerdisp{text-align:center; font-family:'Press Start 2P',monospace; font-size:22px; letter-spacing:6px; padding:10px 0; background:#0f1a10; color:#7fe0b0; border:2px solid var(--edge); text-shadow:0 0 8px rgba(127,224,176,.6); min-height:46px;}
+  .pagerpad{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px;}
+  .pagerpad button{padding:10px 0; font-family:'Press Start 2P',monospace; font-size:13px;}
+
+  .tvstage{position:relative; display:flex; flex-direction:column; align-items:center; gap:8px; padding:6px 0 2px;}
+  .tvscreen{width:100%; height:120px; background:#120a1e; border:2px solid var(--edge); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+  .tvscreen canvas{height:112px; width:auto; image-rendering:pixelated;}
+  .tvalert{font-size:14px; color:#ff6a6a; text-align:center; min-height:22px; margin:4px 0 0; letter-spacing:1px;}
+  .tvbtn{font-size:17px; padding:14px 0; width:100%;}
+  .tvbtn.hot{background:#c8202e; color:#fff;}
+
+  .typebar{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:11px; color:#e6dcc8; gap:4px; flex-wrap:wrap;}
+  .typebar b{color:var(--gold); font-weight:normal;}
+  .rainfield{position:relative; height:200px; background:#0d1630; border:2px solid var(--edge); overflow:hidden; margin-bottom:6px;}
+  .rainfield::after{content:''; position:absolute; left:0; right:0; bottom:0; height:8px; background:linear-gradient(#0d1630, #3fd6d0); opacity:.5;}
+  .rawword{position:absolute; font-size:12px; padding:2px 5px; background:#1b3360; color:#fff6dd; border:1px solid #3f6fb0; white-space:nowrap; transform:translateX(-50%);}
+  .rawword.hot{background:#7a2320; border-color:#ff8a7a; color:#ffe6d6;}
+  .typeinput{width:100%; font-family:inherit; font-size:14px; padding:10px; background:#120a1e; color:#fff6dd; border:2px solid var(--edge); outline:none; border-radius:0;}
+  .typeinput:focus{border-color:var(--gold);}
+
+  .puzzletabs{display:flex; gap:6px; margin-bottom:8px;}
+  .puzzletabs button{flex:1; font-size:11px; padding:6px 4px; background:var(--ink3);}
+  .puzzletabs button.on{outline:2px solid var(--gold); outline-offset:-2px; color:var(--gold);}
+  .puzzlegrid{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; width:228px; margin:4px auto; background:#0b0713; padding:4px; border:2px solid var(--edge);}
+  .puzzlegrid button{padding:0; border:0; box-shadow:none; background:#120a1e; aspect-ratio:1/1; overflow:hidden; line-height:0;}
+  .puzzlegrid button.blank{background:#120a1e; box-shadow:inset 0 0 0 2px #241736;}
+  .puzzlegrid canvas{width:100%; height:100%; image-rendering:pixelated; display:block;}
+  .puzzledone{display:flex; flex-direction:column; align-items:center; gap:6px; margin:4px 0;}
+  .puzzledone canvas{width:190px; height:190px; image-rendering:pixelated; border:3px solid var(--edge); box-shadow:0 0 0 2px var(--gold);}
+
+  .circstage{background:#0b0713; border:2px solid var(--edge); line-height:0;}
+  .circstage canvas{width:100%; height:auto; display:block; image-rendering:pixelated;}
+  .circbar{display:flex; justify-content:space-between; font-size:11.5px; color:#e6dcc8; padding:6px 2px 0; gap:4px;}
+  .circbar b{color:var(--gold); font-weight:normal;}
+
+  .albumtop{display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
+  .albumcover{
+    position:relative; padding:10px 12px; border:3px solid var(--edge);
+    background:linear-gradient(135deg,#5a3a86,#3a2a5a 60%,#2a1f44);
+    box-shadow:0 0 0 2px #4a3550, 0 3px 0 rgba(0,0,0,.35);
+  }
+  .albumcover.gold{background:linear-gradient(135deg,#c99422,#ffe08a 45%,#c99422 80%,#8a5a10); color:#3a2408;}
+  .albumcover h3{margin:0 0 2px; font-size:15px; font-weight:normal; color:var(--gold);}
+  .albumcover.gold h3{color:#3a2408; text-shadow:0 1px 0 #fff3c4;}
+  .albumcover p{margin:0; font-size:11px; color:var(--muted);}
+  .albumcover.gold p{color:#5a3a10;}
+  .albumtabs{display:flex; gap:5px; flex-wrap:wrap;}
+  .albumtabs button{font-size:11px; padding:6px 8px; background:var(--ink3);}
+  .albumtabs button.on{outline:2px solid var(--gold); outline-offset:-2px; color:var(--gold);}
+  .albumtabs button.lock{opacity:.62;}
+  .albumpage{border:2px solid var(--edge); background:#f4e8cc; color:#2a1c10; padding:8px; box-shadow:inset 0 -3px 0 #dcc79c;}
+  .albumpage-head{display:flex; justify-content:space-between; align-items:baseline; font-size:11.5px; margin-bottom:6px; color:#6a4a20;}
+  .albumgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px;}
+  .albumslot{
+    position:relative; min-height:132px; background:#fff8e6; border:2px dashed #b89860;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px;
+    box-shadow:inset 0 0 0 3px #f4e8cc, 0 2px 0 rgba(0,0,0,.2);
+  }
+  .albumslot.filled{border-style:solid; border-color:#2a1c10; background:#fffaf0;}
+  .albumslot .slotname{font-size:11px; color:#2a1c10; text-align:center; line-height:1.25;}
+  .albumslot .slotmemo{font-size:10.5px; color:#7a4a20; text-align:center; line-height:1.3; word-break:keep-all;}
+  .albumslot .slotmemo.none{color:#b8a07a;}
+  .albumslot .slotbtns{display:flex; gap:4px; margin-top:3px;}
+  .albumslot .slotbtns button{font-size:9.5px; padding:2px 5px; background:#e6d8ba; color:#3a2a10; border:1px solid #8a6a3a; box-shadow:none;}
+  .albumslot .pickplus{font-size:22px; color:#b89860; line-height:1;}
+  .albumslot .picktxt{font-size:11px; color:#8a6a3a;}
+  .albumlock{text-align:center; padding:18px 8px 14px; color:#5a4a3a;}
+  .albumlock .big{font-size:34px; margin-bottom:4px;}
+  .albumlock p{margin:3px 0 8px; font-size:12.5px; line-height:1.6;}
+  .albumlock .bar{background:#d8c8a4; border-color:#8a6a3a;}
+  .albumposters{display:flex; gap:8px; margin:4px 0 2px; flex-wrap:wrap;}
+  .albumposter{display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; color:var(--muted);}
+  .albumposter canvas{width:54px; height:54px; image-rendering:pixelated; border:2px solid var(--edge);}
+
+  .memobox{display:flex; flex-direction:column; gap:5px; padding:8px; background:#1a1128; border:2px solid #3a2a4a;}
+  .memolab{font-size:11px; color:var(--muted);}
+  .memorow{display:flex; gap:6px;}
+  .memoinput{flex:1; min-width:0; font-family:inherit; font-size:12.5px; padding:8px 9px; background:#120a1e; color:#fff6dd; border:2px solid var(--edge); outline:none; border-radius:0;}
+  .memoinput:focus{border-color:var(--gold);}
+  .memorow button{flex:0 0 auto; font-size:12px; padding:6px 10px;}
+  .memosaved{font-size:10.5px; color:var(--mint); min-height:14px;}
+
+  .titlebar{display:flex; flex-wrap:wrap; gap:4px; margin:3px 0 0; align-items:center;}
+  .titlechip{font-size:10.5px; padding:1px 6px; border:1px solid #8a6a3a; background:#3a2a1a; color:#ffd98a;}
+  .titlechip.cur{border-color:var(--gold); color:var(--gold); background:#4a3410;}
+  .titlehint{font-size:10px; color:var(--muted);}
+
+  .stamprow{display:flex; gap:8px; justify-content:center; margin:8px 0 6px;}
+  .stampbox{width:48px; height:48px; display:flex; align-items:center; justify-content:center; font-size:22px; border:2px dashed #6b5f7d; background:#1a1128; color:#5a5070;}
+  .stampbox.on{border-style:solid; border-color:var(--gold); background:#3a2a10; color:#fff3c4;}
+  .notelist{display:flex; flex-direction:column; gap:6px;}
+  .notecard{padding:8px 10px; background:#fff8e6; color:#3a2a12; border:2px solid var(--edge); border-left:5px solid #e0808f; font-size:12.5px; line-height:1.5;}
+  .notecard small{display:block; font-size:10px; color:#8a6a4a; margin-top:3px;}
+
+  .freezerview{display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .freezer-art{width:100%; height:auto; image-rendering:pixelated; border:2px solid var(--edge); background:#0d1420;}
+  .icepop{display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 10px; min-height:170px; justify-content:center;}
+  .icepop .iceicon{animation:icepop .45s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes icepop{0%{transform:scale(.3) rotate(-12deg); opacity:0;}100%{transform:scale(1) rotate(0); opacity:1;}}
+  .icepop .icename{font-size:16px; color:#fff6dd;}
+  .icepop .icerar{font-size:10.5px; color:var(--gold);}
+  .icepop .icedesc{font-size:11.5px; color:#d8ceb8; line-height:1.55; text-align:center; word-break:keep-all; margin:0;}
 </style>
 </head>
 <body>
@@ -374,6 +521,8 @@
     </div>
   </main>
 </div>
+
+<div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
 <!-- ============ MODAL ============ -->
 <div id="modal-root" hidden>
@@ -800,7 +949,25 @@
     bungeoppang: {pal:{'k':'#6b3a12', 'g':'#e8a84e', 'l':'#ffd08a', 'd':'#b06a24', 'w':'#ffffff'}, rows:['................', '................', '................', '................', '......kkk......k', '....kkddk....kkd', '...klddddkkkkddd', '..kggdgdggdggddd', '..wkkdgggdgggddd', '..kggdgdgggggddd', '...kgddggkkkkddd', '....kdddk....kkd', '.....kkkk......k', '................', '................', '................']},
     jjosba: {pal:{'k':'#2a3040', 'g':'#8aa0b0', 'l':'#b8ccd8', 'w':'#ffffff', 'p':'#ff8a9a', 'd':'#5f7282', 's':'#d8b070', 'S':'#b08a4e'}, rows:['.......kg.......', '......kgkk......', '.....wlwlwk.....', '....kppppppk....', '....kpwpwpwk....', '...kgggggwwwk...', '...kgkkggwdwk...', '...kgwgggwdwk...', '....kggggwdk....', '....kggggwwk....', '...gkkgggwkkg...', '...kg.kkkk.gg...', '.......sS.......', '.......sS.......', '.......sS.......', '................']},
     screwbar: {pal:{'k':'#2a1a10', 'y':'#ffd23e', 'Y':'#fff3a0', 'w':'#fff8e8', 'o':'#ff8a2a', 'l':'#ffb45a', 's':'#d8b070', 'S':'#b08a4e'}, rows:['................', '............lly.', '...........wkko.', '..........wwykk.', '.........Ywwoo..', '........YYwoo...', '.......lYyoo....', '......llyoo.....', '.....wlyoo......', '....wwyoo.......', '...Ywwoo........', '..YYwoo.........', '..kyoo..........', '.sSko...........', '.sS.............', '................']},
-    watermelon: {pal:{'k':'#1f5a2a', 'G':'#3f9a4f', 'w':'#f4f8f0', 'r':'#f04a4a', 'p':'#ff9a9a', 's':'#d8b070', 'S':'#b08a4e'}, rows:['................', '................', '..kkkkkkkkkkkk..', '..kwwwwwwwwwwk..', '..kwrpprkrrrwk..', '..kwpkrrrrrrwk..', '..kwrrkrrrkrwk..', '..kwrrrrrrrrwk..', '..kwwwwwwwwwwk..', '..kkkkkkkkkkkk..', '.......sS.......', '.......sS.......', '.......sS.......', '.......sS.......', '.......sS.......', '................']},
+    daerong: {pal:{'k':'#2e1c10', 'o':'#ff9a2a', 'O':'#e0701a', 'y':'#ffd85e', 'g':'#8fd04a', 'G':'#5fae2a', 'w':'#ffffff', 'c':'#d6f0fa'}, rows:['................', '..........kk....', '.....kkkkkcwk...', '...kkgggggkk....', '..kggGgGgGggk...', '..kggGgGgGggk...', '..kGGGGGGGGGk...', '.kkkkkkkkkkkkk..', '.kooyoooyooook..', '.kooooyoooyook..', '..kooyooyoook...', '..kooooyooook...', '...kooyooook....', '...kOOOOOOOk....', '..kOOOOOOOOOk...', '...kkkkkkkkk....']},
+    seoju: {pal:{'k':'#1a2233', 'w':'#ffffff', 'W':'#d8e4f0', 'b':'#2f5fd0', 'r':'#e0303a', 'y':'#ffd23e', 's':'#d8b070', 'S':'#b08a4e'}, rows:['....kwwwwwwk....', '...kwWWWWWWwk...', '...kwwwwwwwwk...', '...kbbbbbbbbk...', '...kwwwwwwwwk...', '...krrrrrrrrk...', '...kwwrywbrwk...', '...kbbbbbbbbk...', '...kwwbwrwywk...', '...krrrrrrrrk...', '...kwywwbwrwk...', '...kbbbbbbbbk...', '...kwwwwwwwwk...', '....kkksSkkk....', '.......SS.......', '.......ss.......']},
+    paengi: {pal:{'k':'#2a1a2a', 'r':'#ff4a5a', 'R':'#b02030', 'y':'#ffd23e', 'b':'#4a8ff0', 'B':'#204fa0', 'g':'#5fd06a', 'w':'#ffffff', 'p':'#c06ae0', 's':'#d8b070', 'S':'#b08a4e'}, rows:['.....kkppkk.....', '....kyyRRbbk....', '...kyyyybbbbk...', '..krryyybbbggk..', '.krrrryywbggggk.', '.krrrrwywyggggk.', '.krrrrwwyyggggk.', '.kggggywywrrrrk.', '.kggggwwyyrrrrk.', '.kgggbbbyyyrrrk.', '..kgbbbbyyyyrk..', '...kbbbbyyyyk...', '....kkbRRykk....', '......kssk......', '......kssk......', '......kSSk......']},
+    tornado: {pal:{'k':'#1a1a2e', 'b':'#3f8fd0', 'w':'#ffffff', 'r':'#e0403a', 'y':'#ffd23e', 's':'#d8b070'}, rows:['...kkkkkkkkkk...', '..kwwwrrryyybk..', '..kwrrryyybbbk..', '...kryyybbbwk...', '...kyybbbwwwk...', '....kbbwwwrk....', '....kwwwrrrk....', '.....krrryk.....', '....kkryyykk....', '...krbbbwwwyk...', '...kbbwwwyyyk...', '....kwwyyyrk....', '....kyyyrrrk....', '.....krrrbk.....', '.....krbbbk.....', '......kbsk......']},
+    alkkeom: {pal:{'k':'#2a1a10', 'W':'#fff6e8', 'c':'#6b3a1e', 'C':'#9a5a30', 'p':'#ff8fb0', 'P':'#d05080', 'w':'#ffffff', 's':'#d8b070', 'S':'#b08a4e'}, rows:['....kkkkkkkk....', '...kcccccccck...', '...kcCccCccck...', '...kccccccCck...', '...kcccccccck...', '...kWWWWWWWWk...', '...kWWkkkkWWk...', '...kWWpwppWWk...', '...kWWpppPWWk...', '...kWWWWWWWWk...', '...kWWWWWwpWk...', '...kWWWWWppWk...', '...kWWWWWWWWk...', '....kkksSkkk....', '.......sS.......', '.......sS.......']},
+    ringki: {pal:{'k':'#2a1a2a', 'p':'#b06ae0', 'P':'#7a3aa8', 'o':'#ff9a2a', 'y':'#ffd23e', 'w':'#ffffff', 's':'#d8b070', 'S':'#b08a4e'}, rows:['....kkooyykk....', '...kooooyyyyk...', '..kooowwyyyyyk..', '.kpoooooyyyyypk.', '.kpppookkyypppk.', '.kpwppk..kppppk.', '.kppppk..kppppk.', '.kppppk..kppppk.', '.kpppyykkoopppk.', '.kpyyyyyooooopk.', '..kyyyyyoooook..', '...kyyyyooook...', '....kkyssokk....', '......kssk......', '......kSSk......', '......kSSk......']},
+    boseok: {pal:{'k':'#2a2a3a', 'w':'#f4fbff', 'W':'#c8e0ec', 'r':'#ff4a5a', 'R':'#b02030', 'g':'#4fd06a', 'G':'#2a9a4a', 'y':'#ffd23e', 'Y':'#d0a020', 'b':'#4aa8ff', 'B':'#2060c0', 'p':'#c06ae0', 'P':'#7a30a0', 's':'#d8b070', 'S':'#b08a4e'}, rows:['....kkkkkkkk....', '...kWWWWWWWWk...', '...kwwwwwwwwk...', '...kwwrrwwggk...', '...kwrrrwgggk...', '...kwRrRwGgGk...', '...kwwwyywwbbk..', '...kwwyyywbbbk..', '...kwwYyYwBbBk..', '...kwwppwyrrk...', '...kwpppwrrrk...', '...kwPpPwRrRk...', '...kWWWWWWWWk...', '....kkksSkkk....', '.......sS.......', '.......sS.......']},
+    amatna: {pal:{'k':'#2a1a10', 'y':'#ffe8a0', 'Y':'#fff6d0', 'c':'#7a3f22', 'C':'#a05a30', 'd':'#4a2412', 'w':'#ffffff', 'W':'#e8dcc8', 's':'#d8b070', 'S':'#b08a4e'}, rows:['....kkkkkkkk....', '...kYYYYYYYYk...', '...kcccccccck...', '...kcCdcCdcck...', '...kccCdccCdk...', '...kCCCCCCCCk...', '...kyyyyyyyyk...', '...kyWwwyWwwk...', '...kywwWcwwWk...', '...kyyyyyyyyk...', '...kyyyWwwyyk...', '...kyyywwWdyk...', '...kyyyyyyyyk...', '....kkksSkkk....', '.......sS.......', '.......sS.......']},
+    chaltteok: {pal:{'k':'#1f2a18', 'g':'#8fd06a', 'G':'#4f9a3a', 'p':'#ff9ab8', 'P':'#d05a8a', 'c':'#7a3f22', 'w':'#ffffff', 's':'#d8b070', 'S':'#b08a4e'}, rows:['.....kkGGkk.....', '....kGGggGGk....', '...kGwwggggGk...', '...kGggggggGk...', '...kGggccggGk...', '...kGggPPggGk...', '...kGPPppPPGk...', '...kPwwppppPk...', '...kPppppppPk...', '...kPppcpppPk...', '...kPpppcppPk...', '...kPppppppPk...', '....kPppppPk....', '.....kPsSPk.....', '......kssk......', '.......sS.......']},
+    nuga: {pal:{'k':'#1a2030', 'b':'#2f5fd0', 'B':'#1a3a90', 'r':'#e0303a', 'w':'#ffffff', 'c':'#6b3a1e', 'C':'#8a4f2a', 'p':'#c98a52', 'y':'#ffd23e'}, rows:['....kcccpcck....', '...kkcpccCck....', '..kwkwcwcwcwk...', '..kBBBBBBBBBBk..', '..kbbbbbbbbbbk..', '..krrrrrrrrrrk..', '..kbbbbbbbbbbk..', '..kbwbwrwbwwbk..', '..kbwwywywwwbk..', '..kbbbbbbbbbbk..', '..krrrrrrrrrrk..', '..kbbbbbbbbbbk..', '..kbbbbbbbbbbk..', '..kwkwkwkwkwk...', '...k.k.k.k.k....', '................']},
+    ssangssang: {pal:{'k':'#2a1a10', 'y':'#ffd23e', 'o':'#ff9a2a', 'Y':'#fff3a0', 'w':'#ffffff', 'r':'#e0303a', 'b':'#2f5fd0'}, rows:['...kyyykkoook...', '...kywykkoYok...', '...kyyykkoook...', '...kyoykkoook...', '..kwywywkwowk...', '..kyyyyyyyyyyk..', '..kyyyyyyyyyyk..', '..krwwwwwwwwrk..', '..krwrwywbwwrk..', '..krwwowrwwwrk..', '..krrrrrrrrrrk..', '..kyyyyyyyyyyk..', '..krrrrrrrrrrk..', '..kwrwrwrwrwrk..', '...kkkkkkkkkk...', '................']},
+    dwaeji: {pal:{'k':'#2a1414', 'p':'#ff9ab0', 'P':'#d05070', 'r':'#e0303a', 'w':'#ffffff', 'c':'#6b3a1e', 'C':'#8a4f2a', 'y':'#ffd23e'}, rows:['....kcccccck....', '...kkcpccrck....', '..kwkwcwpwcwk...', '..kPPPPPPPPPPk..', '..kppppppppppk..', '..kppwwppwwppk..', '..kppwkppwkppk..', '..kprpppppprpk..', '..kpppPkPkpppk..', '..kpppPPPPpppk..', '..krrrrrrrrrrk..', '..kppppppppppk..', '..kppppppppppk..', '..kwkwkwkwkwk...', '...k.k.k.k.k....', '................']},
+    melona: {pal:{'k':'#123018', 'g':'#8fd06a', 'G':'#4fae3a', 'l':'#d6ffb8', 'y':'#ffd23e', 'w':'#ffffff'}, rows:['....kggggggk....', '....kgGGgGgk....', '...kkgGGlggk....', '..kwkwgwgwgwk...', '..kllllllllllk..', '..kGGGGGGGGGGk..', '..kyyyyyyyyyyk..', '..kGggggggggGk..', '..kGgGgygGwgGk..', '..kGggGgggggGk..', '..kGGGGGGGGGGk..', '..kyyyyyyyyyyk..', '..kGGGGGGGGGGk..', '..kwkwkwkwkwk...', '...k.k.k.k.k....', '................']},
+    jjosba: {pal:{'k':'#12203a', 'b':'#2f6fd0', 'B':'#1a469a', 'g':'#8aa0b0', 'l':'#c0d4e0', 'w':'#ffffff', 'y':'#ffd23e', 'r':'#e0303a'}, rows:['....kgllgggk....', '....kggggggk....', '...kkgggkwgk....', '..kwkwgwgwgwk...', '..kBBBBBBBBBBk..', '..kbbbbbwwbbbk..', '..kbbwbwwBbbbk..', '..kbbwwwwwbbbk..', '..kbwwbbbbbbbk..', '..kbbyyyyyybbk..', '..kbbbbrbwbbbk..', '..kwwwwwwwwwwk..', '..kbbbbbbbbbbk..', '..kwkwkwkwkwk...', '...k.k.k.k.k....', '................']},
+    screwbar: {pal:{'k':'#2a1a10', 'y':'#ffd23e', 'o':'#ff9a2a', 'Y':'#fff3a0', 'w':'#ffffff', 'r':'#e0303a'}, rows:['....kyyyyyyk....', '....kyoyoyyk....', '...kkyyoyoyk....', '..kwkwowowywk...', '..kyyyyyyyyyyk..', '..kooooooooook..', '..kowooowooook..', '..koowooowoook..', '..koYowYooYook..', '..kooYowrooYok..', '..koooYooYoook..', '..kyyyyyyyyyyk..', '..kooooooooook..', '..kwkwkwkwkwk...', '...k.k.k.k.k....', '................']},
+    watermelon: {pal:{'k':'#143018', 'G':'#3f9a4a', 'g':'#8fd06a', 'r':'#f04a4a', 'w':'#ffffff'}, rows:['....kGGGGGGk....', '....krrrkrrk....', '...kkrkrrkrk....', '..kwkwrwrwrwk...', '..kggggggggggk..', '..kGGGGGGGGGGk..', '..kGrrrrrrrrGk..', '..kGrrkrrrwrGk..', '..kGrrrwrkrrGk..', '..kGrkrrrrrrGk..', '..kGGGGGGGGGGk..', '..kggggggggggk..', '..kGGGGGGGGGGk..', '..kwkwkwkwkwk...', '...k.k.k.k.k....', '................']},
+    saewookang: {pal:{'k':'#2a1410', 'r':'#e0302a', 'w':'#ffffff', 'y':'#ffd23e', 'o':'#ff8a2a'}, rows:['...kwkwkwkwk....', '...kwwwwwwwwk...', '...krrwrrwrrk...', '...krrrrrrrrk...', '...kryyyyyyrk...', '...kryroyyyrk...', '...krywwooyrk...', '...kryywwoyrk...', '...krywooyyrk...', '...kryoowoyrk...', '...kryyyyyyrk...', '...kryyyyyyrk...', '...krrrrrrrrk...', '...kwwwwwwwwk...', '...kwkwkwkwk....', '....k.k.k.k.....']},
+    kkulkkwa: {pal:{'k':'#2a1c10', 'y':'#ffe07a', 'w':'#ffffff', 'c':'#8a4f22', 'C':'#c07a3a', 'o':'#ff9a2a', 'r':'#e0303a'}, rows:['...kwkwkwkwk....', '...kwwwwwwwwk...', '...kyyyyyyyyk...', '...kyyyyyyyyk...', '...kyccyycyyk...', '...kyCccyccyk...', '...kyyyCcyCyk...', '...kyccyCcyyk...', '...kyyccyccyk...', '...kyyCyyCyyk...', '...kyowoowoyk...', '...kyooorooyk...', '...kyyyyyyyyk...', '...kwwwwwwwwk...', '...kwkwkwkwk....', '....k.k.k.k.....']},
+    chitos: {pal:{'k':'#2a1410', 'r':'#e0302a', 'y':'#ffd23e', 'o':'#ff9a2a', 'w':'#ffffff', 'c':'#6b3a1e'}, rows:['...kykykykyk....', '...kyyyyyyyyk...', '...krrrrrrrrk...', '...krrrrrrrrk...', '...kryycyyyrk...', '...krcwoowyrk...', '...krykookyrk...', '...kryokkocrk...', '...kryyyyyyrk...', '...krrrrrrrrk...', '...krwrwywwrk...', '...krwwwwrwrk...', '...krrrrrrrrk...', '...kyyyyyyyyk...', '...kykykykyk....', '....k.k.k.k.....']}
   };
 
   /* 이름 → 간식 아이콘 매칭 (먼저 걸리는 규칙 우선) */
@@ -815,9 +982,25 @@
     ['쫀디기', 'jjondeugi'],
     ['컵떡볶이', 'cup'],
     ['붕어빵', 'bungeoppang'],
+    ['대롱대롱', 'daerong'],
+    ['서주아이스주', 'seoju'],
+    ['팽이팽이', 'paengi'],
+    ['토네이도', 'tornado'],
+    ['알껌바', 'alkkeom'],
+    ['링키바', 'ringki'],
+    ['보석바', 'boseok'],
+    ['아맛나', 'amatna'],
+    ['찰떡아이스', 'chaltteok'],
+    ['누가바', 'nuga'],
+    ['쌍쌍바', 'ssangssang'],
+    ['돼지바', 'dwaeji'],
+    ['메로나', 'melona'],
     ['죠스바', 'jjosba'],
     ['스크류바', 'screwbar'],
-    ['수박바', 'watermelon']
+    ['수박바', 'watermelon'],
+    ['새우깡', 'saewookang'],
+    ['꿀꽈배기', 'kkulkkwa'],
+    ['치토스', 'chitos']
   ];
   function snackKeyOfName(name){
     if(!name) return null;
@@ -871,6 +1054,27 @@
   ITEMS[9818] = {id:9819, name:'맛기차', rarity:1, cat:'food',
     desc:'네모나게 납작한 옛날 과자. 한 봉지에 몇 장 안 들어 있어서 늘 아쉬웠다. 기차 그림이 그려진 봉지를 손에 쥐고 하나씩 꺼내 먹었다.'};
 
+  /* 2차 확장 : 문방구·동네 슈퍼 냉동고 '옛날 아이스크림' 13종 — 평범한 생성 슬롯(#9806~#9818)만 교체 (총 9,999·추억 조각 180 유지) */
+  var ICE_ITEMS = [
+    {id:9806, n:'대롱대롱', r:2, d:'주황색 플라스틱 컵에 연두색 뚜껑, 그리고 길쭉한 대롱 스푼. 냉동고 구석에서 이 컵을 발견하면 그날은 운이 좋은 날이었다.'},
+    {id:9807, n:'서주아이스주', r:2, d:'하얀 우유바에 파란색·빨간색 줄무늬 옛날 포장지. 서주식품에서 나오던 그 아이스크림, 냉동고에서 제일 먼저 집어 들었다.'},
+    {id:9808, n:'팽이팽이', r:2, d:'알록달록한 색동 팽이 모양 아이스크림. 손으로 돌리면 한참을 빙글빙글 돌다가 녹아서 팔에 묻었다.'},
+    {id:9809, n:'토네이도', r:2, d:'회오리 모양을 그대로 본뜬 소용돌이 아이스크림. 무지개색 층을 어디부터 먹을지 늘 고민했다.'},
+    {id:9810, n:'알껌바', r:2, d:'하얀 바 속에 분홍 풍선껌이 쏙 들어 있던 아이스크림. 다 먹고 나면 입안에서 껌을 씹으며 한참 오래 다녔다.'},
+    {id:9811, n:'링키바', r:2, d:'가운데에 구멍이 뚫린 링 모양 아이스크림. 포도색과 오렌지색이 나란히 이어져 있어서 손가락에 끼워 먹기도 했다.'},
+    {id:9812, n:'보석바', r:2, d:'하얗고 투명한 바 안에 빨강·초록·노랑 보석 젤리가 콕콕 박혀 있던 아이스크림. 빛에 비치면 진짜 보석처럼 반짝였다.'},
+    {id:9813, n:'아맛나', r:1, d:'팥 앙금과 쫀득한 떡이 들어 있던 옛날 아이스크림. 한 입 물면 팥과 떡이 같이 나와서 “아, 맛나!” 하던 그 이름.'},
+    {id:9814, n:'찰떡아이스', r:2, d:'초록색과 분홍색 동그란 찰떡 두 알이 꼬치에 나란히 꿰인 아이스크림. 쫀득한 떡 속에 달콤한 앙금이 들어 있었다.'},
+    {id:9815, n:'누가바', r:1, d:'초코 코팅에 땅콩 가루가 콕콕 박힌 바. 이가 시릴 정도로 단단해서 늘 물어뜯기 전에 한참 고민했다. 파란 옛날 포장지 그대로다.'},
+    {id:9816, n:'쌍쌍바', r:1, d:'두 자루가 나란히 붙은 아이스크림. 하나를 반으로 쪼개 친구와 나눠 먹고, 가운데 부분은 늘 가위바위보였다.'},
+    {id:9817, n:'돼지바', r:1, d:'돼지 얼굴이 그려진 분홍 포장지의 초코 코팅 바. 딸기 맛 크런치가 콕콕 박혀 있어서 이 하나면 오후가 다 즐거웠다.'},
+    {id:9818, n:'메로나', r:1, d:'메론 향이 솔솔 나는 초록색 아이스크림. 냉동고에서 초록빛을 제일 먼저 찾게 되는 이유였다.'}
+  ];
+  for(var ii2=0; ii2<ICE_ITEMS.length; ii2++){
+    var ic2 = ICE_ITEMS[ii2];
+    ITEMS[ic2.id-1] = {id:ic2.id, name:ic2.n, rarity:ic2.r, cat:'food', ice:true, snack:null, desc:ic2.d};
+  }
+
   /* 옛날 간식 아이콘 매칭 & 문방구 간식 드롭 목록 */
   var SNACK_IDS = [];
   (function(){
@@ -879,6 +1083,9 @@
       if(sk){ ITEMS[i].snack = sk; SNACK_IDS.push(ITEMS[i].id); }
     }
   })();
+
+  /* 냉동고 전용 옛날 아이스크림 16종 : 13종 + 추억 조각 포토카드(죠스바·스크류바·수박바) */
+  var ICE_IDS = [9806, 9807, 9808, 9809, 9810, 9811, 9812, 9813, 9814, 9815, 9816, 9817, 9818, 9973, 9974, 9975];
 
   var POOL = [[],[],[],[]];
   for(var pi=0; pi<ITEMS.length; pi++) POOL[ITEMS[pi].rarity].push(ITEMS[pi].id);
@@ -1132,7 +1339,15 @@
     {name:'학교 운동장', kind:'schoolyard', line:'흰 체육복에 모래바람. 쉬는 시간 종이 울리기 전까지.',
       wall:'#8fc8ea', wallLight:'#a8d8f2', wallStripe:'#cfe8f7', wallDark:'#6f9fc4',
       floor:'#d9b77c', floor2:'#d0ad72', floorLine:'#b8965e', floorDark:'#8f7244',
-      accent:'#e2574c', accent2:'#ff8a7a'}
+      accent:'#e2574c', accent2:'#ff8a7a'},
+    {name:'비디오 대여점', kind:'video', line:'VHS 테이프 냄새가 진동한다. 오늘은 어떤 영화를 빌려 갈까?',
+      wall:'#2b2350', wallLight:'#241d44', wallStripe:'#3f3570', wallDark:'#1a1533',
+      floor:'#3a3160', floor2:'#342b56', floorLine:'#4a3f78', floorDark:'#221c40',
+      accent:'#ff4fb8', accent2:'#ffd05e'},
+    {name:'학교 컴퓨터실', kind:'comlab', line:'CRT 모니터가 한 줄로 늘어서 있다. 신발 커버를 꼭 신어야 했던 곳.',
+      wall:'#e0dcc8', wallLight:'#d2ccb4', wallStripe:'#c4bca0', wallDark:'#9a9278',
+      floor:'#b8c0c8', floor2:'#acb5bf', floorLine:'#949ea8', floorDark:'#6f7882',
+      accent:'#4f8fc9', accent2:'#ffd47a'}
   ];
   THEMES[11].wallLight = '#344a3c';
 
@@ -1194,10 +1409,17 @@
     pyeongsang:{key:'pyeongsang', name:'평상', w:2, h:2},
     bigshelf:{key:'bigshelf', name:'높은 책장', w:1, h:2},
     readdesk:{key:'readdesk', name:'독서 책상', w:2, h:1},
-    comicpile:{key:'comicpile', name:'만화책 더미', w:1, h:1}
+    comicpile:{key:'comicpile', name:'만화책 더미', w:1, h:1},
+    vhs:{key:'vhs', name:'VHS 테이프 진열대', w:2, h:1},
+    returnbox:{key:'returnbox', name:'비디오 반납함', w:1, h:1},
+    rentdesk:{key:'rentdesk', name:'대여 장부 카운터', w:2, h:1},
+    puzzleposter:{key:'puzzleposter', name:'포스터 퍼즐 코너', w:1, h:1},
+    comdesk:{key:'comdesk', name:'학교 CRT 컴퓨터', w:2, h:1},
+    floppybox:{key:'floppybox', name:'플로피디스크함', w:1, h:1},
+    circus:{key:'circus', name:'불꽃 링 점프 오락기', w:2, h:2}
   };
   var KIND_POOL = {
-    arcade: [KN.tekken, KN.bubble, KN.claw, KN.changer, KN.stool, KN.stool],
+    arcade: [KN.tekken, KN.bubble, KN.claw, KN.changer, KN.stool, KN.stool, KN.circus],
     alley: [KN.payphone, KN.pots, KN.mailbox, KN.bike, KN.gacha, KN.gacha, KN.box],
     schoolyard: [KN.goal, KN.bars, KN.platform, KN.sump, KN.platform],
     classroom: [KN.desk, KN.desk, KN.desk, KN.desk, KN.locker, KN.locker, KN.tdesk, KN.clean],
@@ -1206,13 +1428,32 @@
     mart: [KN.payphone, KN.eggacha, KN.eggacha, KN.freezer, KN.snackshelf, KN.snackshelf, KN.counter, KN.fridge],
     pcroom: [KN.pcdesk, KN.pcdesk, KN.pcdesk, KN.counter, KN.drinkfridge, KN.drinkfridge, KN.pcchair, KN.pcchair],
     backyard: [KN.jangdok, KN.rack, KN.hose, KN.tent, KN.pyeongsang, KN.jangdok],
-    library: [KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.readdesk, KN.readdesk, KN.comicpile, KN.comicpile]
+    library: [KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.bigshelf, KN.readdesk, KN.readdesk, KN.comicpile, KN.comicpile],
+    video: [KN.vhs, KN.vhs, KN.returnbox, KN.rentdesk, KN.puzzleposter, KN.stool],
+    comlab: [KN.comdesk, KN.comdesk, KN.comdesk, KN.comdesk, KN.floppybox, KN.tdesk, KN.pcchair, KN.pcchair]
   };
 
-  function genRoom(seed, roomNo){
+  function genRoom(seed, roomNo, opt){
+    opt = opt || {};
     var rnd = mulberry32(hash32(Math.imul(seed,1009) + Math.imul(roomNo,7919) + roomNo*31));
-    var theme = THEMES[Math.floor(rnd()*THEMES.length)];
+    var theme;
+    if(opt.forceThemeName){
+      var fn2 = THEMES.filter(function(t){ return t.name === opt.forceThemeName; });
+      theme = fn2[0] || THEMES[Math.floor(rnd()*THEMES.length)];
+    } else if(opt.forceKind){
+      var ft = THEMES.filter(function(t){ return t.kind === opt.forceKind; });
+      theme = ft[Math.floor(rnd()*ft.length)] || THEMES[0];
+    } else {
+      theme = THEMES[Math.floor(rnd()*THEMES.length)];
+    }
     var kind = theme.kind || 'room';
+    /* 하굣길 노을 / 첫눈 : 시드·방 번호로 결정론적 (골목·운동장에서만) */
+    var weather = 'clear';
+    if(kind === 'alley' || kind === 'schoolyard'){
+      var wh = hash32(Math.imul(seed, 131) + Math.imul(roomNo, 977) + 5) % 100;
+      weather = wh < 30 ? 'sunset' : (wh < 55 ? 'snow' : 'clear');
+    }
+    if(opt.forceWeather) weather = opt.forceWeather;
     var doorX = 2 + Math.floor(rnd()*(COLS-5));
     var furn=[], blocked=new Set(), used=new Set(), tileMap=new Map();
     var SPX=7, SPY=8;
@@ -1343,7 +1584,7 @@
     }
 
     return {theme:theme, doorX:doorX, furn:furn, wallItems:wallItems,
-            sparkles:sparkles, blocked:blocked, tileMap:tileMap, room:roomNo};
+            sparkles:sparkles, blocked:blocked, tileMap:tileMap, room:roomNo, weather:weather};
   }
   /* ---------------- drawing primitives ---------------- */
   function rect(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x|0,y|0,w|0,h|0); }
@@ -1376,6 +1617,12 @@
     'N':['111','101','101','101','101'], 'O':['111','101','101','101','111'],
     'P':['111','101','111','100','100'], 'R':['111','101','110','101','101'],
     'T':['111','010','010','010','010'], 'W':['101','101','111','111','101'],
+    'B':['110','101','110','101','110'], 'D':['110','101','101','101','110'],
+    'F':['111','100','110','100','100'], 'H':['101','101','111','101','101'],
+    'I':['111','010','010','010','111'], 'L':['100','100','100','100','111'],
+    'S':['111','100','111','001','111'], 'U':['101','101','101','101','111'],
+    'V':['101','101','101','101','010'], 'X':['101','101','010','101','101'],
+    'Y':['101','101','010','010','010'], 'Z':['111','001','010','100','111'],
     ' ':['000','000','000','000','000']
   };
   function drawPFont(g, x, y, str, color, scale){
@@ -1566,9 +1813,18 @@
         rect(g,X+1,Y+4,30,8,'#7a4f32');
         rect(g,X+1,Y+4,30,2,'#a9713f');
         rect(g,X+2,Y+12,3,4,'#5a3822'); rect(g,X+27,Y+12,3,4,'#5a3822');
-        rect(g,X+5,Y+2,7,2,'#3b7fd4');
-        rect(g,X+18,Y+2,2,2,'#ffd05e');
-        rect(g,X+21,Y+2,3,1,'#e2e2e8');
+        /* 90년대 두툼한 베이지 CRT 모니터 (뒤쪽 깊이가 옆면으로 보인다) */
+        rect(g,X+3,Y+1,14,9,'#8f8978');
+        rect(g,X+4,Y+0,12,9,'#c9c1a8');
+        rect(g,X+4,Y+0,12,1,'#e6dfc8');
+        rect(g,X+5,Y+1,10,6,'#2f5c3a');
+        rect(g,X+6,Y+2,8,4,'#1a3a26');
+        rect(g,X+6,Y+2,6,1,'#7fe0b0'); rect(g,X+6,Y+4,5,1,'#7fe0b0'); rect(g,X+6,Y+5,3,1,'#ffd23e');
+        rect(g,X+9,Y+8,2,1,'#8f8978');
+        rect(g,X+7,Y+9,6,1,'#d8d0b8');
+        rect(g,X+8,Y+9,4,1,'#a8a090');
+        rect(g,X+23,Y+2,5,5,'#bfe6f2'); rect(g,X+24,Y+1,3,1,'#e8404a'); rect(g,X+24,Y+4,1,1,'#ffd23e'); rect(g,X+26,Y+3,1,1,'#ff6aa8'); rect(g,X+25,Y+5,1,1,'#4fd06a');
+        rect(g,X+21,Y+4,2,2,'#e8e2cc');
         break;
       case 'shelf':
         rect(g,X+1,Y+1,30,14,'#5a3822');
@@ -1670,6 +1926,13 @@
       case 'bigshelf': drawBigShelf(g,X,Y); break;
       case 'readdesk': drawReadDesk(g,X,Y); break;
       case 'comicpile': drawComicPile(g,X,Y); break;
+      case 'vhs': drawVhsShelf(g,X,Y); break;
+      case 'returnbox': drawReturnBox(g,X,Y); break;
+      case 'rentdesk': drawRentDesk(g,X,Y); break;
+      case 'puzzleposter': drawPuzzlePoster(g,X,Y); break;
+      case 'comdesk': drawComDesk(g,X,Y); break;
+      case 'floppybox': drawFloppyBox(g,X,Y); break;
+      case 'circus': drawCircusCab(g,X,Y); break;
       default:
         rect(g,X+2,Y+2,12,12,'#7a6a8a');
     }
@@ -2418,6 +2681,148 @@
     rect(g, cx, cy-2, 1, 4, '#2a1a14');
   }
 
+  /* =========================================================
+     2차 확장 : 비디오 대여점 · 학교 컴퓨터실 · 서커스 오락기 도트
+  ========================================================= */
+  function retroPoster(g, x, y, w, h, type){
+    R2(g, x-1, y-1, w+2, h+2, '#120c24');
+    if(type === 'dino'){
+      R2(g, x, y, w, h, '#e87a3a');
+      R2(g, x, y, w, 3, '#ffd23e'); R2(g, x, y+3, w, 3, '#f0a040');
+      R2(g, x+2, y+3, 5, 5, '#ffe08a');                 /* 해 */
+      R2(g, x, y+h-5, w, 5, '#2f6f8a');                 /* 바다 */
+      R2(g, x+2, y+h-8, w-4, 3, '#4fae5a');             /* 섬 */
+      R2(g, x+7, y+h-11, 3, 4, '#3f8a45');              /* 공룡 목 */
+      R2(g, x+8, y+h-13, 5, 3, '#4fae5a');              /* 공룡 머리 */
+      R2(g, x+5, y+h-9, 6, 3, '#3f8a45');               /* 공룡 몸통 */
+      R2(g, x+11, y+h-15, 2, 2, '#c8402a');             /* 화산 */
+      R2(g, x+2, y+h-1, w-4, 1, '#ffd23e');
+    } else if(type === 'space'){
+      R2(g, x, y, w, h, '#141a44');
+      R2(g, x+2, y+2, 1, 1, '#ffffff'); R2(g, x+w-4, y+3, 1, 1, '#ffffff'); R2(g, x+w-7, y+7, 1, 1, '#ffd23e');
+      R2(g, x+3, y+6, 1, 1, '#9fd8ff'); R2(g, x+w-3, y+h-4, 1, 1, '#ffffff');
+      /* 로켓 */
+      R2(g, x+8, y+8, 5, 8, '#e8ecf4'); R2(g, x+9, y+5, 3, 4, '#e04a3a');
+      R2(g, x+9, y+10, 2, 2, '#3f8fd0'); R2(g, x+7, y+14, 2, 3, '#c8402a'); R2(g, x+12, y+14, 2, 3, '#c8402a');
+      R2(g, x+10, y+16, 2, 2, '#ffd23e');
+      /* 행성 */
+      R2(g, x+2, y+h-7, 6, 4, '#4aa8ff'); R2(g, x+3, y+h-8, 4, 6, '#4aa8ff'); R2(g, x+4, y+h-7, 2, 2, '#9fd8ff');
+    } else {
+      R2(g, x, y, w, h, '#b8458a');
+      R2(g, x, y, w, 4, '#ff8fc0'); R2(g, x, y+h-4, w, 4, '#6a2a6e');
+      R2(g, x+w-7, y+2, 4, 4, '#ffe08a'); R2(g, x+w-5, y+1, 3, 5, '#ffe08a');   /* 달 */
+      R2(g, x+4, y+8, 4, 4, '#ffd6e8'); R2(g, x+3, y+7, 5, 2, '#ffe08a');       /* 머리 */
+      R2(g, x+3, y+12, 5, 6, '#ff8fc0'); R2(g, x+2, y+13, 2, 4, '#ffffff');    /* 리본·마법 */
+      R2(g, x+11, y+9, 1, 7, '#ffe08a'); R2(g, x+12, y+8, 2, 2, '#ffffff');
+    }
+  }
+
+  function drawVhsShelf(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.32)');
+    rect(g, X+1, Y+1, 30, 14, '#3a2a5e');
+    rect(g, X+2, Y+2, 28, 5, '#1e1636');
+    rect(g, X+2, Y+8, 28, 5, '#1e1636');
+    var vc = ['#ff4fb8','#ffd23e','#3fd6d0','#7fe0b0','#e8404a','#b48ce0','#ff8a4a'];
+    for(var i=0; i<9; i++){
+      var vx = X+3+i*3;
+      rect(g, vx, Y+3, 2, 4, vc[i%7]); rect(g, vx, Y+3, 2, 1, '#ffffff'); rect(g, vx, Y+5, 2, 1, '#2a1a30');
+      rect(g, vx, Y+9, 2, 4, vc[(i+3)%7]); rect(g, vx, Y+9, 2, 1, '#ffffff'); rect(g, vx, Y+11, 2, 1, '#2a1a30');
+    }
+    rect(g, X+1, Y+1, 30, 1, '#6a4fb0');
+    rect(g, X+1, Y+7, 30, 1, '#6a4fb0');
+    rect(g, X+1, Y+13, 30, 2, '#241a3e');
+    rect(g, X+12, Y+0, 8, 2, '#ffd23e'); rect(g, X+13, Y+0, 6, 1, '#3a1a2a');
+  }
+
+  function drawReturnBox(g, X, Y){
+    rect(g, X+1, Y+14, 14, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+4, 14, 10, '#234a90');
+    rect(g, X+2, Y+5, 12, 8, '#4f8fe0');
+    rect(g, X+2, Y+5, 12, 1, '#9fc8f8');
+    rect(g, X+3, Y+7, 10, 2, '#121a30');
+    rect(g, X+4, Y+1, 8, 4, '#2a2a3a'); rect(g, X+5, Y+1, 6, 3, '#ffd23e'); rect(g, X+5, Y+1, 6, 1, '#fff3a0');
+    rect(g, X+6, Y+10, 4, 1, '#ffd23e'); rect(g, X+8, Y+9, 2, 1, '#ffd23e'); rect(g, X+8, Y+11, 2, 1, '#ffd23e');
+  }
+
+  function drawRentDesk(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+8, 30, 6, '#42356a');
+    rect(g, X+2, Y+9, 28, 4, '#6556a0');
+    rect(g, X+1, Y+7, 30, 2, '#c9a06a'); rect(g, X+1, Y+7, 30, 1, '#e8c890');
+    /* 대여 장부 */
+    rect(g, X+3, Y+1, 13, 6, '#f4f0e0'); rect(g, X+4, Y+1, 11, 1, '#ffffff');
+    rect(g, X+9, Y+2, 1, 4, '#c8c0a8');
+    rect(g, X+5, Y+3, 3, 1, '#5a4a8a'); rect(g, X+5, Y+4, 3, 1, '#5a4a8a'); rect(g, X+10, Y+3, 4, 1, '#5a4a8a'); rect(g, X+10, Y+5, 3, 1, '#5a4a8a');
+    /* 볼펜 */
+    rect(g, X+17, Y+2, 1, 5, '#ff4fb8'); rect(g, X+18, Y+1, 1, 2, '#ffd23e');
+    /* 종·도장 */
+    rect(g, X+21, Y+3, 4, 3, '#ffd23e'); rect(g, X+22, Y+2, 2, 1, '#fff3a0'); rect(g, X+22, Y+6, 2, 1, '#b08a20');
+    rect(g, X+26, Y+2, 3, 5, '#8a4f2a'); rect(g, X+26, Y+2, 3, 1, '#c98a52'); rect(g, X+27, Y+6, 1, 1, '#5a2a10');
+  }
+
+  function drawPuzzlePoster(g, X, Y){
+    rect(g, X+2, Y+14, 12, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+7, Y+11, 2, 4, '#6b4a2c'); rect(g, X+4, Y+13, 8, 1, '#6b4a2c');
+    rect(g, X+1, Y+1, 14, 11, '#2a1c14');
+    rect(g, X+2, Y+2, 12, 9, '#e87a3a');
+    rect(g, X+2, Y+2, 12, 2, '#ffd23e');
+    rect(g, X+3, Y+9, 10, 2, '#2f6f8a');
+    rect(g, X+5, Y+6, 5, 3, '#4fae5a'); rect(g, X+7, Y+4, 3, 2, '#3f8a45'); rect(g, X+9, Y+5, 1, 1, '#ffffff');
+    rect(g, X+3, Y+3, 2, 1, '#ffffff');
+  }
+
+  function drawComDesk(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+9, 30, 6, '#8a8474');
+    rect(g, X+2, Y+9, 28, 2, '#d8d0b8');
+    rect(g, X+2, Y+12, 28, 2, '#b0a890');
+    /* 베이지 CRT 2대 */
+    rect(g, X+2, Y+1, 12, 9, '#9a9482'); rect(g, X+3, Y+1, 10, 8, '#e6dcc0'); rect(g, X+3, Y+1, 10, 1, '#f6efd8');
+    rect(g, X+4, Y+2, 8, 6, '#0f2a18'); rect(g, X+5, Y+3, 6, 4, '#1f5a2a');
+    rect(g, X+5, Y+3, 5, 1, '#7fe0b0'); rect(g, X+5, Y+5, 4, 1, '#7fe0b0'); rect(g, X+5, Y+6, 2, 1, '#ffd23e');
+    rect(g, X+8, Y+9, 4, 1, '#9a9482');
+    rect(g, X+18, Y+1, 12, 9, '#9a9482'); rect(g, X+19, Y+1, 10, 8, '#e6dcc0'); rect(g, X+19, Y+1, 10, 1, '#f6efd8');
+    rect(g, X+20, Y+2, 8, 6, '#0f1f4a'); rect(g, X+21, Y+3, 6, 4, '#1f4fa8');
+    rect(g, X+21, Y+3, 6, 1, '#5f9fe8'); rect(g, X+22, Y+5, 3, 1, '#ffffff');
+    rect(g, X+24, Y+9, 4, 1, '#9a9482');
+    /* 키보드 */
+    rect(g, X+3, Y+10, 9, 2, '#efe8d2'); rect(g, X+4, Y+11, 7, 1, '#b8b09a');
+    rect(g, X+19, Y+10, 9, 2, '#efe8d2'); rect(g, X+20, Y+11, 7, 1, '#b8b09a');
+  }
+
+  function drawFloppyBox(g, X, Y){
+    rect(g, X+1, Y+14, 14, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+2, Y+6, 12, 8, '#3f6aa8'); rect(g, X+2, Y+6, 12, 1, '#7fa8e0'); rect(g, X+3, Y+9, 10, 4, '#2a4a7a');
+    var fl = [[3,2,'#2a2a3a'],[7,1,'#3a4a8a'],[10,3,'#8a2a3a']];
+    for(var i=0; i<fl.length; i++){
+      var fx = X+fl[i][0], fy = Y+fl[i][1];
+      rect(g, fx, fy, 4, 5, fl[i][2]); rect(g, fx, fy, 4, 1, '#e8e8f0'); rect(g, fx+1, fy+2, 2, 2, '#c8ccd4');
+    }
+    rect(g, X+5, Y+10, 6, 1, '#ffd23e'); rect(g, X+7, Y+10, 2, 2, '#ffd23e');
+  }
+
+  function drawCircusCab(g, X, Y){
+    rect(g, X+1, Y+30, 30, 2, 'rgba(0,0,0,.35)');
+    rect(g, X+1, Y+1, 30, 30, '#4a1a24');
+    rect(g, X+2, Y+1, 28, 29, '#d8642a');
+    rect(g, X+2, Y+1, 28, 2, '#ffb04a');
+    rect(g, X+4, Y+1, 24, 5, '#ffd23e');
+    rect(g, X+6, Y+3, 20, 2, '#a82424');
+    rect(g, X+4, Y+7, 24, 14, '#14101c');
+    rect(g, X+6, Y+9, 20, 10, '#2a1440');
+    /* 불꽃 링 */
+    rect(g, X+15, Y+11, 8, 2, '#ffd23e'); rect(g, X+17, Y+9, 4, 2, '#ff8a2a'); rect(g, X+17, Y+13, 4, 2, '#ff8a2a');
+    rect(g, X+14, Y+12, 1, 1, '#ff5a2a'); rect(g, X+23, Y+12, 1, 1, '#ff5a2a');
+    /* 점프하는 사자 */
+    rect(g, X+8, Y+13, 5, 4, '#ff9a2a'); rect(g, X+9, Y+11, 3, 2, '#ffcf7a'); rect(g, X+10, Y+12, 1, 1, '#2a1410');
+    rect(g, X+6, Y+17, 20, 1, '#6a4a2c');
+    rect(g, X+3, Y+21, 26, 5, '#231a2c'); rect(g, X+3, Y+21, 26, 1, '#5a4a6a');
+    rect(g, X+6, Y+22, 3, 2, '#e8402f'); rect(g, X+6, Y+23, 1, 3, '#c8ccd4');
+    rect(g, X+16, Y+23, 3, 2, '#ffd23e'); rect(g, X+21, Y+23, 3, 2, '#3fd6d0');
+    rect(g, X+9, Y+26, 14, 5, '#1b1620');
+    rect(g, X+11, Y+27, 2, 3, '#ffd23e'); drawPFont(g, X+14, Y+27, '100', '#ffd23e', 1);
+  }
+
   function drawDeco(g, f, th, kind){
     var X=f.x*TILE, Y=f.y*TILE;
     switch(f.key){
@@ -2559,6 +2964,8 @@
       case 'kitchen': drawDoorClass(g, X, true); return;
       case 'pcroom': drawDoorPc(g, X); return;
       case 'library': drawDoorClass(g, X, false, true); return;
+      case 'video': drawDoorVideo(g, X); return;
+      case 'comlab': drawDoorClass(g, X, true); return;
     }
     /* 기본: 실내 방 문 */
     rect(g,X-1,0,2,34,'#211528');
@@ -2652,6 +3059,21 @@
     rect(g, X+20, 22, 7, 5, '#ff8fb8'); rect(g, X+22, 23, 3, 2, '#ffffff');
   }
 
+  function drawDoorVideo(g, X){
+    rect(g, X-1, 0, 34, 34, '#140c28');
+    rect(g, X-1, 0, 34, 2, '#ff4fb8');
+    rect(g, X-1, 2, 2, 31, '#3fd6d0'); rect(g, X+31, 2, 2, 31, '#3fd6d0');
+    rect(g, X+1, 2, 30, 31, '#3a2a6e');
+    rect(g, X+1, 2, 30, 2, '#5a4aa0');
+    rect(g, X+5, 6, 9, 14, '#221a48'); rect(g, X+18, 6, 9, 14, '#221a48');
+    retroPoster(g, X+6, 7, 7, 12, 'dino'); retroPoster(g, X+19, 7, 7, 12, 'space');
+    rect(g, X+25, 18, 2, 4, '#ffd23e');
+    rect(g, X+4, 23, 24, 8, '#241a44');
+    rect(g, X+6, 25, 20, 4, '#ffd23e'); rect(g, X+8, 26, 16, 2, '#a82424');
+    rect(g, X+10, 26, 4, 2, '#ffffff'); rect(g, X+16, 26, 4, 2, '#3fd6d0');
+    rect(g, X+2, 32, 28, 2, '#2a1f48');
+  }
+
   function drawDoorPc(g, X){
     rect(g, X-1, 0, 34, 34, '#0f1322');
     rect(g, X+1, 2, 30, 31, '#2a3352');
@@ -2726,7 +3148,7 @@
   var S = {
     seed: 1234, room: 1, px: 7, py: 8, dir: 'down',
     inv: [], held: null, rs: {s:[], f:{}}, used: {},
-    stats: {found:0, searched:0, rooms:1}, sound: true
+    stats: {found:0, searched:0, rooms:1}, sound: true, bgm: false
   };
   var R = null;
   var roomCanvas = null;
@@ -2756,6 +3178,81 @@
     S.used = o.used || {};
     S.stats = o.stats || {found:0, searched:0, rooms:1};
     S.sound = (o.sound === undefined) ? true : !!o.sound;
+  }
+
+  /* =========================================================
+     2차 확장 : 메타 저장 (칭호 · 앨범 · 스탬프 · 쪽지 · 삐삐 · 메모)
+     - 기존 키(tr.save / tr.c.<id> / tr.opt)는 그대로 두고 별도 키에 저장
+  ========================================================= */
+  var K_META = 'tr.meta', K_ALBUM = 'tr.album', K_MEMO = 'tr.memo.';
+  var META = {
+    titles: [], pager: [], posters: [], notes: [], stamps: [],
+    savings: 0, drawCount: 0, rpsWins: 0, skipTries: 0, circusBest: 0, typingBest: 0
+  };
+  function loadMeta(){
+    try{
+      var o = JSON.parse(lsGet(K_META) || 'null');
+      if(o && typeof o === 'object'){
+        for(var k in META){ if(o[k] !== undefined && o[k] !== null) META[k] = o[k]; }
+      }
+    }catch(e){}
+  }
+  function saveMeta(){ lsSet(K_META, JSON.stringify(META)); }
+
+  var ALBUM = { slots: [] };
+  function loadAlbum(){
+    try{
+      var o = JSON.parse(lsGet(K_ALBUM) || 'null');
+      if(o && Array.isArray(o.slots)) ALBUM.slots = o.slots;
+    }catch(e){}
+  }
+  function saveAlbum(){ lsSet(K_ALBUM, JSON.stringify(ALBUM)); }
+
+  var MEMOS = {};
+  function loadMemos(){
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(K_MEMO) === 0){
+          var id = parseInt(k.slice(K_MEMO.length), 10);
+          if(id >= 1 && id <= 9999) MEMOS[id] = localStorage.getItem(k) || '';
+        }
+      }
+    }catch(e){}
+  }
+  function getMemo(id){ return MEMOS[id] || ''; }
+  function setMemo(id, txt){
+    txt = String(txt || '').trim().slice(0, 60);
+    if(txt){ MEMOS[id] = txt; lsSet(K_MEMO + id, txt); }
+    else { delete MEMOS[id]; lsDel(K_MEMO + id); }
+  }
+  loadMeta(); loadAlbum(); loadMemos();
+
+  var TITLES = [
+    {n:'문방구 VIP', e:'🎫', hint:'뽑기 5번 도전'},
+    {n:'딱지왕', e:'👑', hint:'짱깸뽀 3승'},
+    {n:'조퇴 마스터', e:'🏃', hint:'조퇴 성공'},
+    {n:'1541 단골', e:'☎️', hint:'삐삐 암호 5개 해독'},
+    {n:'서커스 챔피언', e:'🎪', hint:'서커스 점프 500점'},
+    {n:'전설의 콜렉터', e:'📚', hint:'1,000개 수집'},
+    {n:'타자왕', e:'⌨️', hint:'산성비 15점'},
+    {n:'여름방학 모범생', e:'📔', hint:'스탬프 5개'}
+  ];
+  function titleOf(name){ for(var i=0;i<TITLES.length;i++) if(TITLES[i].n===name) return TITLES[i]; return {n:name, e:'🏅', hint:''}; }
+  function hasTitle(name){ return META.titles.indexOf(name) >= 0; }
+  function grantTitle(name){
+    if(hasTitle(name)) return false;
+    META.titles.push(name); saveMeta();
+    toast('🏅 칭호 획득: ' + titleOf(name).e + ' ' + name);
+    beep(880, 0.09, 'square'); setTimeout(function(){ beep(1100, 0.12, 'square'); }, 100);
+    return true;
+  }
+  function checkCollectorTitle(){
+    if(COLLECTED.size >= 1000) grantTitle('전설의 콜렉터');
+  }
+  function warmIdByName(nm){
+    for(var i=0;i<WARM.length;i++) if(WARM[i].n === nm) return 9820 + i;
+    return 0;
   }
 
   /* =========================================================
@@ -2852,6 +3349,7 @@
     modalClose.hidden = (opts.closable === false);
   }
   function hideModal(){
+    clearModalTimers();
     modalRoot.hidden = true;
     modalBody.replaceChildren();
     views.length = 0;
@@ -2873,6 +3371,38 @@
   modalRoot.addEventListener('click', function(e){
     if(e.target === modalRoot) backView();
   });
+
+  /* ---------- 모달 타이머 · 정리(cleanup) ---------- */
+  var mTimers = [], mCleanups = [];
+  function mAfter(fn, ms){
+    var id = setTimeout(function(){
+      var i = mTimers.indexOf(id); if(i >= 0) mTimers.splice(i, 1);
+      if(!modalRoot.hidden) fn();
+    }, ms);
+    mTimers.push(id); return id;
+  }
+  function mEvery(fn, ms){
+    var id = setInterval(function(){ if(!modalRoot.hidden) fn(); }, ms);
+    mTimers.push(id); return id;
+  }
+  function mOnClose(fn){ mCleanups.push(fn); }
+  function clearModalTimers(){
+    for(var i=0;i<mTimers.length;i++){ clearTimeout(mTimers[i]); clearInterval(mTimers[i]); }
+    mTimers = [];
+    var c = mCleanups; mCleanups = [];
+    for(var j=0;j<c.length;j++){ try{ c[j](); }catch(e){} }
+  }
+
+  /* ---------- 토스트 배너 ---------- */
+  var toastTimer = null;
+  function toast(txt, ms){
+    var t = $('#toast');
+    if(!t) return;
+    t.textContent = txt; t.hidden = false;
+    t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, ms || 2600);
+  }
 
   /* =========================================================
      추억 조각 milestone (5·15·30·50·80·110·144·180)
@@ -2994,8 +3524,18 @@
 
       /* ---------- 동네 골목 : 맑은 하늘 + 담벼락 + 전봇대 ---------- */
       case 'alley': {
-        R2(g, 0, 0, CW, 7, '#6fbdec'); R2(g, 0, 7, CW, 6, '#8fd0f2'); R2(g, 0, 13, CW, 5, '#b0e0f8');
-        cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
+        var awx = R.weather || 'clear';
+        if(awx === 'sunset'){
+          R2(g, 0, 0, CW, 6, '#d8623a'); R2(g, 0, 6, CW, 6, '#f08a45'); R2(g, 0, 12, CW, 6, '#f8b866');
+          blob(g, 196, 15, 10, 8, '#ffe08a'); blob(g, 196, 15, 7, 6, '#fff3c0');
+          cloud(g, 16, 4, 30); cloud(g, 88, 2, 26); R2(g, 18, 7, 26, 2, '#f5a45c'); R2(g, 90, 5, 22, 2, '#f7b878');
+        } else if(awx === 'snow'){
+          R2(g, 0, 0, CW, 7, '#8ea4b8'); R2(g, 0, 7, CW, 6, '#a8bccd'); R2(g, 0, 13, CW, 5, '#c8d8e4');
+          cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
+        } else {
+          R2(g, 0, 0, CW, 7, '#6fbdec'); R2(g, 0, 7, CW, 6, '#8fd0f2'); R2(g, 0, 13, CW, 5, '#b0e0f8');
+          cloud(g, 16, 3, 30); cloud(g, 168, 2, 34); cloud(g, 88, 1, 24);
+        }
         R2(g, 0, 16, CW, 16, '#a8614c');
         R2(g, 0, 16, CW, 2, '#d8d2c4');
         R2(g, 0, 18, CW, 1, '#8a4a38');
@@ -3024,14 +3564,26 @@
         drawWire(g, 4, 4, 236, 4, 4, '#23262c');
         drawWire(g, 4, 9, 236, 8, 5, '#2d3038');
         drawWire(g, 4, 14, 236, 13, 6, '#23262c');
+        if(awx === 'sunset'){ g.globalAlpha = 0.14; R2(g, 0, 32, CW, CH-32, '#ff8a30'); g.globalAlpha = 1; }
+        else if(awx === 'snow'){ g.globalAlpha = 0.18; R2(g, 0, 32, CW, CH-32, '#eef8ff'); g.globalAlpha = 1; R2(g, 0, 16, CW, 2, '#f4f8fc'); }
         break;
       }
 
       /* ---------- 학교 운동장 : 하늘 + 학교 건물 + 모래 + 트랙 ---------- */
       case 'schoolyard': {
-        R2(g, 0, 0, CW, 8, '#6fbdec'); R2(g, 0, 8, CW, 5, '#8fd0f2');
-        cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
-        R2(g, 0, 10, CW, 22, '#e6d7b2');
+        var swx = R.weather || 'clear';
+        if(swx === 'sunset'){
+          R2(g, 0, 0, CW, 7, '#d8623a'); R2(g, 0, 7, CW, 6, '#f08a45'); R2(g, 0, 13, CW, 3, '#f8c070');
+          blob(g, 58, 10, 12, 8, '#ffe08a'); blob(g, 58, 10, 8, 6, '#fff3c0');
+          cloud(g, 8, 2, 26); cloud(g, 198, 2, 26);
+        } else if(swx === 'snow'){
+          R2(g, 0, 0, CW, 8, '#8ea4b8'); R2(g, 0, 8, CW, 5, '#a8bccd');
+          cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
+        } else {
+          R2(g, 0, 0, CW, 8, '#6fbdec'); R2(g, 0, 8, CW, 5, '#8fd0f2');
+          cloud(g, 8, 1, 26); cloud(g, 112, 0, 30); cloud(g, 198, 2, 26);
+        }
+        R2(g, 0, 10, CW, 22, swx === 'snow' ? '#efe8d2' : '#e6d7b2');
         R2(g, 0, 10, CW, 2, '#c9b68a');
         R2(g, 0, 29, CW, 3, '#c9b68a');
         g.globalAlpha = 0.25;
@@ -3063,6 +3615,8 @@
         roundedTrack(g, 8, 40, 224, 132, 18, '#f4f0e4');
         roundedTrack(g, 22, 52, 196, 108, 14, '#f4f0e4');
         R2(g, 8, 98, 14, 3, '#f4f0e4');
+        if(swx === 'sunset'){ g.globalAlpha = 0.13; R2(g, 0, 32, CW, CH-32, '#ff8a30'); g.globalAlpha = 1; }
+        else if(swx === 'snow'){ g.globalAlpha = 0.2; R2(g, 0, 32, CW, CH-32, '#f0f8ff'); g.globalAlpha = 1; }
         break;
       }
 
@@ -3203,6 +3757,23 @@
             R2(g, mbx2+1, 21, 2, 2, '#fff8e0');
           }
         }
+        /* 동네 슈퍼 간판 : 90년대 구멍가게 '담배' 표지판 */
+        if(th && th.name === '동네 슈퍼'){
+          var dslot = biggestSlot(wallSlots(R.doorX));
+          if(dslot && dslot.w >= 40){
+            var dsx = dslot.x + Math.floor((dslot.w - 34)/2);
+            R2(g, dsx-2, 1, 38, 26, '#16285a');
+            R2(g, dsx-1, 2, 36, 24, '#ffffff');
+            R2(g, dsx+2, 5, 11, 11, '#e0302a'); R2(g, dsx+4, 7, 7, 7, '#ffffff'); R2(g, dsx+5, 8, 5, 5, '#e0302a');
+            R2(g, dsx+3, 6, 2, 2, '#ff8a80');
+            g.save(); g.textBaseline = 'top'; g.font = 'bold 11px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+            g.fillStyle = '#1a3a90'; g.fillText('담배', dsx+15, 4);
+            g.fillStyle = '#e0302a'; g.fillRect(dsx+15, 18, 17, 2);
+            g.fillStyle = '#1a3a90'; g.fillRect(dsx+15, 22, 12, 1);
+            g.restore();
+            R2(g, dsx-1, 25, 36, 1, '#16285a');
+          }
+        }
         for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
           alt = ((fx+fy)&1)===0;
           R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#c2c6b4' : '#b8bca8');
@@ -3304,6 +3875,71 @@
           R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#7a5a3c' : '#73543a');
           R2(g, fx*TILE, fy*TILE, TILE, 1, '#5c422a');
           if((fx+fy*2)%3===0) R2(g, fx*TILE+5, fy*TILE+6, 1, 10, '#5c422a');
+        }
+        break;
+      }
+
+      /* ---------- 비디오 대여점 : 보라 네온 벽 + VHS + 레트로 포스터 ---------- */
+      case 'video': {
+        R2(g, 0, 0, CW, 32, '#2b2350');
+        R2(g, 0, 0, CW, 2, '#4a3a80');
+        R2(g, 0, 30, CW, 2, '#ff4fb8');
+        g.globalAlpha = 0.35;
+        for(vx=0; vx<CW; vx+=16) R2(g, vx, 2, 1, 28, '#1c1638');
+        R2(g, 0, 16, CW, 1, '#1c1638');
+        g.globalAlpha = 1;
+        var vsegs = wallSlots(R.doorX);
+        for(i=0; i<vsegs.length; i++){
+          var vsg = vsegs[i];
+          if(vsg.w >= 84){
+            var vw2 = pfontW('VIDEO', 2);
+            var vtx = vsg.x + Math.floor((vsg.w - vw2)/2);
+            R2(g, vtx-5, 2, vw2+10, 14, '#140c28');
+            R2(g, vtx-5, 2, vw2+10, 1, '#ff4fb8'); R2(g, vtx-5, 15, vw2+10, 1, '#ff4fb8');
+            drawPFont(g, vtx, 4, 'VIDEO', '#3fd6d0', 2);
+            retroPoster(g, vsg.x+3, 5, 20, 23, 'dino');
+            retroPoster(g, vsg.x+vsg.w-23, 5, 20, 23, i===0 ? 'space' : 'magic');
+          } else if(vsg.w >= 48){
+            retroPoster(g, vsg.x+3, 5, 20, 23, i===0 ? 'dino' : 'space');
+            retroPoster(g, vsg.x+vsg.w-23, 5, 20, 23, 'magic');
+          } else if(vsg.w >= 14){
+            retroPoster(g, vsg.x+Math.floor((vsg.w-18)/2), 6, 18, 21, 'magic');
+          }
+        }
+        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+          alt = ((fx+fy)&1)===0;
+          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#3a3160' : '#342b56');
+          R2(g, fx*TILE, fy*TILE, TILE, 1, '#4a3f78');
+          if((fx*7+fy*11)%5===0) R2(g, fx*TILE+7, fy*TILE+8, 2, 1, '#5a4f88');
+        }
+        break;
+      }
+
+      /* ---------- 학교 컴퓨터실 : 밝은 벽 + 타일 바닥 ---------- */
+      case 'comlab': {
+        R2(g, 0, 0, CW, 20, '#e2dec8');
+        R2(g, 0, 20, CW, 12, '#b4c4d0');
+        R2(g, 0, 0, CW, 2, '#c8c2a8');
+        R2(g, 0, 20, CW, 1, '#8fa4b2');
+        R2(g, 0, 31, CW, 1, '#7a8a96');
+        var csegs = wallSlots(R.doorX);
+        for(i=0; i<csegs.length; i++){
+          var cs2 = csegs[i];
+          if(cs2.w >= 52){
+            R2(g, cs2.x+4, 4, 32, 18, '#8a5a32'); R2(g, cs2.x+5, 5, 30, 16, '#f4f0dc');
+            R2(g, cs2.x+5, 5, 30, 3, '#4f8fc9');
+            for(var rr2=0; rr2<4; rr2++) R2(g, cs2.x+7, 10+rr2*3, 26, 1, '#b0bac8');
+            R2(g, cs2.x+cs2.w-17, 6, 12, 12, '#e8d9b8'); R2(g, cs2.x+cs2.w-16, 7, 10, 10, '#fff8e6');
+            R2(g, cs2.x+cs2.w-12, 8, 2, 4, '#2a2a33'); R2(g, cs2.x+cs2.w-11, 11, 3, 1, '#2a2a33');
+          } else if(cs2.w >= 18){
+            drawSmallClock(g, cs2.x+Math.floor((cs2.w-12)/2), 6);
+          }
+        }
+        for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+          alt = ((fx+fy)&1)===0;
+          R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#b8c0c8' : '#acb5bf');
+          R2(g, fx*TILE, fy*TILE, TILE, 1, '#9aa4b0');
+          R2(g, fx*TILE, fy*TILE, 1, TILE, '#9aa4b0');
         }
         break;
       }
@@ -3444,6 +4080,19 @@
     g.globalAlpha = 1;
   }
 
+  function drawWeatherFx(g, ts){
+    if(!R || R.weather !== 'snow') return;
+    for(var i=0; i<52; i++){
+      var hx = (i*197 + 13) % 240;
+      var spd = 0.016 + (i % 5)*0.006;
+      var y = ((ts*spd + (i*53)%176) % 176);
+      var x = (hx + Math.sin(ts/700 + i)*5 + 240) % 240;
+      g.fillStyle = (i % 4 === 0) ? '#ffffff' : '#e6f2ff';
+      var sz = (i % 4 === 0) ? 2 : 1;
+      g.fillRect(x|0, y|0, sz, sz);
+    }
+  }
+
   function draw(ts){
     if(!roomCanvas) return;
     ctx.clearRect(0,0,CW,CH);
@@ -3452,6 +4101,7 @@
     drawNPCs(ctx, ts);
     drawPlayer(ctx, ts);
     drawDoorHint(ctx, ts);
+    drawWeatherFx(ctx, ts);
   }
 
   function loop(){
@@ -3585,21 +4235,40 @@
 
   var NPC_LINES = {
     npc_ddakji: [
-      '딱지치는 애들이 나를 보더니 “한 판 쳐요!” 하고 딱지를 내민다.',
-      '딱지가 뒤집히자 애들이 환호한다. “와— 뒤집혔어!”',
-      '애들은 다시 자기들끼리 딱지치기에 집중했다.'
+      '딱지치는 애들이 나를 보더니 “야, 문방구 갈래?” 하며 딱지를 내민다. “한 판 쳐요!”',
+      '“내일 준비물 뭐냐? 딱지 가져와라!” 애들이 웃으며 쪽지를 건넨다.',
+      '딱지가 뒤집히자 애들이 환호한다. “와— 뒤집혔어! 싸이 일촌평 남겨줘!”'
     ],
     npc_run: [
-      '흰 체육복 입은 애들이 공을 차며 “비켜요—!” 하고 달려온다.',
-      '“한 골!” 밖에 있던 애들이 하이파이브를 한다.',
-      '애들이 다시 운동장 한가운데로 뛰어갔다.'
+      '흰 체육복 입은 애들이 공을 차며 “비켜요—!” 하고 달려온다. “체육 끝나고 떡볶이 먹자!”',
+      '“한 골!” 밖에 있던 애들이 하이파이브를 한다. “야, 싸이 일촌평 남겨줘!”',
+      '애들이 다시 운동장 한가운데로 뛰어갔다. “내일 준비물 뭐냐?”'
     ],
     npc_milk: [
-      '우유팩을 든 애들이 서로 흔들며 장난친다. “우유 터졌어!”',
-      '“빨대 불어서 우유 멀리 보내기, 내가 이겼다!”',
-      '애들은 빈 우유팩을 접어 딱지처럼 가지고 놀고 있다.'
+      '우유팩을 든 애들이 서로 흔들며 장난친다. “우유 터졌어! 야, 문방구 갈래?”',
+      '“빨대 불어서 우유 멀리 보내기, 내가 이겼다!” 애들이 쪽지를 접어 건넨다.',
+      '애들은 빈 우유팩을 접어 딱지처럼 가지고 놀고 있다. “내일 준비물 뭐냐?”'
     ]
   };
+  var ROLLING_NOTES = [
+    '야 문방구 갈래?', '싸이 일촌평 남겨줘', '내일 준비물 뭐냐', '목요일 체육 끝나고 떡볶이 먹자',
+    '오늘 선생님 기분 최악 ㅋㅋ 조심해', '야 삐삐 쳐도 돼?', '버디버디 아이디 뭐야?',
+    '내일 딱지 가져와라', 'PC방 1시간만 하자', '오늘 급식 맛있었다', '수련회 가방 싸라',
+    '너 생일 축하해!', '내 자리 좀 맡아줘', '선생님 오시면 알려줘', '만화방 갈 사람?'
+  ];
+  function giveRollingNote(fromKey){
+    var avail = [];
+    for(var i=0;i<ROLLING_NOTES.length;i++){
+      var t = ROLLING_NOTES[i], dup = false;
+      for(var j=0;j<META.notes.length;j++) if(META.notes[j].t === t){ dup = true; break; }
+      if(!dup) avail.push(t);
+    }
+    if(!avail.length) return null;
+    var txt = pick(avail);
+    META.notes.push({t: txt, from: (fromKey || 'friend'), at: new Date().toISOString()});
+    saveMeta();
+    return txt;
+  }
   var NPC_DONE = ['애들은 이제 딴 데를 본다.', '할 이야기는 다 나눈 것 같다.', '애들이 다시 놀기 시작했다.'];
   var PHONE_LINES = [
     '공중전화 부스에 들어가 수화기를 들었다.\n“1541 콜렉트콜입니다. 상대방이 수신자 부담에 동의하면 연결됩니다...”\n삐— 삐— 신호가 몇 번 울리다 끊겼다.',
@@ -3609,6 +4278,24 @@
   var PHONE_DONE = ['공중전화는 조용히 서 있다.', '수화기를 내려놓았다. 다시 걸 상대는 없다.', '공중전화 부스 유리에 내 얼굴이 비친다.'];
 
   function searchFurn(f){
+    if(!f) return;
+    var knd = (R && R.theme) ? (R.theme.kind || 'room') : 'room';
+    var tname = (R && R.theme) ? R.theme.name : '';
+    if(!f.npc){
+      if(f.key === 'freezer' && knd === 'mart'){ openFreezer(f); return; }
+      if(f.key === 'eggacha' && knd === 'mart'){ openPaperDraw(f); return; }
+      if(f.key === 'gacha' && knd === 'alley'){ openJjan(f); return; }
+      if(f.key === 'payphone'){ openPayphoneMenu(f); return; }
+      if(f.key === 'tv' && knd === 'room'){ openTvSneak(f); return; }
+      if(f.key === 'comdesk' && knd === 'comlab'){ openTypingGame(f); return; }
+      if(f.key === 'puzzleposter' && knd === 'video'){ openPosterPuzzle(f); return; }
+      if(f.key === 'circus' && knd === 'arcade'){ openCircusGame(f); return; }
+      if(f.key === 'teacherdesk' && tname === '교실 뒤편'){ openSkipClass(f); return; }
+    }
+    normalFurnSearch(f);
+  }
+
+  function normalFurnSearch(f){
     var key = String(f.i);
     var n = S.rs.f[key] || 0;
     if(f.npc){
@@ -3625,6 +4312,10 @@
         var newN = !COLLECTED.has(itN.id);
         say(nlines[0] + '\n— ' + josa(itN.name, '을/를') + ' 주웠다!' + (newN ? (itN.warm ? '  (추억 조각!)' : '  (도감 신규!)') : '  (이미 가진 물건)'), {fast:true});
         grant(itN, true);
+      } else if(n === 1){
+        beep(420, 0.05, 'triangle');
+        var note = giveRollingNote(f.key);
+        say(nlines[Math.min(n, nlines.length-1)] + (note ? '\n📝 롤링페이퍼 쪽지를 받았다: “' + note + '”' : ''), {fast:true});
       } else {
         beep(420, 0.05, 'triangle');
         say(nlines[Math.min(n, nlines.length-1)], {fast:true});
@@ -3704,6 +4395,7 @@
       COLLECTED.set(it.id, stamp);
       lsSet(K_COL + it.id, stamp);
       if(it.warm) checkWarmMilestone();
+      checkCollectorTitle();
     }
     S.inv.push(it.id);
     if(S.inv.length > 240) S.inv.shift();
@@ -3743,6 +4435,49 @@
     updateHud();
     beep(300, 0.09, 'triangle');
     say(S.room + '번 방 · ' + R.theme.name + '\n' + R.theme.line, {cls:'room'});
+    onEnterRoom();
+  }
+
+  var SCHOOL_ANNOUNCE = [
+    '오늘 점심은 스파게티입니다. 급식실에서 질서 있게 줄을 서 주세요.',
+    '내일은 체육복을 입고 등교합니다. 운동장에 모여 주세요.',
+    '컴퓨터실 사용 후에는 꼭 신발 커버를 벗어 정리해 주세요.',
+    '도서관에 빌린 책을 아직 반납하지 않은 친구는 오늘까지 반납해 주세요.',
+    '오후에 비가 올 예정이니 우산을 챙겨 가기 바랍니다. 이상입니다.'
+  ];
+  function weatherLine(w){
+    if(w === 'sunset') return '🌇 오후 5시. 하늘이 주황빛 노을로 물들었다. 군고구마 냄새가 날 것 같다.';
+    if(w === 'snow') return '❄️ 첫눈이 내린다. 하얀 눈송이가 하나둘 내려앉는다. 손난로가 생각나는 날.';
+    return '';
+  }
+  function onEnterRoom(){
+    if(!R) return;
+    var knd = (R.theme && R.theme.kind) || 'room';
+    var wl = weatherLine(R.weather);
+    if(wl){
+      toast(wl, 2800);
+      setTimeout(function(){ if(running && modalRoot.hidden) say(S.room + '번 방 · ' + R.theme.name + '\n' + R.theme.line + '\n' + wl, {cls:'room'}); }, 450);
+      var bname = R.weather === 'sunset' ? '아버지가 사온 군밤' : '친구가 준 손난로';
+      var bid = warmIdByName(bname);
+      var bkey = 'wb' + S.room;
+      if(bid && !S.rs[bkey]){
+        S.rs[bkey] = 1; save();
+        setTimeout(function(){
+          if(!running || !modalRoot.hidden) return;
+          var bit = ITEMS[bid-1];
+          var nw = !COLLECTED.has(bit.id);
+          grant(bit, true);
+          say((R.weather === 'sunset' ? '🌇 노을 보너스! ' : '❄️ 첫눈 보너스! ') + josa(bit.name, '을/를') + ' 얻었다!' + (nw ? '  (도감 신규!)' : '  (이미 가진 물건)'), {fast:true});
+        }, 1200);
+      }
+    }
+    if((knd === 'classroom' || knd === 'schoolyard') && (hash32(Math.imul(S.seed, 17) + S.room*53 + 3) % 3 === 0)){
+      setTimeout(function(){ if(running) toast('🔊 딩동댕동~ 아아, 교무실에서 알려드립니다.\n' + pick(SCHOOL_ANNOUNCE), 3200); }, 900);
+    }
+    if(S.room % 5 === 0) addStamp();
+    if((knd === 'snack' || knd === 'mart') && (hash32(Math.imul(S.seed, 7) + S.room*31 + 11) % 4 === 0)){
+      setTimeout(function(){ if(running && modalRoot.hidden) showAllowanceEvent(); }, 900);
+    }
   }
 
   /* =========================================================
@@ -3894,6 +4629,18 @@
       wrate.appendChild(el('b', null, String(warmCount())));
       wrate.appendChild(document.createTextNode(' / ' + WARM_IDS.length));
       top.appendChild(wrate);
+      var tline = el('div', 'titlebar');
+      if(META.titles.length){
+        META.titles.forEach(function(n, idx){
+          tline.appendChild(el('span', 'titlechip' + (idx === META.titles.length-1 ? ' cur' : ''), titleOf(n).e + ' ' + n));
+        });
+      } else {
+        tline.appendChild(el('span', 'titlehint', '🏅 칭호 없음 — ' + TITLES.slice(0,4).map(function(t){ return t.n; }).join(' · ') + ' …'));
+      }
+      top.appendChild(tline);
+      var albBtn = btn('📖 레트로 앨범 열기', null, function(){ openAlbum(0); });
+      albBtn.style.marginTop = '6px';
+      top.appendChild(albBtn);
       w.appendChild(top);
 
       var ctl = el('div', 'bookctl');
@@ -4076,6 +4823,28 @@
       w.appendChild(head);
       w.appendChild(el('p', 'itemdesc', it.desc));
 
+      if(has){
+        var mbox = el('div', 'memobox');
+        mbox.appendChild(el('div', 'memolab', '✏️ 나만의 한 줄 메모 — 이 물건에 얽힌 기억을 적어 두자'));
+        var mrow = el('div', 'memorow');
+        var minp = el('input', 'memoinput');
+        minp.type = 'text'; minp.maxLength = 60; minp.placeholder = '이거 초4 때 맨날 먹었는데'; minp.value = getMemo(it.id);
+        minp.setAttribute('aria-label', '한 줄 메모');
+        var msaved = el('div', 'memosaved', getMemo(it.id) ? '저장된 메모: “' + getMemo(it.id) + '”' : '');
+        var doMemoSave = function(){
+          setMemo(it.id, minp.value);
+          var mv = getMemo(it.id);
+          msaved.textContent = mv ? '저장됨 ✓ “' + mv + '”' : '메모를 지웠어요.';
+          beep(660, 0.05, 'triangle');
+        };
+        var mbtn = btn('메모 저장', null, doMemoSave);
+        mrow.appendChild(minp); mrow.appendChild(mbtn);
+        mbox.appendChild(mrow);
+        mbox.appendChild(msaved);
+        minp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doMemoSave(); minp.blur(); } });
+        w.appendChild(mbox);
+      }
+
       var acts = el('div', 'itemacts');
       if(from === 'box'){
         var inInv = S.inv.indexOf(it.id) >= 0;
@@ -4134,8 +4903,15 @@
       w.appendChild(stats);
       w.appendChild(btn('계속하기', null, function(){ closeAll(); }));
       w.appendChild(btn('아이템 박스', null, function(){ closeAll(); openBox(); }));
+      w.appendChild(btn('📖 레트로 앨범', null, function(){ closeAll(); openAlbum(0); }));
+      w.appendChild(btn('📔 스탬프 · 롤링페이퍼 · 칭호', null, function(){ closeAll(); openCollectionView(); }));
       w.appendChild(btn('소리 ' + (S.sound ? '끄기' : '켜기'), null, function(){
         S.sound = !S.sound; save(); closeAll(); openMenu();
+      }));
+      w.appendChild(btn('🎵 8비트 BGM ' + (S.bgm ? '끄기' : '켜기'), null, function(){
+        S.bgm = !S.bgm; lsSet(K_OPT, JSON.stringify({bgm: S.bgm}));
+        if(S.bgm) startBgm(); else stopBgm();
+        closeAll(); openMenu();
       }));
       w.appendChild(btn('새 게임', 'danger', function(){ closeAll(); confirmNewGame(); }));
       w.appendChild(btn('타이틀로 (자동 저장)', null, function(){ closeAll(); toTitle(); }));
@@ -4176,7 +4952,7 @@
     S = {
       seed: (Math.floor(Math.random()*1e9) >>> 0) || 7,
       room: 1, px: 7, py: 8, dir: 'up', inv: [], held: null,
-      rs: {s:[], f:{}}, used: {}, stats: {found:0, searched:0, rooms:1}, sound: S.sound
+      rs: {s:[], f:{}}, used: {}, stats: {found:0, searched:0, rooms:1}, sound: S.sound, bgm: S.bgm
     };
     hintedTiles = {};
     lsDel(K_SAVE);
@@ -4196,6 +4972,1253 @@
     updateHud();
     showGame();
     say(S.room + '번 방 · ' + R.theme.name + '\n' + '이어서 찾아보자. 도감 ' + fmt(COLLECTED.size) + ' / 9,999');
+  }
+
+  /* =========================================================
+     2차 확장 : 미니게임 · 이벤트 · 앨범 · BGM
+  ========================================================= */
+  function choiceBtn(label, sub, fn){
+    var b = btn('', null, fn);
+    b.appendChild(el('b', null, label));
+    if(sub) b.appendChild(el('small', null, sub));
+    return b;
+  }
+
+  /* ---------------- 8비트 BGM (Web Audio) ---------------- */
+  var bgmTimer = null, bgmStep = 0;
+  var BGM_N = {'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.0,'A3':220.0,'B3':246.94,
+    'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.0,'A4':440.0,'B4':493.88,
+    'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,'A5':880.0};
+  var BGM_LEAD = ['E5','G5','C5','E5','D5','C5','A4','C5','E5','G5','A5','G5','E5','D5','C5','-',
+                  'C5','D5','E5','G5','A5','G5','E5','D5','E5','G5','E5','D5','C5','-','G4','A4'];
+  var BGM_BASS = ['C3','C3','G3','G3','A3','A3','F3','F3','C3','C3','G3','G3','A3','A3','F3','G3',
+                  'C3','C3','G3','G3','A3','A3','F3','F3','C3','C3','G3','G3','A3','A3','F3','G3'];
+  function bgmNote(freq, dur, type, vol){
+    if(!freq || !actx) return;
+    try{
+      var o = actx.createOscillator(), ga = actx.createGain();
+      o.type = type || 'square'; o.frequency.value = freq;
+      ga.gain.value = vol || 0.025;
+      o.connect(ga); ga.connect(actx.destination);
+      var t = actx.currentTime;
+      o.start(t);
+      ga.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.stop(t + dur + 0.02);
+    }catch(e){}
+  }
+  function bgmTick(){
+    if(!S.bgm) return;
+    var i = bgmStep % 32;
+    var lead = BGM_N[BGM_LEAD[i]] || 0;
+    var bass = BGM_N[BGM_BASS[i]] || 0;
+    if(lead) bgmNote(lead, 0.16, 'square', 0.022);
+    if(i % 2 === 0 && bass) bgmNote(bass, 0.3, 'triangle', 0.04);
+    bgmStep++;
+  }
+  function startBgm(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){ toast('이 브라우저에선 BGM을 켤 수 없어요.'); return; }
+    try{
+      if(!actx) actx = new AC();
+      if(actx.state === 'suspended' && actx.resume) actx.resume();
+    }catch(e){}
+    if(bgmTimer) return;
+    bgmStep = 0; bgmTick();
+    bgmTimer = setInterval(bgmTick, 190);
+  }
+  function stopBgm(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; } }
+
+  /* ---------------- 여름방학 숙제 스탬프 ---------------- */
+  var STAMP_ICONS = ['☀️','⛅','🌈','☀️','⛅'];
+  function addStamp(){
+    if(META.stamps.length >= 5) META.stamps = [];
+    var idx = META.stamps.length;
+    META.stamps.push({i: idx, at: new Date().toISOString()});
+    saveMeta();
+    toast('📔 여름방학 숙제 스탬프 ' + (idx+1) + '/5 — ' + STAMP_ICONS[idx] + ' 도장!', 2400);
+    beep(760, 0.07, 'triangle');
+    if(META.stamps.length >= 5){
+      grantTitle('여름방학 모범생');
+      var missW = [];
+      for(var i=0;i<WARM_IDS.length;i++) if(!COLLECTED.has(WARM_IDS[i])) missW.push(WARM_IDS[i]);
+      var rid = missW.length ? missW[Math.floor(Math.random()*missW.length)] : WARM_IDS[Math.floor(Math.random()*WARM_IDS.length)];
+      META.stamps = []; saveMeta();
+      setTimeout(function(){
+        if(!running || !modalRoot.hidden) return;
+        var it = ITEMS[rid-1];
+        openView(function(){
+          var w = el('div');
+          w.appendChild(el('p','minilead','📔 여름방학 숙제 스탬프판이 다 찼다! ☀️ ⛅ 🌈 ☀️ ⛅\n선생님께 보여 드릴 보상으로 특별한 추억 조각을 받았다.'));
+          w.appendChild(el('p','minires','🧡 ' + josa(it.name,'을/를') + ' 받았다!'));
+          var acts = el('div','itemacts');
+          acts.appendChild(btn('받기', null, function(){ closeAll(); grant(it, true); say('📔 여름방학 숙제 스탬프 5개 완성! 보상으로 ' + josa(it.name,'을/를') + ' 받았다!', {fast:true}); }));
+          w.appendChild(acts);
+          showModal('여름방학 숙제 스탬프 완성!', w);
+        });
+      }, 700);
+    }
+  }
+
+  /* ---------------- 하굣길 용돈 500원 ---------------- */
+  function showAllowanceEvent(){
+    openView(function(){
+      var w = el('div', 'choicebox');
+      w.appendChild(el('p','minilead','🪙 주머니 속에서 반짝이는 500원 동전이 나왔다!\n오늘 하굣길 용돈 500원, 어떻게 쓸까?'));
+      w.appendChild(choiceBtn('🍜 컵떡볶이 사 먹기 (500원)', '문방구 앞 500원짜리 컵떡볶이 한 개', function(){
+        closeAll();
+        var cup = ITEMS[9963];
+        grant(cup, true);
+        say('500원을 꺼내 컵떡볶이를 샀다. 젓가락으로 찍어 먹는 그 500원의 맛!\n🧡 ' + cup.name + ' 획득!', {fast:true});
+      }));
+      w.appendChild(choiceBtn('🍬 아폴로(100원) + 뽑기(100원) + 300원 저금', '문방구 단골의 알뜰 쇼핑', function(){
+        closeAll();
+        var ap = ITEMS[9964];
+        META.savings += 300; saveMeta();
+        grant(ap, true);
+        var it2 = rollItem();
+        setTimeout(function(){
+          grant(it2, true);
+          say('아폴로 한 통(100원)과 100원 뽑기 한 번, 남은 300원은 저금통에 넣었다!\n💰 저금통: ' + fmt(META.savings) + '원', {fast:true});
+        }, 280);
+      }));
+      w.appendChild(choiceBtn('🐷 그냥 저금통에 넣기', '저금통에 500원을 넣는다', function(){
+        closeAll();
+        META.savings += 500; saveMeta();
+        say('주머니 속 500원을 저금통에 넣었다. 달그락, 소리가 좋다.\n💰 저금통: ' + fmt(META.savings) + '원', {fast:true});
+      }));
+      showModal('🪙 하굣길 용돈 500원', w);
+    });
+  }
+
+  /* ---------------- 옛날 아이스크림 냉동고 ---------------- */
+  function rollIce(){
+    var miss = [];
+    for(var i=0;i<ICE_IDS.length;i++) if(!COLLECTED.has(ICE_IDS[i])) miss.push(ICE_IDS[i]);
+    var id = (miss.length && Math.random() < 0.72) ? miss[Math.floor(Math.random()*miss.length)] : ICE_IDS[Math.floor(Math.random()*ICE_IDS.length)];
+    return ITEMS[id-1];
+  }
+  function openFreezer(f){
+    var key = String(f.i), n = S.rs.f[key] || 0;
+    if(n >= 3){ say(pick(SEARCH_NONE), {fast:true}); return; }
+    S.rs.f[key] = n + 1; S.stats.searched++;
+    var it = rollIce();
+    openView(function(){
+      var w = el('div', 'freezerview');
+      var cv = document.createElement('canvas'); cv.width = 240; cv.height = 120; cv.className = 'freezer-art';
+      var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+      var msg = el('p', 'minilead', '미닫이 유리문 너머로 옛날 아이스크림이 보인다... 문을 연다!');
+      var popWrap = el('div', 'icepop'); popWrap.hidden = true;
+      w.appendChild(cv); w.appendChild(msg); w.appendChild(popWrap);
+      var acts = el('div','itemacts'); acts.style.width = '100%';
+      var again = btn('또 열기 (' + (3 - n - 1) + '번 남음)', null, function(){ if(n < 2){ closeAll(); openFreezer(f); } });
+      again.hidden = (n >= 2);
+      acts.appendChild(again);
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🧊 아이스크림 냉동고', w);
+
+      var t0 = performance.now(), rafId = 0, granted = false;
+      function reveal(){
+        popWrap.hidden = false;
+        var ic = iconCanvas(it, 128); ic.classList.add('iceicon');
+        popWrap.appendChild(ic);
+        popWrap.appendChild(el('div','icename','#' + pad4(it.id) + ' ' + it.name));
+        popWrap.appendChild(el('div','icerar', it.warm ? '추억 조각' : RARITY[it.rarity].label));
+        popWrap.appendChild(el('p','icedesc', it.desc));
+        msg.textContent = '옛날 아이스크림을 꺼냈다! 꽁꽁 얼어 있어서 손이 시리다.';
+        grant(it, true);
+      }
+      function paint(ts){
+        var t = (ts - t0) / 1000;
+        g.clearRect(0, 0, 240, 120);
+        g.fillStyle = '#12203a'; g.fillRect(0, 0, 240, 120);
+        g.fillStyle = '#1a2e50'; g.fillRect(0, 92, 240, 28);
+        g.fillStyle = '#243c64';
+        for(var i=0;i<240;i+=16) g.fillRect(i, 92, 1, 28);
+        g.fillStyle = '#eef4f8'; g.fillRect(10, 10, 220, 88);
+        g.fillStyle = '#cfdbe4'; g.fillRect(10, 90, 220, 8);
+        g.fillStyle = '#8fa8ba'; g.fillRect(10, 10, 220, 3);
+        g.fillStyle = '#8fd0ea'; g.fillRect(16, 16, 208, 74);
+        g.fillStyle = '#bfe9f7'; g.fillRect(18, 18, 204, 70);
+        g.fillStyle = '#7fb8d4';
+        for(var sy=34; sy<90; sy+=18) g.fillRect(18, sy, 204, 2);
+        var icol = ['#ff8a2a','#ffd23e','#e0403a','#5fd06a','#c06ae0','#ff9ab8','#ffb03a','#ffffff','#4aa8ff'];
+        for(var r2=0;r2<3;r2++){
+          for(var c2=0;c2<12;c2++){
+            var ix = 22 + c2*17, iy = 20 + r2*18;
+            g.fillStyle = icol[(c2 + r2*3) % icol.length];
+            g.fillRect(ix, iy+3, 5, 11); g.fillRect(ix+1, iy, 3, 4);
+            g.fillStyle = '#ffffff'; g.fillRect(ix+1, iy+5, 2, 2);
+          }
+        }
+        var open = clamp((t - 0.25) / 0.45, 0, 1);
+        var e = open*open*(3-2*open);
+        if(e < 1){
+          var lx = 14 - e*118, rx = 120 + e*118;
+          g.fillStyle = 'rgba(210,240,250,.55)'; g.fillRect(lx, 14, 106, 78);
+          g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(lx+6, 18, 8, 62); g.fillRect(lx+18, 18, 2, 30);
+          g.fillStyle = '#4a6a80'; g.fillRect(lx, 14, 106, 4); g.fillRect(lx, 88, 106, 4); g.fillRect(lx, 14, 3, 78); g.fillRect(lx+103, 14, 3, 78);
+          g.fillStyle = '#3a5568'; g.fillRect(lx+98, 44, 4, 14);
+          g.fillStyle = 'rgba(210,240,250,.55)'; g.fillRect(rx, 14, 106, 78);
+          g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(rx+8, 18, 8, 62); g.fillRect(rx+84, 18, 2, 30);
+          g.fillStyle = '#4a6a80'; g.fillRect(rx, 14, 106, 4); g.fillRect(rx, 88, 106, 4); g.fillRect(rx, 14, 3, 78); g.fillRect(rx+103, 14, 3, 78);
+          g.fillStyle = '#3a5568'; g.fillRect(rx+4, 44, 4, 14);
+        }
+        if(e > 0.2){
+          for(var m2=0;m2<24;m2++){
+            var mx = (m2*37 + Math.floor(t*30)) % 220 + 10;
+            var my = 20 + (m2*23 + Math.floor(t*40)) % 76;
+            g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(mx, my, 2, 2);
+          }
+        }
+        if(t >= 0.78 && !granted){ granted = true; reveal(); }
+        if(t < 1.05) rafId = requestAnimationFrame(paint);
+      }
+      mOnClose(function(){ if(rafId) cancelAnimationFrame(rafId); });
+      rafId = requestAnimationFrame(paint);
+    });
+  }
+
+  /* ---------------- 문방구 100원 종이 뽑기판 ---------------- */
+  function openPaperDraw(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','📮 문방구 100원 종이 뽑기판! 5×4 종이 중 마음에 드는 하나를 골라 뽑아 보자.'));
+      var grid = el('div','drawgrid');
+      var res = el('p','minires','아직 아무것도 뽑지 않았다. 종이를 하나 눌러 봐!');
+      var picked = false;
+      var labels = {1:'🏆 1등!', 2:'🎉 2등!', 3:'✨ 3등!', 4:'🍬 4등', 5:'꽝...'};
+      function rankRoll(){
+        var r = Math.random();
+        if(r < 0.05) return 1;
+        if(r < 0.14) return 2;
+        if(r < 0.32) return 3;
+        if(r < 0.6) return 4;
+        return 5;
+      }
+      var againBtn = btn('한 번 더 뽑기 (100원)', null, function(){ closeAll(); openPaperDraw(f); });
+      function pickCell(cellEl){
+        if(picked) return;
+        picked = true;
+        var rank = rankRoll();
+        META.drawCount = (META.drawCount || 0) + 1; saveMeta();
+        cellEl.classList.add('picked','r'+rank);
+        cellEl.textContent = labels[rank];
+        var cells2 = grid.querySelectorAll('button');
+        for(var i=0;i<cells2.length;i++) cells2[i].disabled = true;
+        var msg = '';
+        if(rank === 1){
+          var missW = [];
+          for(var i2=0;i2<WARM_IDS.length;i2++) if(!COLLECTED.has(WARM_IDS[i2])) missW.push(WARM_IDS[i2]);
+          var id = missW.length ? missW[Math.floor(Math.random()*missW.length)] : WARM_IDS[Math.floor(Math.random()*WARM_IDS.length)];
+          var it = ITEMS[id-1];
+          msg = '🏆 1등! 문방구 주인 아저씨가 “이런 게 나왔네!” 하며 ' + josa(it.name,'을/를') + ' 건넸다! 🧡 ' + it.name + ' 획득!';
+          grant(it, true);
+          beep(880,0.1,'square'); setTimeout(function(){ beep(1180,0.14,'square'); }, 100);
+        } else if(rank === 2){
+          var it2 = rollItem(); msg = '🎉 2등! ' + josa(it2.name,'을/를') + ' 받았다!'; grant(it2, true);
+        } else if(rank === 3){
+          var it3 = rollItem(); msg = '✨ 3등! ' + josa(it3.name,'을/를') + ' 받았다!'; grant(it3, true);
+        } else if(rank === 4){
+          msg = '🍬 4등! 알사탕 하나를 받았다. 입에 넣으니 달콤하다.';
+        } else {
+          msg = '꽝... 종이를 반으로 접어 주머니에 넣었다. 다음 번엔 될 거야!';
+        }
+        res.textContent = msg;
+        if((META.drawCount || 0) >= 5) grantTitle('문방구 VIP');
+        againBtn.hidden = false;
+      }
+      for(var i=0;i<20;i++){
+        var c = btn('?', 'drawcell');
+        (function(c2){ c2.addEventListener('click', function(){ pickCell(c2); }); })(c);
+        grid.appendChild(c);
+      }
+      w.appendChild(grid); w.appendChild(res);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      againBtn.hidden = true;
+      acts.appendChild(againBtn);
+      acts.appendChild(btn('그냥 기계를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🎫 종이 뽑기판 (100원)', w);
+    });
+  }
+
+  /* ---------------- 100원 짱깸뽀 (가위바위보) ---------------- */
+  function openJjan(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','✊ 문방구 앞 미니 오락기! 100원 짱깸뽀 — 가위·바위·보를 내고 이기면 보너스다!'));
+      var hands = el('div','jjanhands');
+      var me = el('div','jjanhand','❔');
+      var vs = el('div', null, 'VS'); vs.style.color = 'var(--gold)';
+      var op = el('div','jjanhand','❔');
+      hands.appendChild(me); hands.appendChild(vs); hands.appendChild(op);
+      w.appendChild(hands);
+      var res = el('p','minires','가위·바위·보 중 하나를 골라!'); res.style.textAlign = 'center';
+      w.appendChild(res);
+      var score = el('div','jjanscore','통산 ' + (META.rpsWins||0) + '승');
+      w.appendChild(score);
+      var btns = el('div','jjanbtns');
+      var EMO = {g:'✌️', r:'✊', s:'🖐️'};
+      var NAME = {g:'가위', r:'바위', s:'보'};
+      var lock = false;
+      function play(k){
+        if(lock) return; lock = true;
+        var all = ['g','r','s'];
+        var ok = all[Math.floor(Math.random()*3)];
+        me.textContent = EMO[k]; op.textContent = EMO[ok];
+        me.classList.remove('win'); op.classList.remove('win');
+        var win = (k==='g'&&ok==='s')||(k==='r'&&ok==='g')||(k==='s'&&ok==='r');
+        var tie = (k===ok);
+        if(tie){
+          res.textContent = '🤝 비겼다! ' + NAME[k] + ' vs ' + NAME[ok] + ' — 한 번 더!';
+        } else if(win){
+          me.classList.add('win');
+          META.rpsWins = (META.rpsWins||0) + 1;
+          META.drawCount = (META.drawCount||0) + 1;
+          saveMeta();
+          var it = rollItem();
+          res.textContent = '🎉 이겼다! ' + NAME[k] + ' vs ' + NAME[ok] + ' — 보너스로 ' + josa(it.name,'을/를') + ' 받았다!';
+          grant(it, true);
+          beep(720,0.08,'square'); setTimeout(function(){ beep(960,0.1,'square'); }, 90);
+          if((META.rpsWins||0) >= 3) grantTitle('딱지왕');
+        } else {
+          op.classList.add('win');
+          res.textContent = '😤 졌다... ' + NAME[k] + ' vs ' + NAME[ok] + ' — 다시 도전!';
+          beep(160,0.1,'triangle');
+        }
+        score.textContent = '통산 ' + (META.rpsWins||0) + '승';
+        setTimeout(function(){ lock = false; }, 260);
+      }
+      ['g','r','s'].forEach(function(k){
+        btns.appendChild(btn(EMO[k] + ' ' + NAME[k], null, function(){ play(k); }));
+      });
+      w.appendChild(btns);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('그냥 기계를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🕹️ 100원 짱깸뽀', w);
+    });
+  }
+
+  /* ---------------- 공중전화 부스 · 삐삐 암호 해독기 ---------------- */
+  function openPayphoneMenu(f){
+    openView(function(){
+      var w = el('div','choicebox');
+      w.appendChild(el('p','minilead','☎️ 동네 골목의 공중전화 부스. 수화기를 들까, 아니면 삐삐에 찍힌 숫자를 풀어 볼까?'));
+      w.appendChild(choiceBtn('📞 수화기 들기 (1541 콜렉트콜)', '공중전화 대사와 함께 아이템을 하나 줍는다 (3번까지)', function(){ closeAll(); normalFurnSearch(f); }));
+      w.appendChild(choiceBtn('📟 삐삐 암호 해독기', '90년대 삐삐 숫자 암호를 맞혀 보자' + (META.pager.length ? ' (' + META.pager.length + '/5)' : ''), function(){ openPagerView(); }));
+      w.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      showModal('☎️ 공중전화 부스', w);
+    });
+  }
+  var PAGER_CODES = [
+    {c:'486', m:'사랑해'},
+    {c:'8282', m:'빨리빨리'},
+    {c:'1004', m:'천사'},
+    {c:'0909', m:'삐삐 치고 영~'},
+    {c:'7942', m:'친구 사이'}
+  ];
+  function openPagerView(){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','📟 삐삐 화면에 찍힌 숫자를 풀어 보자. 숫자 패드로 입력하고 [확인]!'));
+      var list = el('div','pagerlist');
+      function renderList(){
+        list.replaceChildren();
+        PAGER_CODES.forEach(function(pc){
+          var solved = META.pager.indexOf(pc.c) >= 0;
+          var row = el('div','pagerrow' + (solved ? ' solved' : ''));
+          row.appendChild(el('span','num', pc.c));
+          row.appendChild(el('span', null, '='));
+          row.appendChild(el('span','mean', solved ? pc.m : '? ? ?'));
+          list.appendChild(row);
+        });
+      }
+      renderList();
+      w.appendChild(list);
+      var disp = el('div','pagerdisp','---');
+      w.appendChild(disp);
+      var res = el('p','minires','삐삐 숫자를 입력해 봐.');
+      w.appendChild(res);
+      var buf = '';
+      var pad = el('div','pagerpad');
+      function upd(){ disp.textContent = buf || '---'; }
+      function submit(){
+        if(!buf) return;
+        var found = null;
+        for(var i=0;i<PAGER_CODES.length;i++) if(PAGER_CODES[i].c === buf) found = PAGER_CODES[i];
+        if(!found){ res.textContent = '📟 삐— 삐— 알 수 없는 숫자다. 다시 입력해 보자.'; beep(180,0.08,'triangle'); buf=''; upd(); return; }
+        if(META.pager.indexOf(found.c) >= 0){ res.textContent = '이미 해독한 암호다: ' + found.c + ' = ' + found.m; buf=''; upd(); return; }
+        META.pager.push(found.c); saveMeta();
+        var it = rollItem(); grant(it, true);
+        res.textContent = '📟 ' + found.c + ' = ' + found.m + '! 삐삐가 울렸다. 보너스로 ' + josa(it.name,'을/를') + ' 얻었다!';
+        beep(760,0.08,'square'); setTimeout(function(){ beep(980,0.1,'square'); }, 90);
+        buf=''; upd(); renderList();
+        if(META.pager.length >= PAGER_CODES.length){
+          grantTitle('1541 단골');
+          res.textContent += '\n☎️ 5개 암호를 모두 해독했다! 칭호 [1541 단골] 획득!';
+        }
+      }
+      ['1','2','3','4','5','6','7','8','9','0','←','확인'].forEach(function(k){
+        pad.appendChild(btn(k, null, function(){
+          if(k === '←'){ buf = buf.slice(0, -1); upd(); return; }
+          if(k === '확인'){ submit(); return; }
+          if(buf.length < 5){ buf += k; upd(); beep(620,0.03,'square'); }
+        }));
+      });
+      w.appendChild(pad);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('📟 삐삐 암호 해독기', w);
+    });
+  }
+
+  /* ---------------- 엄마 몰래 TV 보기 ---------------- */
+  function openTvSneak(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','📺 거실 낡은 TV. 지금은 만화영화 하는 시간인데... 엄마가 곧 돌아온다.'));
+      var stage = el('div','tvstage');
+      var scr = el('div','tvscreen');
+      var cv = document.createElement('canvas'); cv.width = 64; cv.height = 52; cv.className = 'px';
+      var g = cv.getContext('2d');
+      function drawTv(on){
+        g.fillStyle = '#120a1e'; g.fillRect(0, 0, 64, 52);
+        if(!on) return;
+        g.fillStyle = '#4a7fd0'; g.fillRect(4, 4, 56, 44);
+        g.fillStyle = '#7fc0ff'; g.fillRect(4, 4, 56, 14);
+        g.fillStyle = '#ffe07a'; g.fillRect(46, 8, 8, 8);
+        g.fillStyle = '#5fd06a'; g.fillRect(4, 36, 56, 12);
+        g.fillStyle = '#ff9a2a'; g.fillRect(18, 20, 12, 16);
+        g.fillStyle = '#ffd6a8'; g.fillRect(20, 16, 8, 8);
+        g.fillStyle = '#e8404a'; g.fillRect(36, 26, 10, 10);
+        g.fillStyle = '#ffffff'; g.fillRect(22, 19, 2, 2); g.fillRect(26, 19, 2, 2);
+        g.fillStyle = '#2a1a10'; g.fillRect(23, 21, 2, 1);
+      }
+      drawTv(false);
+      scr.appendChild(cv);
+      stage.appendChild(scr);
+      var alertEl = el('p','tvalert','');
+      stage.appendChild(alertEl);
+      var btnTv = btn('📺 TV 켜기!', 'tvbtn', function(){ handleBtn(); });
+      stage.appendChild(btnTv);
+      w.appendChild(stage);
+      var res = el('p','minires','TV를 켜 두고 엄마가 돌아오는지 귀를 세워 보자. 발소리가 들리면 얼른 꺼야 한다!');
+      w.appendChild(res);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('그냥 TV를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('📺 엄마 몰래 TV 보기', w);
+
+      var phase = 'idle';
+      function turnOn(){
+        if(phase === 'warn' || phase === 'danger') return;
+        phase = 'warn'; drawTv(true);
+        btnTv.hidden = true;
+        alertEl.textContent = '📺 만화영화가 나온다... 조마조마';
+        res.textContent = 'TV 소리를 조금 줄여서 본다. 엄마가 들어오는지 귀를 세워야 해!';
+        var delay = 1400 + Math.random()*2200;
+        mAfter(function(){ danger(); }, delay);
+      }
+      function danger(){
+        if(phase !== 'warn') return;
+        phase = 'danger';
+        alertEl.textContent = '👂 현관문 소리! 발소리가 들린다! 얼른 끄기!';
+        btnTv.hidden = false; btnTv.textContent = '⏻ 얼른 끄기!'; btnTv.classList.add('hot');
+        mAfter(function(){
+          if(phase !== 'danger') return;
+          phase = 'caught';
+          drawTv(true);
+          alertEl.textContent = '😱 끄기 전에 들켰다!';
+          btnTv.classList.remove('hot'); btnTv.textContent = '📺 다시 도전!';
+          res.textContent = '엄마: “또 TV 봤지! 숙제부터 해!” ... 아쉽다. 다음엔 더 빨리 꺼야겠다.';
+          beep(140, 0.18, 'sawtooth');
+        }, 1000);
+      }
+      function handleBtn(){
+        if(phase === 'danger'){
+          phase = 'success';
+          drawTv(false);
+          alertEl.textContent = '✅ 껐다! 엄마가 방으로 들어왔다.';
+          btnTv.classList.remove('hot'); btnTv.textContent = '📺 다시 TV 켜기'; btnTv.hidden = false;
+          var it = rollItem();
+          grant(it, true);
+          res.textContent = 'TV를 꺼 놓고 만화책을 펴고 있는 척했다. 엄마: “숙제는 했니?” 휴— 성공!\n보너스로 ' + josa(it.name,'을/를') + ' 얻었다!';
+          beep(760, 0.08, 'square');
+          return;
+        }
+        turnOn();
+      }
+    });
+  }
+
+  /* ---------------- 한컴 타자연습 (산성비) ---------------- */
+  var RAIN_WORDS = ['아폴로','삐삐','딱지','싸이월드','버디버디','문방구','공중전화','달고나','쫀드기','오락실','수련회','급식','타자연습','도토리','일촌','PC통신','나우누리','천리안','하이텔','워크맨','다마고치','포켓몬','슬램덩크','용돈','뽑기','군고구마','컵떡볶이','새우깡','치토스','꿀꽈배기'];
+  function openTypingGame(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','⌨️ 한컴 타자연습 — 산성비! 20초 동안 떨어지는 단어를 입력해서 받아내자.'));
+      var bar = el('div','typebar');
+      var scL = el('span'); scL.innerHTML = '점수 <b>0</b>';
+      var tmL = el('span'); tmL.innerHTML = '남은 시간 <b>20.0</b>초';
+      var bestL = el('span', null, '최고 ' + (META.typingBest||0) + '점');
+      bar.appendChild(scL); bar.appendChild(tmL); bar.appendChild(bestL);
+      w.appendChild(bar);
+      var field = el('div','rainfield'); w.appendChild(field);
+      var inp = el('input','typeinput'); inp.type = 'text'; inp.placeholder = '떨어지는 단어를 입력하고 Enter!'; inp.autocomplete = 'off';
+      inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false');
+      w.appendChild(inp);
+      var res = el('p','minires','아래 칸을 누르면 시작된다! 떨어지는 단어를 입력하자.');
+      w.appendChild(res);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('그냥 컴퓨터를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('⌨️ 한컴 타자연습 — 산성비', w);
+
+      var words = [], score = 0, tLeft = 20.0, runningG = false, ended = false, spawned = 0, nextSpawn = 0, last = 0;
+      var tickId = 0, rafId = 0;
+      function spawn(){
+        var text = RAIN_WORDS[Math.floor(Math.random()*RAIN_WORDS.length)];
+        var div = el('span','rawword', text);
+        div.style.left = (12 + Math.random()*76) + '%';
+        div.style.top = '0px';
+        field.appendChild(div);
+        words.push({el: div, y: 0, v: 16 + Math.random()*10 + spawned*0.5, text: text});
+        spawned++;
+      }
+      function updateBar(){
+        scL.innerHTML = '점수 <b>' + score + '</b>';
+        tmL.innerHTML = '남은 시간 <b>' + tLeft.toFixed(1) + '</b>초';
+      }
+      function endGame(){
+        if(ended) return;
+        ended = true; runningG = false;
+        if(tickId){ clearInterval(tickId); tickId = 0; }
+        if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+        inp.disabled = true;
+        for(var i=0;i<words.length;i++) words[i].el.remove();
+        words = [];
+        if(score > (META.typingBest||0)){ META.typingBest = score; saveMeta(); }
+        var msg = '⌨️ 20초 종료! 받아낸 단어: ' + score + '개. ';
+        if(score >= 15) grantTitle('타자왕'), msg += '타자 실력이 대단하다! ';
+        if(score >= 3){
+          var nItems = score >= 15 ? 2 : 1;
+          for(var k=0;k<nItems;k++){
+            var it = rollItem(); grant(it, true);
+            msg += (k === 0 ? '보상: ' : ', ') + josa(it.name,'을/를');
+          }
+          msg += ' 획득!';
+        } else {
+          msg += '다음엔 더 많이 받아낼 수 있을 거야!';
+        }
+        res.textContent = msg;
+        bestL.textContent = '최고 ' + (META.typingBest||0) + '점';
+        beep(760, 0.1, 'square');
+      }
+      function step(ts){
+        if(ended || !runningG) return;
+        if(!last) last = ts;
+        var dt = Math.min(0.1, (ts - last)/1000); last = ts;
+        tLeft -= dt;
+        if(tLeft <= 0){ tLeft = 0; updateBar(); endGame(); return; }
+        nextSpawn -= dt;
+        if(nextSpawn <= 0){ spawn(); nextSpawn = Math.max(0.55, 1.15 - spawned*0.02); }
+        for(var i=words.length-1;i>=0;i--){
+          var wd = words[i];
+          wd.y += wd.v * dt;
+          if(wd.y >= 190){ wd.el.remove(); words.splice(i, 1); continue; }
+          wd.el.style.top = wd.y.toFixed(1) + 'px';
+          var hot = false;
+          for(var j=0;j<words.length;j++){ if(words[j] !== wd && wd.y > words[j].y) hot = true; }
+          if(hot) wd.el.classList.add('hot'); else wd.el.classList.remove('hot');
+        }
+        updateBar();
+        rafId = requestAnimationFrame(step);
+      }
+      function checkWord(){
+        var v = inp.value.trim().toUpperCase();
+        if(!v) return;
+        for(var i=0;i<words.length;i++){
+          if(words[i].text.toUpperCase() === v){
+            score++; inp.value = '';
+            words[i].el.remove(); words.splice(i, 1);
+            beep(720 + Math.min(score,10)*20, 0.05, 'square');
+            updateBar();
+            return;
+          }
+        }
+      }
+      inp.addEventListener('input', function(){ if(ended || !runningG) return; checkWord(); });
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(!runningG) startGame(); else checkWord(); } });
+      inp.addEventListener('focus', function(){ if(!runningG && !ended) startGame(); });
+      function startGame(){
+        if(runningG || ended) return;
+        runningG = true; last = 0; nextSpawn = 0.1;
+        res.textContent = '떨어지는 단어를 입력하자! 초를 세고 있어!';
+        tickId = mEvery(function(){ if(tLeft <= 0) endGame(); }, 100);
+        rafId = requestAnimationFrame(step);
+      }
+      mOnClose(function(){ if(tickId) clearInterval(tickId); if(rafId) cancelAnimationFrame(rafId); ended = true; });
+    });
+  }
+
+  /* ---------------- 90년대 도트 포스터 3×3 슬라이딩 퍼즐 ---------------- */
+  var POSTER_DEFS = [
+    {id:'dino', title:'공룡 섬 1993'},
+    {id:'space', title:'우주 전사'},
+    {id:'magic', title:'마법소녀'}
+  ];
+  function drawPosterArt(g, type, s){
+    function R3(x, y, w, h, c){ g.fillStyle = c; g.fillRect(x*s, y*s, w*s, h*s); }
+    R3(0, 0, 24, 24, '#141018');
+    if(type === 'dino'){
+      R3(0, 0, 24, 7, '#e8643a'); R3(0, 7, 24, 5, '#f08a45'); R3(0, 12, 24, 4, '#f8b866');
+      R3(15, 3, 6, 5, '#ffe08a'); R3(16, 4, 4, 3, '#fff3c0');
+      R3(0, 16, 24, 8, '#1f5f8a'); R3(0, 17, 24, 1, '#4aa0c8');
+      R3(4, 14, 10, 2, '#4fae5a'); R3(5, 13, 8, 1, '#5fc06a');
+      R3(11, 9, 3, 5, '#3f8a45'); R3(12, 7, 4, 3, '#4fae5a'); R3(15, 8, 1, 1, '#ffffff'); R3(14, 9, 2, 1, '#2a4a22');
+      R3(7, 11, 5, 4, '#3f8a45'); R3(7, 14, 1, 2, '#3f8a45'); R3(11, 14, 1, 2, '#3f8a45');
+      R3(17, 8, 2, 2, '#c8402a'); R3(18, 7, 3, 1, '#c8402a');
+      R3(2, 2, 4, 1, '#ffd23e'); R3(3, 2, 2, 1, '#fff3a0');
+      R3(0, 15, 24, 1, '#f4e0b0');
+      R3(2, 20, 20, 3, '#2a1c10'); R3(3, 21, 18, 1, '#ffd23e');
+      R3(4, 20, 2, 2, '#ff4a4a'); R3(18, 20, 2, 2, '#ff4a4a');
+    } else if(type === 'space'){
+      R3(0, 0, 24, 24, '#10163a');
+      var stars = [[2,2],[7,4],[18,3],[21,8],[4,9],[14,2],[9,11],[2,16],[21,15],[12,20],[19,21],[5,21]];
+      for(var i=0;i<stars.length;i++) R3(stars[i][0], stars[i][1], 1, 1, i%3===0 ? '#ffd23e' : '#ffffff');
+      R3(2, 12, 8, 6, '#3f8fd0'); R3(3, 11, 6, 8, '#4aa8ff'); R3(4, 13, 2, 2, '#9fd8ff');
+      R3(11, 5, 4, 13, '#e8ecf4'); R3(12, 2, 2, 4, '#e04a3a'); R3(12, 8, 2, 2, '#3f8fd0');
+      R3(9, 15, 2, 3, '#e04a3a'); R3(15, 15, 2, 3, '#e04a3a'); R3(12, 18, 2, 3, '#ffd23e'); R3(11, 21, 4, 2, '#ff8a2a');
+      R3(0, 0, 24, 2, '#2a3a8a'); R3(0, 22, 24, 2, '#2a3a8a');
+    } else {
+      R3(0, 0, 24, 24, '#a83a86'); R3(0, 0, 24, 6, '#ff8fc0'); R3(0, 6, 24, 4, '#e060a8');
+      R3(16, 3, 5, 5, '#ffe08a'); R3(18, 2, 3, 7, '#ffe08a'); R3(17, 3, 2, 2, '#fff6c2');
+      R3(0, 18, 24, 6, '#5a2466'); R3(0, 17, 24, 1, '#ffd23e');
+      R3(8, 8, 6, 5, '#ffe0c8'); R3(7, 7, 8, 2, '#ff8fc0'); R3(7, 9, 2, 3, '#ff8fc0'); R3(13, 9, 2, 3, '#ff8fc0');
+      R3(9, 10, 2, 1, '#3a1a2a'); R3(11, 10, 2, 1, '#3a1a2a');
+      R3(7, 13, 8, 5, '#ff9ac8'); R3(8, 14, 6, 4, '#ffc0dc'); R3(10, 14, 2, 2, '#ffd23e');
+      R3(5, 14, 2, 4, '#ffffff'); R3(15, 14, 2, 4, '#ffffff');
+      R3(19, 12, 1, 7, '#ffe08a'); R3(18, 10, 3, 3, '#ffd23e'); R3(19, 11, 1, 1, '#ffffff');
+      R3(2, 4, 2, 2, '#ffffff'); R3(4, 2, 1, 1, '#ffd23e'); R3(21, 8, 1, 1, '#ffffff'); R3(3, 13, 1, 1, '#ffd23e');
+    }
+  }
+  function openPosterPuzzle(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','🧩 90년대 도트 포스터 퍼즐! 빈 칸 옆의 조각을 눌러 자리를 옮겨 완성해 보자. 완성하면 앨범에 저장된다.'));
+      var state = {pi: 0, order: [0,1,2,3,4,5,6,7,8], solved: false, moved: false};
+      var tabs = el('div','puzzletabs');
+      var holder = el('div');
+      var res = el('p','minires','포스터를 고르고, 빈 칸과 맞닿은 조각을 눌러 옮겨 보자.');
+      w.appendChild(tabs); w.appendChild(holder); w.appendChild(res);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('그냥 포스터를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🧩 90년대 도트 포스터 퍼즐', w);
+
+      function makeTileCanvas(type, tileIdx){
+        var full = document.createElement('canvas'); full.width = 216; full.height = 216;
+        var fg = full.getContext('2d'); fg.imageSmoothingEnabled = false;
+        drawPosterArt(fg, type, 9);
+        var c = document.createElement('canvas'); c.width = 72; c.height = 72;
+        var cg = c.getContext('2d'); cg.imageSmoothingEnabled = false;
+        var tx = (tileIdx % 3) * 72, ty = Math.floor(tileIdx / 3) * 72;
+        cg.drawImage(full, tx, ty, 72, 72, 0, 0, 72, 72);
+        return c;
+      }
+      function isSolved(){ for(var i=0;i<9;i++) if(state.order[i] !== i) return false; return true; }
+      function shuffle(){
+        var ord = [0,1,2,3,4,5,6,7,8];
+        var blank = 8;
+        for(var i=0;i<80;i++){
+          var bx = blank % 3, by = Math.floor(blank / 3);
+          var opts = [];
+          if(bx > 0) opts.push(blank - 1);
+          if(bx < 2) opts.push(blank + 1);
+          if(by > 0) opts.push(blank - 3);
+          if(by < 2) opts.push(blank + 3);
+          var pk = opts[Math.floor(Math.random()*opts.length)];
+          ord[blank] = ord[pk]; ord[pk] = 8; blank = pk;
+        }
+        state.order = ord; state.solved = false; state.moved = false;
+        if(isSolved()) return shuffle();
+      }
+      function render(){
+        tabs.replaceChildren();
+        POSTER_DEFS.forEach(function(pd, idx){
+          var done = META.posters.indexOf(pd.id) >= 0;
+          tabs.appendChild(btn(pd.title + (done ? ' ✔' : ''), idx === state.pi ? 'on' : null, function(){
+            state.pi = idx; shuffle(); render();
+          }));
+        });
+        holder.replaceChildren();
+        var pd = POSTER_DEFS[state.pi];
+        if(state.solved){
+          res.textContent = '🎉 완성! 「' + pd.title + '」 — 앨범에 저장됐어요!';
+          var done = el('div','puzzledone');
+          var fc = document.createElement('canvas'); fc.width = 216; fc.height = 216;
+          var fg = fc.getContext('2d'); fg.imageSmoothingEnabled = false; drawPosterArt(fg, pd.id, 9);
+          done.appendChild(fc);
+          done.appendChild(el('div','minilead','완성한 포스터는 📖 레트로 앨범 아래쪽에 전시된다.'));
+          holder.appendChild(done);
+          return;
+        }
+        var grid = el('div','puzzlegrid');
+        for(var pos=0; pos<9; pos++){
+          var v = state.order[pos];
+          var b = el('button', v === 8 ? 'blank' : null);
+          b.type = 'button'; b.setAttribute('data-v', String(v)); b.setAttribute('data-pos', String(pos));
+          if(v !== 8) b.appendChild(makeTileCanvas(pd.id, v));
+          (function(p2){ b.addEventListener('click', function(){ tapTile(p2); }); })(pos);
+          grid.appendChild(b);
+        }
+        holder.appendChild(grid);
+      }
+      function tapTile(pos){
+        if(state.solved) return;
+        var blankPos = state.order.indexOf(8);
+        var bx = blankPos % 3, by = Math.floor(blankPos / 3);
+        var px = pos % 3, py = Math.floor(pos / 3);
+        if(Math.abs(bx - px) + Math.abs(by - py) !== 1) return;
+        state.order[blankPos] = state.order[pos];
+        state.order[pos] = 8;
+        state.moved = true;
+        beep(520, 0.03, 'square');
+        if(isSolved()){
+          state.solved = true;
+          var pd = POSTER_DEFS[state.pi];
+          if(META.posters.indexOf(pd.id) < 0){ META.posters.push(pd.id); saveMeta(); }
+          var it = rollItem(); grant(it, true);
+          res.textContent = '🎉 포스터 완성! 「' + pd.title + '」 앨범에 저장! 보너스로 ' + josa(it.name,'을/를') + ' 얻었다!';
+          beep(880,0.1,'square'); setTimeout(function(){ beep(1180,0.14,'square'); }, 100);
+          render();
+          return;
+        }
+        render();
+      }
+      shuffle();
+      render();
+    });
+  }
+
+  /* ---------------- 서커스 불꽃 링 점프 ---------------- */
+  var CIRCUS_DBG = null;
+  function openCircusGame(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','🎪 서커스 불꽃 링 점프! 화면을 누르거나 스페이스로 점프해 불꽃 링과 불항아리를 넘어라. (200점부터 2단계: 가시 함정의 궁전)'));
+      var st = el('div','circstage');
+      var cv = document.createElement('canvas'); cv.width = 240; cv.height = 140; cv.className = 'px';
+      st.appendChild(cv); w.appendChild(st);
+      var bar = el('div','circbar');
+      var scL = el('span'); scL.innerHTML = '점수 <b>0</b>';
+      var bestL = el('span', null, '최고 ' + (META.circusBest||0) + '점');
+      var lvlL = el('span', null, '1단계 · 불꽃 서커스');
+      bar.appendChild(scL); bar.appendChild(lvlL); bar.appendChild(bestL);
+      w.appendChild(bar);
+      var res = el('p','minires','탭하거나 스페이스 바를 눌러 시작!');
+      w.appendChild(res);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('그냥 오락기를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🎪 불꽃 링 점프', w);
+
+      var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+      var GROUND = 118, PX = 42;
+      var game = {state:'ready', py:GROUND, vy:0, onGround:true, speed:1.9, dist:0, score:0, bonus:0, obstacles:[], spawnT:0.8, t:0};
+      var rafId = 0, lastTs = 0;
+      function reset(){
+        game.py = GROUND; game.vy = 0; game.onGround = true; game.speed = 1.9;
+        game.dist = 0; game.score = 0; game.bonus = 0; game.obstacles = []; game.spawnT = 0.8; game.t = 0; game.state = 'run';
+      }
+      function start(){
+        reset(); res.textContent = '점프! 점프!'; lastTs = 0;
+        if(rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+      function jump(){
+        if(game.state === 'ready' || game.state === 'over'){ start(); return; }
+        if(game.state !== 'run') return;
+        if(game.onGround){ game.vy = -5.6; game.onGround = false; beep(520, 0.06, 'square'); }
+      }
+      cv.addEventListener('pointerdown', function(e){ e.preventDefault(); jump(); });
+      function keyH(e){
+        if(e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W'){ e.preventDefault(); jump(); }
+      }
+      window.addEventListener('keydown', keyH);
+      mOnClose(function(){ window.removeEventListener('keydown', keyH); if(rafId) cancelAnimationFrame(rafId); CIRCUS_DBG = null; });
+      CIRCUS_DBG = {game: game, jump: jump, start: start};
+
+      function spawnObstacle(){
+        var lvl2 = game.score >= 200;
+        var r = Math.random();
+        var type;
+        if(lvl2 && r < 0.38) type = 'spike';
+        else if(r < 0.52) type = 'ring';
+        else type = 'pot';
+        game.obstacles.push({x: 250, type: type, passed: false});
+      }
+      function loop(ts){
+        if(game.state !== 'run') return;
+        if(!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs)/1000); lastTs = ts;
+        game.t += dt;
+        game.speed = Math.min(4.2, 1.9 + game.score/300);
+        game.dist += game.speed * 60 * dt;
+        game.score = Math.floor(game.dist / 6) + (game.bonus || 0);
+        if(!game.onGround){
+          game.vy += 17 * dt;
+          game.py += game.vy * 60 * dt;
+          if(game.py >= GROUND){ game.py = GROUND; game.vy = 0; game.onGround = true; }
+        }
+        game.spawnT -= dt;
+        if(game.spawnT <= 0){ spawnObstacle(); game.spawnT = Math.max(0.72, 1.35 - game.score/900); }
+        var pL = PX - 5, pR = PX + 5, pT = game.py - 15, pB = game.py;
+        for(var i=game.obstacles.length-1;i>=0;i--){
+          var ob = game.obstacles[i];
+          ob.x -= game.speed * 60 * dt;
+          if(ob.x < -20){ game.obstacles.splice(i, 1); continue; }
+          var box;
+          if(ob.type === 'ring') box = {x: ob.x, y: GROUND-34, w: 13, h: 24};
+          else if(ob.type === 'pot') box = {x: ob.x, y: GROUND-14, w: 15, h: 14};
+          else box = {x: ob.x, y: GROUND-9, w: 16, h: 9};
+          if(pR > box.x + 1 && pL < box.x + box.w - 1 && pB > box.y + 2 && pT < box.y + box.h - 1){
+            game.state = 'over'; break;
+          }
+          if(!ob.passed && ob.x + 16 < pL){
+            ob.passed = true; game.bonus = (game.bonus || 0) + 15;
+            beep(660, 0.04, 'square');
+          }
+        }
+        if(game.state === 'over'){ endGame(); return; }
+        drawGame();
+        scL.innerHTML = '점수 <b>' + game.score + '</b>';
+        lvlL.textContent = game.score >= 200 ? '2단계 · 가시 함정의 궁전' : '1단계 · 불꽃 서커스';
+        rafId = requestAnimationFrame(loop);
+      }
+      function endGame(){
+        var sc = game.score;
+        if(sc > (META.circusBest||0)){ META.circusBest = sc; saveMeta(); }
+        var msg = '🎪 게임 끝! 점수 ' + sc + '점. ';
+        if(sc >= 500){ grantTitle('서커스 챔피언'); msg += '서커스 챔피언! '; }
+        if(sc >= 100){
+          var it = rollItem(); grant(it, true);
+          msg += '보너스로 ' + josa(it.name,'을/를') + ' 얻었다!';
+        } else {
+          msg += '100점을 넘으면 보너스가 있어! 다시 도전!';
+        }
+        res.textContent = msg;
+        bestL.textContent = '최고 ' + (META.circusBest||0) + '점';
+        drawGame();
+      }
+      function drawGame(){
+        var lvl2 = game.score >= 200;
+        g.fillStyle = lvl2 ? '#2a1444' : '#3a7fc0'; g.fillRect(0, 0, 240, GROUND);
+        g.fillStyle = lvl2 ? '#3a1f60' : '#5aa0e0'; g.fillRect(0, 0, 240, 34);
+        if(lvl2){
+          for(var i=0;i<6;i++){
+            g.fillStyle = '#c99422'; g.fillRect(i*44+4, 22, 30, 20);
+            g.fillStyle = '#3a1f60'; g.fillRect(i*44+10, 28, 18, 18);
+          }
+          g.fillStyle = '#ffd05e'; g.fillRect(0, 18, 240, 3);
+        } else {
+          for(var t2=0;t2<15;t2++){ g.fillStyle = t2%2 ? '#e8404a' : '#ffffff'; g.fillRect(t2*16, 0, 16, 18); }
+          g.fillStyle = '#ffd05e'; g.fillRect(0, 18, 240, 4);
+          for(var c2=0;c2<30;c2++){ g.fillStyle = ['#ff8fb8','#ffd23e','#7fe0b0','#4fa8ff'][c2%4]; g.fillRect(c2*8+2, 28 + (c2%3)*4, 4, 4); }
+        }
+        g.fillStyle = lvl2 ? '#5a3a1a' : '#b8863e'; g.fillRect(0, GROUND, 240, 140-GROUND);
+        g.fillStyle = lvl2 ? '#ffd05e' : '#e8b866'; g.fillRect(0, GROUND, 240, 2);
+        for(var gx=0; gx<240; gx+=20){
+          g.fillStyle = lvl2 ? '#4a2e14' : '#9a6e30';
+          g.fillRect((gx - (game.dist*1.2)%20 + 20)%240, GROUND+6, 8, 2);
+        }
+        for(var i2=0;i2<game.obstacles.length;i2++){
+          var ob = game.obstacles[i2];
+          if(ob.type === 'ring'){
+            g.fillStyle = '#ffd23e'; g.fillRect(ob.x+3, GROUND-34, 7, 3); g.fillRect(ob.x+3, GROUND-13, 7, 3);
+            g.fillRect(ob.x, GROUND-31, 3, 18); g.fillRect(ob.x+10, GROUND-31, 3, 18);
+            g.fillStyle = '#ff8a2a'; g.fillRect(ob.x+2, GROUND-32, 9, 2); g.fillRect(ob.x+2, GROUND-15, 9, 2);
+            g.fillStyle = '#e0402a';
+            var fl = Math.floor(game.t*8)%2;
+            g.fillRect(ob.x-1, GROUND-36+(fl?2:0), 2, 4); g.fillRect(ob.x+12, GROUND-14-(fl?0:2), 2, 4);
+            g.fillRect(ob.x+2, GROUND-38, 2, 3); g.fillRect(ob.x+9, GROUND-38, 2, 3);
+          } else if(ob.type === 'pot'){
+            g.fillStyle = '#3a2a1a'; g.fillRect(ob.x+1, GROUND-12, 13, 12); g.fillRect(ob.x, GROUND-14, 15, 3);
+            g.fillStyle = '#c98a3a'; g.fillRect(ob.x+2, GROUND-11, 11, 9);
+            g.fillStyle = '#ffd23e'; g.fillRect(ob.x+3, GROUND-16, 3, 3); g.fillRect(ob.x+8, GROUND-17, 3, 4);
+            g.fillStyle = '#ff5a2a'; g.fillRect(ob.x+5, GROUND-19, 4, 3); g.fillRect(ob.x+2, GROUND-18, 2, 2);
+          } else {
+            for(var s3=0;s3<4;s3++){
+              var sx = ob.x + s3*4;
+              g.fillStyle = '#c8ccd4'; g.fillRect(sx+1, GROUND-8, 2, 8); g.fillRect(sx, GROUND-4, 4, 4);
+              g.fillStyle = '#ffffff'; g.fillRect(sx+1, GROUND-8, 1, 2);
+            }
+          }
+        }
+        var py = game.py;
+        g.fillStyle = '#ff9a2a'; g.fillRect(PX-5, py-13, 10, 10);
+        g.fillStyle = '#ffcf7a'; g.fillRect(PX-3, py-18, 7, 6);
+        g.fillStyle = '#2a1410'; g.fillRect(PX-1, py-16, 2, 2); g.fillRect(PX+3, py-16, 1, 1);
+        g.fillStyle = '#d8642a'; g.fillRect(PX-5, py-20, 2, 3); g.fillRect(PX+4, py-20, 2, 3);
+        g.fillStyle = '#fff3c4'; g.fillRect(PX-3, py-13, 6, 2);
+        if(game.onGround){ g.fillStyle = '#7a3a10'; g.fillRect(PX-4, py-3, 3, 3); g.fillRect(PX+2, py-3, 3, 3); }
+        else { g.fillStyle = '#7a3a10'; g.fillRect(PX-5, py-4, 3, 2); g.fillRect(PX+3, py-5, 3, 2); }
+        if(game.state === 'ready'){
+          g.fillStyle = 'rgba(12,8,22,.72)'; g.fillRect(0, 0, 240, 140);
+          g.fillStyle = '#ffd05e'; g.textAlign = 'center';
+          g.font = 'bold 14px "Galmuri11","Malgun Gothic",sans-serif';
+          g.fillText('불꽃 링 점프', 120, 60);
+          g.fillStyle = '#fff3c4'; g.font = 'bold 10px "Galmuri11","Malgun Gothic",sans-serif';
+          g.fillText('탭 / 스페이스 = 점프', 120, 84);
+          g.textAlign = 'left';
+        }
+      }
+      drawGame();
+    });
+  }
+
+  /* ---------------- 조퇴 도전 & 노을 지는 하굣길 ---------------- */
+  function openSkipClass(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','🏃 교탁 앞에 섰다. 선생님이 고개를 든다.\n“왜 그러니?”\n\n“선생님, 저...”'));
+      var res = el('p','minires','어떤 변명을 댈까? (실패하면 다음에 성공 확률이 조금 올라간다)');
+      w.appendChild(res);
+      var box = el('div','choicebox'); box.style.marginTop = '8px';
+      function attempt(base, failLine, successLine){
+        var tries = META.skipTries || 0;
+        var odds = Math.min(0.92, base + Math.min(0.3, tries * 0.12));
+        if(Math.random() < odds){
+          META.skipTries = 0; saveMeta();
+          grantTitle('조퇴 마스터');
+          var it = rollItem();
+          grant(it, true);
+          goSunsetAlley('🏃 조퇴 성공!\n' + successLine + '\n\n선생님이 조퇴증을 써 주셨다. 가방을 싸는 손이 바빠진다.\n— 보너스: ' + josa(it.name,'을/를') + ' 챙겼다!\n\n오후 5시, 노을 지는 하굣길로 뛰어나왔다!');
+          return;
+        }
+        META.skipTries = (META.skipTries || 0) + 1; saveMeta();
+        res.textContent = '❌ ' + failLine + ' (다음 도전 확률 +12%)';
+        beep(180, 0.08, 'triangle');
+      }
+      box.appendChild(choiceBtn('🤢 “배가 너무 아파요...”', '교실에서 누구보다 아픈 척을 한다', function(){
+        attempt(0.62, '선생님: “어디 아프면 양호실부터 가야지. 앉아.”', '선생님이 한숨을 쉬며 “가서 쉬어.” 하신다.');
+      }));
+      box.appendChild(choiceBtn('🤒 “열이 나는 것 같아요...”', '이마에 손을 얹고 시무룩하게', function(){
+        attempt(0.5, '선생님: “체육 시간엔 멀쩡하더니. 참아 봐.”', '보건 선생님이 “좀 쉬고 가렴.” 하신다.');
+      }));
+      box.appendChild(choiceBtn('🏠 “집에 급한 일이 있어요...”', '가장 대담한 변명', function(){
+        attempt(0.38, '선생님: “집에 전화해서 확인해 볼까? 앉아.”', '선생님이 고개를 끄덕이시며 조퇴증을 끊어 주신다.');
+      }));
+      box.appendChild(btn('📚 그냥 교탁 서랍을 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      box.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(box);
+      showModal('🏃 조퇴 도전', w);
+    });
+  }
+  function goSunsetAlley(msg){
+    closeAll();
+    S.room++; S.stats.rooms++;
+    S.rs = {s:[], f:{}}; hintedTiles = {};
+    R = genRoom(S.seed, S.room, {forceThemeName:'동네 골목', forceWeather:'sunset'});
+    var sp = spawnPoint();
+    S.px = sp.x; S.py = sp.y; S.dir = 'up'; S.mv = null;
+    renderRoomStatic(); save(); updateHud();
+    beep(660, 0.09, 'triangle');
+    toast('🏃 조퇴 성공! 노을 지는 하굣길로!', 3000);
+    say(msg, {cls:'room'});
+    if(S.room % 5 === 0) addStamp();
+  }
+
+  /* ---------------- 레트로 앨범 ---------------- */
+  var ALBUM_PAGES = [
+    {need:50, title:'첫 페이지'}, {need:150, title:'두 번째 페이지'}, {need:300, title:'세 번째 페이지'},
+    {need:600, title:'네 번째 페이지'}, {need:1000, title:'다섯 번째 페이지'}, {need:2500, title:'여섯 번째 페이지'},
+    {need:5000, title:'일곱 번째 페이지'}
+  ];
+  function albumSlotIdx(page, slot){ return page*4 + slot; }
+  function albumUnlocked(page){ return COLLECTED.size >= ALBUM_PAGES[page].need; }
+
+  function albumEscape(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function openAlbum(startPage){
+    var albState = { page: startPage || 0 };
+    openView(function(){
+      var w = el('div', 'bookview');
+      showModal('📖 레트로 앨범', w);
+      function rebuild(){ w.replaceChildren(); build(); }
+      function build(){
+        var page = albState.page;
+        var pg = ALBUM_PAGES[page];
+        var unlocked = albumUnlocked(page);
+        var top = el('div', 'albumtop');
+        var gold = COLLECTED.size >= 9999;
+        var cover = el('div', 'albumcover' + (gold ? ' gold' : ''));
+        cover.appendChild(el('h3', null, gold ? '✨ 황금 앨범 표지 — 9,999개 전부 수집!' : '📖 레트로 앨범'));
+        cover.appendChild(el('p', null, gold
+          ? '9,999개의 추억을 모두 모았다. 페이지마다 반짝이는 금빛 표지.'
+          : '수집 ' + fmt(COLLECTED.size) + ' / 9,999' + (META.posters.length ? ' · 완성한 포스터 ' + META.posters.length + '/3' : '') + ' · 50·150·300·600·1,000·2,500·5,000개마다 페이지 확장'));
+        top.appendChild(cover);
+        var tabs = el('div', 'albumtabs');
+        ALBUM_PAGES.forEach(function(pg2, i){
+          var un = albumUnlocked(i);
+          tabs.appendChild(btn(un ? (i+1) + 'p' : '🔒 ' + (i+1), 'albumtab' + (albState.page === i ? ' on' : '') + (un ? '' : ' lock'), function(){
+            albState.page = i; rebuild();
+          }));
+        });
+        top.appendChild(tabs);
+        if(!albumUnlocked(0)){
+          top.appendChild(el('p', 'muted', '목표: 50개 수집 시 첫 페이지(4칸) 해금 · 9,999개 달성 시 황금 앨범 표지!'));
+        }
+        w.appendChild(top);
+
+        if(!unlocked){
+          var lock = el('div', 'albumlock');
+          lock.appendChild(el('div', 'big', '🔒'));
+          lock.appendChild(el('p', null, (page+1) + '페이지는 아직 잠겨 있어요.'));
+          lock.appendChild(el('p', null, '수집 ' + fmt(COLLECTED.size) + ' / ' + fmt(pg.need) + '개 — ' + fmt(Math.max(0, pg.need - COLLECTED.size)) + '개 더 모으면 열려요!'));
+          var bar = el('div', 'bar'); var fill = el('div', 'barfill');
+          fill.style.width = Math.min(100, COLLECTED.size / pg.need * 100) + '%';
+          bar.appendChild(fill); lock.appendChild(bar);
+          w.appendChild(lock);
+        } else {
+          var pgEl = el('div', 'albumpage');
+          var head = el('div', 'albumpage-head');
+          head.appendChild(el('span', null, (page+1) + '페이지 · ' + pg.title));
+          head.appendChild(el('span', null, '목표 ' + fmt(pg.need) + '개 달성 ✓'));
+          pgEl.appendChild(head);
+          var grid = el('div', 'albumgrid');
+          for(var s=0;s<4;s++){
+            var idx = albumSlotIdx(page, s);
+            var id = ALBUM.slots[idx];
+            var it = (id && ITEMS[id-1] && COLLECTED.has(id)) ? ITEMS[id-1] : null;
+            var slotEl = el('div', 'albumslot' + (it ? ' filled' : ''));
+            if(it){
+              slotEl.appendChild(iconCanvas(it, 64));
+              slotEl.appendChild(el('div', 'slotname', '#' + pad4(it.id) + ' ' + it.name));
+              var memo = getMemo(it.id);
+              slotEl.appendChild(el('div', 'slotmemo' + (memo ? '' : ' none'), memo ? '“' + memo + '”' : '메모 없음'));
+              var sb = el('div', 'slotbtns');
+              sb.appendChild(btn('바꾸기', null, (function(s2){ return function(){ openAlbumPicker(albState, page, s2); }; })(s)));
+              sb.appendChild(btn('빼기', null, (function(idx2){ return function(){ ALBUM.slots[idx2] = null; saveAlbum(); rebuild(); }; })(idx)));
+              slotEl.appendChild(sb);
+            } else {
+              slotEl.appendChild(el('div', 'pickplus', '+'));
+              slotEl.appendChild(el('div', 'picktxt', '여기에 추억 꽂기'));
+              slotEl.style.cursor = 'pointer';
+              slotEl.addEventListener('click', (function(s2){ return function(){ openAlbumPicker(albState, page, s2); }; })(s));
+            }
+            grid.appendChild(slotEl);
+          }
+          pgEl.appendChild(grid);
+          w.appendChild(pgEl);
+          var expBtn = btn('🖼️ 이 페이지 추억 카드 PNG 저장', null, function(){ exportAlbumCard(page); });
+          expBtn.style.marginTop = '8px';
+          w.appendChild(expBtn);
+        }
+
+        if(META.posters.length){
+          var plab = el('p', 'muted', '완성한 도트 포스터'); plab.style.margin = '10px 0 2px';
+          w.appendChild(plab);
+          var prow = el('div', 'albumposters');
+          POSTER_DEFS.forEach(function(pd){
+            if(META.posters.indexOf(pd.id) < 0) return;
+            var holder = el('div', 'albumposter');
+            var c = document.createElement('canvas'); c.width = 96; c.height = 96;
+            var cg = c.getContext('2d'); cg.imageSmoothingEnabled = false;
+            drawPosterArt(cg, pd.id, 4);
+            holder.appendChild(c); holder.appendChild(el('span', null, pd.title));
+            prow.appendChild(holder);
+          });
+          w.appendChild(prow);
+        }
+      }
+      build();
+    });
+  }
+
+  function openAlbumPicker(albState, page, slot){
+    var st = {q: '', page: 0};
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p', 'muted', '앨범 ' + (page+1) + '페이지 ' + (slot+1) + '칸에 꽂을 물건을 고르자. (내가 모은 물건만)'));
+      var inp = el('input', 'bookctl search'); inp.type = 'search';
+      inp.placeholder = '이름 또는 번호 검색'; inp.value = st.q; inp.style.width = '100%';
+      w.appendChild(inp);
+      var gridWrap = el('div', 'gridwrap'); var grid = el('div', 'grid');
+      gridWrap.appendChild(grid); w.appendChild(gridWrap);
+      var pager = el('div', 'pager'); w.appendChild(pager);
+      var all = Array.from(COLLECTED.keys()).sort(function(a, b){ return a - b; });
+      var PER = 36;
+      function render(){
+        var arr = all;
+        if(st.q){
+          var q = st.q.toLowerCase();
+          var num = q.replace(/^#?0*/, '');
+          arr = arr.filter(function(id){
+            var it = ITEMS[id-1];
+            if(it.name.toLowerCase().indexOf(q) >= 0) return true;
+            if(('#' + pad4(id)).indexOf(q) >= 0) return true;
+            if(num && String(id) === num) return true;
+            return false;
+          });
+        }
+        var pages = Math.max(1, Math.ceil(arr.length / PER));
+        if(st.page >= pages) st.page = pages - 1;
+        if(st.page < 0) st.page = 0;
+        var slice = arr.slice(st.page*PER, st.page*PER + PER);
+        grid.replaceChildren();
+        if(!slice.length) grid.appendChild(el('div', 'empty', '결과가 없어요.'));
+        slice.forEach(function(id){
+          var it = ITEMS[id-1];
+          var cell = el('button', 'cell has'); cell.type = 'button';
+          cell.appendChild(iconCanvas(it, 40));
+          cell.appendChild(el('span', 'cellid', '#' + pad4(id)));
+          cell.appendChild(el('span', 'cellname', it.name));
+          cell.addEventListener('click', function(){
+            ALBUM.slots[albumSlotIdx(page, slot)] = id; saveAlbum();
+            backView();
+          });
+          grid.appendChild(cell);
+        });
+        pager.replaceChildren();
+        var prev = btn('◀ 이전', null, function(){ st.page--; render(); }); prev.disabled = st.page <= 0;
+        var next = btn('다음 ▶', null, function(){ st.page++; render(); }); next.disabled = st.page >= pages - 1;
+        pager.appendChild(prev);
+        pager.appendChild(el('span', 'pinfo', (st.page+1) + ' / ' + pages + '  (' + fmt(arr.length) + ')'));
+        pager.appendChild(next);
+        gridWrap.scrollTop = 0;
+      }
+      var tmr = null;
+      inp.addEventListener('input', function(){
+        st.q = inp.value.trim(); st.page = 0;
+        if(tmr) clearTimeout(tmr); tmr = setTimeout(render, 150);
+      });
+      render();
+      showModal('앨범에 꽂기', w);
+    });
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxW, lh){
+    var line = '', yy = y;
+    for(var i=0;i<text.length;i++){
+      var test = line + text.charAt(i);
+      if(ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, yy); line = text.charAt(i); yy += lh; }
+      else line = test;
+    }
+    if(line) ctx.fillText(line, x, yy);
+  }
+  function exportAlbumCard(page){
+    var W = 600, H = 760;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.fillStyle = '#f6e8c8'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(120,90,40,.12)';
+    for(var dy=0; dy<H; dy+=16) for(var dx=0; dx<W; dx+=16) g.fillRect(dx, dy, 2, 2);
+    g.strokeStyle = '#2a1c10'; g.lineWidth = 10; g.strokeRect(14, 14, W-28, H-28);
+    g.strokeStyle = '#b89860'; g.lineWidth = 2; g.strokeRect(28, 28, W-56, H-56);
+    g.fillStyle = '#2a1c10'; g.textBaseline = 'top'; g.textAlign = 'left';
+    g.font = 'bold 30px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    g.fillText('추억 보물방 9999', 40, 42);
+    g.font = 'bold 16px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    g.fillStyle = '#7a4a20';
+    g.fillText('레트로 앨범 · ' + (page+1) + '페이지 · ' + ALBUM_PAGES[page].title, 40, 82);
+    g.fillStyle = '#c8402a'; g.fillRect(40, 108, W-80, 4);
+    var pos = [[40, 130], [312, 130], [40, 420], [312, 420]];
+    for(var s=0; s<4; s++){
+      var x = pos[s][0], y = pos[s][1], bw = 248, bh = 272;
+      g.fillStyle = '#fffaf0'; g.fillRect(x, y, bw, bh);
+      g.strokeStyle = '#2a1c10'; g.lineWidth = 4; g.strokeRect(x, y, bw, bh);
+      var id = ALBUM.slots[albumSlotIdx(page, s)];
+      var it = (id && ITEMS[id-1] && COLLECTED.has(id)) ? ITEMS[id-1] : null;
+      if(it){
+        var sz = iconSizeOf(it), sc = Math.floor(120 / sz);
+        var iw = sz * sc;
+        g.save(); g.translate(Math.round(x + (bw - iw)/2), y + 16); drawIconPixels(g, it, sc); g.restore();
+        g.fillStyle = '#2a1c10'; g.textAlign = 'center';
+        g.font = 'bold 18px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+        g.fillText('#' + pad4(it.id) + ' ' + it.name, x + bw/2, y + 148, bw - 20);
+        g.textAlign = 'left'; g.fillStyle = '#7a4a20';
+        g.font = '15px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+        var memo = getMemo(it.id) || (it.desc || '').slice(0, 46);
+        wrapCanvasText(g, '“' + memo + '”', x + 16, y + 184, bw - 32, 22);
+      } else {
+        g.fillStyle = '#c8b48a'; g.textAlign = 'center';
+        g.font = 'bold 16px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+        g.fillText('빈 칸', x + bw/2, y + 126);
+        g.textAlign = 'left';
+      }
+    }
+    g.fillStyle = '#7a4a20'; g.font = 'bold 15px "Galmuri11","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    g.fillText('수집 ' + fmt(COLLECTED.size) + ' / 9,999 · ' + new Date().toLocaleDateString('ko-KR'), 40, 706);
+    g.fillStyle = '#c8402a'; g.textAlign = 'right';
+    g.fillText('◆ 추억 보물방 9999 ◆', W-40, 706); g.textAlign = 'left';
+    try{
+      var url = c.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = url; a.download = '추억보물방_앨범_' + (page+1) + '페이지.png';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ a.remove(); }, 1500);
+      toast('🖼️ 추억 카드 PNG를 저장했어요!');
+    }catch(e){ toast('이미지 저장에 실패했어요.'); }
+  }
+
+  /* ---------------- 스탬프 · 롤링페이퍼 · 칭호 모아 보기 ---------------- */
+  function openCollectionView(){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p', 'minilead', '📔 여름방학 숙제 스탬프판 — 5개 방을 돌 때마다 도장이 하나씩 찍힌다. 5개를 모으면 특별한 추억 조각을 받는다!'));
+      var row = el('div', 'stamprow');
+      for(var i=0;i<5;i++){
+        var on = i < META.stamps.length;
+        row.appendChild(el('div', 'stampbox' + (on ? ' on' : ''), on ? STAMP_ICONS[i] : String(i+1)));
+      }
+      w.appendChild(row);
+      var nextN = 5 - (S.room % 5);
+      w.appendChild(el('p', 'muted', '현재 ' + META.stamps.length + ' / 5 · 다음 도장까지 ' + nextN + '개 방 · 💰 저금통 ' + fmt(META.savings || 0) + '원'));
+      var t = el('div', null, '📝 롤링페이퍼 쪽지 (' + META.notes.length + ')');
+      t.style.fontSize = '13px'; t.style.color = 'var(--gold)'; t.style.margin = '10px 0 6px';
+      w.appendChild(t);
+      if(!META.notes.length){
+        w.appendChild(el('p', 'muted', '아직 받은 쪽지가 없어요. 골목·운동장에서 친구들에게 두 번째로 말을 걸면 롤링페이퍼 쪽지를 받아요!'));
+      } else {
+        var nl = el('div', 'notelist');
+        META.notes.slice().reverse().forEach(function(n){
+          var card = el('div', 'notecard', '“' + n.t + '”');
+          card.appendChild(el('small', null, '— 친구가 건넨 롤링페이퍼'));
+          nl.appendChild(card);
+        });
+        w.appendChild(nl);
+      }
+      var t2 = el('div', null, '🏅 칭호 (' + META.titles.length + ' / ' + TITLES.length + ')');
+      t2.style.fontSize = '13px'; t2.style.color = 'var(--gold)'; t2.style.margin = '12px 0 6px';
+      w.appendChild(t2);
+      var tl = el('div', 'titlebar');
+      TITLES.forEach(function(tt){
+        var has = hasTitle(tt.n);
+        var chip = el('span', 'titlechip', (has ? tt.e + ' ' + tt.n : '🔒 ' + tt.n));
+        chip.style.opacity = has ? '1' : '.5';
+        chip.setAttribute('title', tt.hint);
+        tl.appendChild(chip);
+      });
+      w.appendChild(tl);
+      var hint = el('p', 'muted', TITLES.map(function(tt){ return tt.e + ' ' + tt.n + ' = ' + tt.hint; }).join(' · '));
+      hint.style.marginTop = '6px';
+      w.appendChild(hint);
+      var acts = el('div', 'itemacts'); acts.style.marginTop = '10px';
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('📔 스탬프 · 롤링페이퍼 · 칭호', w);
+    });
   }
 
   /* =========================================================
@@ -4366,6 +6389,10 @@
     var o = loadSave();
     $('#btn-continue').disabled = !o;
     if(o){ applySave(o); }
+    try{
+      var op = JSON.parse(lsGet(K_OPT) || 'null');
+      if(op && op.bgm) S.bgm = true;
+    }catch(e){}
     buildTitleRoom();
     updateHud();
     startTitleArt();
