@@ -385,6 +385,35 @@
   .circbar{display:flex; justify-content:space-between; font-size:11.5px; color:#e6dcc8; padding:6px 2px 0; gap:4px;}
   .circbar b{color:var(--gold); font-weight:normal;}
 
+  /* ---------- 딱지 뒤집기 · 3초 노래 · 내 방 꾸미기 ---------- */
+  .gamestage{background:#0b0713; border:2px solid var(--edge); line-height:0;}
+  .gamestage canvas{width:100%; height:auto; display:block; image-rendering:pixelated;}
+  .tapbtn{width:100%; min-height:52px; font-size:16px; margin-top:8px; background:#3a2a52;}
+  .tapbtn:disabled{opacity:.4;}
+  .optgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px;}
+  .optgrid button{min-height:48px; padding:8px 6px; font-size:13px; line-height:1.3; word-break:keep-all;}
+  .optgrid button.right{background:#1f5a3a; border-color:#7fe0b0; color:#eafff3;}
+  .optgrid button.wrong{background:#5a1f2a; border-color:#ff8fa3; color:#ffe3e8;}
+  .karaokeled{display:flex; align-items:center; gap:8px; margin:8px 0 0; font-size:12px; color:#e6dcc8;}
+  .karaokebar{flex:1; height:8px; background:#120a1e; border:1px solid #3a2a4a; overflow:hidden;}
+  .karaokefill{height:100%; width:0%; background:linear-gradient(90deg,#ff4fb8,#4fd6ff);}
+  .roomstage{background:#0b0713; border:2px solid var(--edge); line-height:0; margin-bottom:8px;}
+  .roomstage canvas{width:100%; height:auto; display:block; image-rendering:pixelated;}
+  .roomlabel{font-size:12px; color:var(--gold); margin:8px 0 4px;}
+  .roombgrow,.roomslotrow,.roomfilter{display:flex; flex-wrap:wrap; gap:6px;}
+  .roombgrow button{flex:1 1 calc(33% - 6px); min-height:44px; padding:4px 3px; font-size:11px; line-height:1.25; word-break:keep-all;}
+  .roomslotrow button{flex:1 1 calc(33% - 6px); min-height:44px; padding:4px 3px; font-size:10.5px; line-height:1.3; word-break:keep-all; overflow:hidden;}
+  .roomslotrow button b{display:block; font-weight:normal; font-size:11px;}
+  .roomslotrow button small{display:block; font-size:9.5px; opacity:.8; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .roomfilter button{flex:1; min-height:44px; padding:6px 4px; font-size:11.5px;}
+  .roombgrow button.on,.roomslotrow button.on,.roomfilter button.on{background:var(--gold); color:#2a1c10; border-color:var(--edge);}
+  .roomitemgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; max-height:186px; overflow-y:auto; padding:4px; border:1px solid #3a2a4a; background:#120a1e; margin-top:6px;}
+  .roomitemgrid button{display:flex; align-items:center; gap:6px; min-height:44px; padding:4px 6px; font-size:11px; text-align:left; overflow:hidden; min-width:0;}
+  .roomitemgrid button span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+  .roomitemgrid button.on{outline:2px solid var(--gold); outline-offset:-2px;}
+  .roomitemgrid button canvas{flex:none;}
+  @media (min-width:520px){ .roomitemgrid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+
   .albumtop{display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
   .albumcover{
     position:relative; padding:10px 12px; border:3px solid var(--edge);
@@ -1443,7 +1472,11 @@
     {name:'학교 컴퓨터실', kind:'comlab', line:'베이지 CRT 모니터가 오와열로 늘어섰다. 신발 커버를 꼭 신어야 했다.',
       wall:'#e4e0cc', wallLight:'#d8d4be', wallStripe:'#b4c4d0', wallDark:'#7a8a96',
       floor:'#b8c0c8', floor2:'#acb5bf', floorLine:'#9aa4b0', floorDark:'#6f7882',
-      accent:'#4f8fc9', accent2:'#ffd47a'}
+      accent:'#4f8fc9', accent2:'#ffd47a'},
+    {name:'노래방', kind:'karaoke', line:'새벽 두 시 노래방. 알바하던 그 시절, 사장님은 늘 “18번부터!”라고 하셨다. 미러볼이 천천히 돌고 있다.',
+      wall:'#2a1440', wallLight:'#221038', wallStripe:'#ff4fb8', wallDark:'#140a24',
+      floor:'#2a2048', floor2:'#251c40', floorLine:'#4fd6ff', floorDark:'#1a1430',
+      accent:'#ff4fb8', accent2:'#4fd6ff'}
   ];
 
   var TYPES = [
@@ -1561,7 +1594,16 @@
     /* 컴퓨터실 */
     comdesk:{key:'comdesk', name:'학교 CRT 컴퓨터', w:2, h:1},
     floppybox:{key:'floppybox', name:'플로피디스크함', w:1, h:1},
-    shoecover:{key:'shoecover', name:'신발 커버함', w:1, h:1}
+    shoecover:{key:'shoecover', name:'신발 커버함', w:1, h:1},
+    /* 동네 골목 — 딱지판 */
+    ddakjiGame:{key:'ddakjiGame', name:'딱지판', w:2, h:2},
+    /* 노래방 */
+    karaoke:{key:'karaoke', name:'노래방 기계', w:3, h:2},
+    kcounter:{key:'kcounter', name:'카운터', w:2, h:1},
+    tambourine:{key:'tambourine', name:'탬버린', w:1, h:1},
+    mic:{key:'mic', name:'마이크', w:1, h:1},
+    ktable:{key:'ktable', name:'노래방 테이블', w:2, h:1},
+    kstool:{key:'kstool', name:'노래방 스툴', w:1, h:1}
   };
   var KIND_POOL = {
     yard: [KN.tractor, KN.dogbowl, KN.dogbowl, KN.pump, KN.pepper, KN.pepper, KN.persimmon],
@@ -1580,7 +1622,8 @@
     alley: [KN.payphone, KN.gacha, KN.gacha, KN.mailbox, KN.bike, KN.box],
     schoolyard: [KN.goal, KN.platform, KN.bars, KN.sump],
     classroom: [],
-    comlab: []
+    comlab: [],
+    karaoke: [KN.ktable, KN.ktable, KN.kstool, KN.kstool, KN.kstool, KN.mic, KN.tambourine, KN.tambourine]
   };
 
   /* 방 배치가 문까지 막히지 않았는지 확인 (BFS) */
@@ -1740,10 +1783,19 @@
       runPool(KIND_POOL.yard);
     } else if(kind === 'alley'){
       placeFurn({key:'npc_ddakji', name:'딱지치는 애들', w:2, h:2, npc:true});
+      placeFurn(KN.ddakjiGame);
       runPool(KIND_POOL.alley);
       addDeco('manhole', '하수도 뚜껑', 2);
       addDeco('ddakji', '딱지', 4);
       addDeco('pokesticker', '포켓몬 딱지', 3);
+    } else if(kind === 'karaoke'){
+      /* 노래방 : 노래방 기계(3×2) · 카운터 · 술취한 손님 2명 · 테이블·스툴·탬버린·마이크 */
+      doorX = [0,1,2,3,4,9][Math.floor(rnd()*6)];
+      placeFixed(KN.karaoke, 6, 3);
+      placeFixed(KN.kcounter, 11, 3);
+      placeFurn({key:'npc_guest', name:'술취한 손님', w:2, h:2, npc:true});
+      placeFurn({key:'npc_guest2', name:'탬버린 든 손님', w:2, h:2, npc:true});
+      runPool(KIND_POOL.karaoke);
     } else if(kind === 'schoolyard'){
       placeFurn({key:'npc_run', name:'흰 체육복 입은 애들', w:2, h:2, npc:true});
       placeFurn({key:'npc_milk', name:'우유 들고 장난치는 애들', w:2, h:2, npc:true});
@@ -2151,7 +2203,7 @@
       case 'comdesk': drawComDesk(g,X,Y); break;
       case 'floppybox': drawFloppyBox(g,X,Y); break;
       case 'circus': drawCircusCab(g,X,Y); break;
-      /* ---- 3차 : 17개 장소 시그니처 오브젝트 ---- */
+      /* ---- 3차 : 18개 장소 시그니처 오브젝트 ---- */
       case 'tractor': drawTractor(g,X,Y); break;
       case 'dogbowl': drawDogBowl(g,X,Y); break;
       case 'pump': drawPump(g,X,Y); break;
@@ -2190,6 +2242,13 @@
       case 'ddr': drawDDR(g,X,Y); break;
       case 'racing': drawRacing(g,X,Y); break;
       case 'shoecover': drawShoeCover(g,X,Y); break;
+      case 'ddakjiGame': drawDdakjiBoard(g,X,Y); break;
+      case 'karaoke': drawKaraokeMachine(g,X,Y); break;
+      case 'kcounter': drawKCounter(g,X,Y); break;
+      case 'tambourine': drawTambourine(g,X,Y); break;
+      case 'mic': drawMic(g,X,Y); break;
+      case 'ktable': drawKTable(g,X,Y); break;
+      case 'kstool': drawKStool(g,X,Y); break;
       default:
         rect(g,X+2,Y+2,12,12,'#7a6a8a');
     }
@@ -3103,6 +3162,8 @@
       else if(f.key === 'npc_ddakji') drawNpcDdakji(g, X, Y, ts);
       else if(f.key === 'npc_run') drawNpcRun(g, X, Y, ts);
       else if(f.key === 'npc_milk') drawNpcMilk(g, X, Y, ts);
+      else if(f.key === 'npc_guest') drawNpcGuest(g, X, Y, ts, 1);
+      else if(f.key === 'npc_guest2') drawNpcGuest(g, X, Y, ts, 2);
     }
   }
 
@@ -3146,6 +3207,7 @@
       case 'classroom': drawDoorClass(g, X); return;
       case 'comlab': drawDoorClass(g, X, true); return;
       case 'video': drawDoorVideo(g, X); return;
+      case 'karaoke': drawDoorKaraoke(g, X); return;
     }
     rect(g,X-1,0,2,34,'#211528');
     rect(g,X+31,0,2,34,'#211528');
@@ -3306,8 +3368,27 @@
     drawPFont(g, X+13, 23, 'PC', '#0f1322', 1);
   }
 
+  function drawDoorKaraoke(g, X){
+    rect(g, X-1, 0, 34, 34, '#140a24');
+    rect(g, X-1, 0, 34, 2, '#ff4fb8');
+    rect(g, X-1, 2, 2, 31, '#4fd6ff'); rect(g, X+31, 2, 2, 31, '#4fd6ff');
+    rect(g, X+1, 2, 30, 31, '#2f1a52');
+    rect(g, X+1, 2, 30, 2, '#4a2a78');
+    /* 노래방 간판 */
+    rect(g, X+4, 5, 24, 8, '#ffe06a');
+    rect(g, X+4, 5, 24, 1, '#fff3c4');
+    ktext(g, X+6, 6, '노래방', '#3a1030', 6, {bold:true});
+    /* 가사 자막 창 */
+    rect(g, X+4, 16, 24, 12, '#1c1038');
+    rect(g, X+6, 18, 18, 2, '#ff8fd8');
+    rect(g, X+6, 22, 13, 2, '#7fe4ff');
+    rect(g, X+6, 26, 16, 1, '#ffe06a');
+    rect(g, X+25, 17, 2, 5, '#ffd23e');
+    rect(g, X+2, 31, 28, 2, '#0c0618');
+  }
+
   /* =========================================================
-     3차 : 17개 장소 시그니처 오브젝트 도트
+     3차 : 18개 장소 시그니처 오브젝트 도트
   ========================================================= */
   function blitHalf(g, x, y, rows, pal){
     for(var j=0; j<8; j++){
@@ -3915,28 +3996,174 @@
     rect(g, X+4, Y+10, 14, 1, '#efe8d2');
   }
 
-  /* ---------- 누렁이 (강아지 NPC) : 꼬리 흔들림 ---------- */
+  /* ---------- 딱지판 (동네 골목) ---------- */
+  function drawDdakjiBoard(g, X, Y){
+    rect(g, X+1, Y+29, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+3, 30, 26, '#5a3a20');
+    rect(g, X+2, Y+4, 28, 24, '#b98a54');
+    rect(g, X+2, Y+4, 28, 2, '#dcb078');
+    rect(g, X+4, Y+8, 24, 18, '#8a6238');
+    rect(g, X+4, Y+8, 24, 1, '#6b4a28');
+    /* 판 위의 딱지 두 장 (빨강 · 파랑) */
+    rect(g, X+7, Y+12, 8, 7, '#2a1a14');
+    rect(g, X+8, Y+13, 6, 5, '#e8404a'); rect(g, X+8, Y+13, 6, 1, '#ffd23e'); rect(g, X+11, Y+14, 1, 4, '#ffd23e');
+    rect(g, X+16, Y+17, 8, 7, '#2a1a14');
+    rect(g, X+17, Y+18, 6, 5, '#3f7fd0'); rect(g, X+17, Y+18, 6, 1, '#fff3c4'); rect(g, X+20, Y+19, 1, 3, '#fff3c4');
+    /* 머리판 */
+    rect(g, X+4, Y+0, 24, 6, '#140a24');
+    rect(g, X+4, Y+0, 24, 1, '#ff4fb8');
+    ktext(g, X+7, Y+0, '딱지판', '#ffe06a', 6, {bold:true});
+    rect(g, X+24, Y+13, 2, 2, '#ffd23e'); rect(g, X+26, Y+21, 1, 1, '#fff3c4');
+  }
+
+  /* ---------- 노래방 기계 (3×2칸) : 화면에 「남행열차」와 노래방 점·짧은 가사 한 줄 ---------- */
+  function drawKaraokeMachine(g, X, Y){
+    rect(g, X+1, Y+30, 46, 2, 'rgba(0,0,0,.35)');
+    rect(g, X+1, Y+1, 46, 30, '#160c2c');
+    rect(g, X+2, Y+2, 44, 28, '#3a2060');
+    rect(g, X+2, Y+2, 44, 2, '#ff4fb8');
+    rect(g, X+2, Y+28, 44, 2, '#24123e');
+    /* 화면 */
+    rect(g, X+4, Y+5, 31, 16, '#0c1830');
+    rect(g, X+5, Y+6, 29, 14, '#123a5a');
+    rect(g, X+5, Y+6, 29, 1, '#1f5a80');
+    ktext(g, X+7, Y+7, '남행열차', '#ffe06a', 6, {bold:true});
+    ktext(g, X+6, Y+15, '비 내리는 호남선', '#8fe8ff', 4);
+    /* 노래방 점(음정 점) */
+    var kd = ['#ff4fb8','#ffe06a','#4fd6ff','#ff4fb8','#ffe06a','#4fd6ff','#ffe06a'];
+    for(var dd=0; dd<7; dd++) rect(g, X+7 + dd*4, Y+13 + (dd%2), 2, 1, kd[dd]);
+    /* 오른쪽 조작판 */
+    rect(g, X+37, Y+5, 7, 16, '#1c1038');
+    drawPFont(g, X+38, Y+7, '18', '#ff8fd8', 1);
+    rect(g, X+39, Y+15, 2, 2, '#ffe06a'); rect(g, X+42, Y+15, 2, 2, '#4fd6ff');
+    rect(g, X+39, Y+18, 3, 1, '#ff4fb8');
+    /* 스피커 */
+    for(var ks=0; ks<5; ks++){
+      rect(g, X+6 + ks*7, Y+22, 5, 5, '#120a22');
+      rect(g, X+7 + ks*7, Y+23, 3, 3, '#2a1a48');
+    }
+    rect(g, X+39, Y+23, 4, 4, '#120a22'); rect(g, X+40, Y+24, 2, 2, '#ff4fb8');
+  }
+
+  /* ---------- 노래방 카운터 (2×1칸) ---------- */
+  function drawKCounter(g, X, Y){
+    rect(g, X+1, Y+14, 30, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+1, Y+6, 30, 9, '#3a2060');
+    rect(g, X+1, Y+6, 30, 2, '#ff4fb8');
+    rect(g, X+2, Y+8, 28, 1, '#5a3a8a');
+    rect(g, X+17, Y+1, 10, 7, '#2a2440');
+    rect(g, X+18, Y+0, 8, 2, '#4a4468');
+    rect(g, X+19, Y+2, 6, 2, '#7fe0b0');
+    rect(g, X+21, Y+5, 1, 1, '#ffd23e'); rect(g, X+23, Y+5, 1, 1, '#ff8fa3');
+    /* 작은 종 */
+    blob(g, X+7, Y+4, 3, 2, '#ffd23e'); rect(g, X+6, Y+5, 4, 1, '#c99422'); rect(g, X+6, Y+2, 1, 1, '#c99422');
+    ktext(g, X+9, Y+9, '카운터', '#fff3c4', 5);
+  }
+
+  /* ---------- 탬버린 · 마이크 · 테이블 · 스툴 ---------- */
+  function drawTambourine(g, X, Y){
+    blob(g, X+8, Y+10, 7, 5, 'rgba(0,0,0,.22)');
+    blob(g, X+8, Y+8, 6, 5, '#d8a84a');
+    blob(g, X+8, Y+8, 4, 3, '#f4e4bc');
+    rect(g, X+2, Y+6, 2, 2, '#e8eef4'); rect(g, X+12, Y+6, 2, 2, '#e8eef4');
+    rect(g, X+1, Y+9, 2, 2, '#c0ccd8'); rect(g, X+13, Y+9, 2, 2, '#c0ccd8');
+    rect(g, X+4, Y+12, 2, 1, '#e8eef4'); rect(g, X+10, Y+12, 2, 1, '#e8eef4');
+    rect(g, X+7, Y+2, 2, 2, '#a87a32'); rect(g, X+7, Y+0, 2, 2, '#ff4fb8');
+  }
+  function drawMic(g, X, Y){
+    rect(g, X+2, Y+14, 12, 1, 'rgba(0,0,0,.3)');
+    rect(g, X+7, Y+8, 3, 7, '#3a3f4a'); rect(g, X+7, Y+8, 1, 7, '#6a7484');
+    blob(g, X+8, Y+5, 4, 4, '#8a94a4'); blob(g, X+7, Y+4, 2, 2, '#e0e8f0');
+    rect(g, X+5, Y+5, 1, 1, '#3a3f4a'); rect(g, X+10, Y+5, 1, 1, '#3a3f4a'); rect(g, X+8, Y+2, 1, 1, '#3a3f4a');
+    rect(g, X+6, Y+9, 5, 1, '#ff4fb8');
+    rect(g, X+8, Y+15, 2, 1, '#ffd23e');
+  }
+  function drawKTable(g, X, Y){
+    rect(g, X+2, Y+14, 28, 2, 'rgba(0,0,0,.28)');
+    rect(g, X+1, Y+5, 30, 6, '#6a3a8a'); rect(g, X+1, Y+5, 30, 2, '#9a5ac0');
+    rect(g, X+4, Y+11, 2, 4, '#3a2060'); rect(g, X+26, Y+11, 2, 4, '#3a2060');
+    rect(g, X+6, Y+1, 3, 5, '#2f7a4a'); rect(g, X+7, Y+0, 1, 2, '#a8d8b8'); rect(g, X+6, Y+3, 3, 1, '#ffd23e');
+    rect(g, X+13, Y+3, 2, 3, '#bfe6f2'); rect(g, X+16, Y+4, 2, 2, '#bfe6f2');
+    blob(g, X+24, Y+4, 3, 1, '#d8d0e8');
+    rect(g, X+24, Y+3, 1, 1, '#ff4fb8');
+  }
+  function drawKStool(g, X, Y){
+    rect(g, X+3, Y+14, 10, 2, 'rgba(0,0,0,.3)');
+    rect(g, X+7, Y+8, 2, 6, '#8a94ac'); rect(g, X+4, Y+13, 8, 1, '#5a6480');
+    blob(g, X+8, Y+6, 6, 3, '#b02a6a'); blob(g, X+8, Y+5, 6, 2, '#ff4fb8'); blob(g, X+6, Y+4, 3, 1, '#ff9ad8');
+  }
+
+  /* ---------- 노래방 손님 NPC (술취한 손님 · 탬버린 든 손님) ---------- */
+  var GUEST_ROWS = [
+    '....kkkk....','...kkkkkk...','...kksssk...','...ksesek...','...kssssk...','....ssss....',
+    '..wwwwwwww..','.swwwwwwwws.','.swbbbbbbws.','..bbbbbbbb..','..bbbbbbbb..','..pppppppp..',
+    '..pp....pp..','..kk....kk..','..kk....kk..'
+  ];
+  var GUEST_PAL1 = {k:'#1c1416', s:'#f2c39a', e:'#1c1416', w:'#f6f8fa', b:'#7a4fc8', p:'#3a3550'};
+  var GUEST_PAL2 = {k:'#2a1c1c', s:'#f2c39a', e:'#1c1416', w:'#ffe9a8', b:'#c8405a', p:'#3a3550'};
+  function drawNpcGuest(g, X, Y, ts, variant){
+    var sway = Math.round(Math.sin(ts/430 + variant*1.7) * 2);
+    var bob = Math.round(Math.abs(Math.sin(ts/430 + variant*1.7)) * 1);
+    g.globalAlpha = 0.26; g.fillStyle = '#0a0612';
+    g.fillRect(X+6, Y+27, 20, 2);
+    g.globalAlpha = 1;
+    var pal = variant === 2 ? GUEST_PAL2 : GUEST_PAL1;
+    blit(g, X+4+sway, Y+2+bob, GUEST_ROWS, pal, 2, sway < 0);
+    if(variant === 1){
+      /* 손에 쥔 병 */
+      rect(g, X+20+sway, Y+15+bob, 3, 7, '#2f7a4a'); rect(g, X+21+sway, Y+12+bob, 1, 3, '#a8d8b8'); rect(g, X+20+sway, Y+17+bob, 3, 1, '#ffd23e');
+      if(Math.floor(ts/1700 + variant) % 3 === 0){
+        rect(g, X+12, Y+0, 19, 7, '#fff3c4'); rect(g, X+12, Y+7, 2, 2, '#fff3c4');
+        ktext(g, X+14, Y+1, '18번!', '#3a1030', 4);
+      }
+    } else {
+      /* 탬버린 */
+      var tx = X+24 + sway + Math.round(Math.sin(ts/90));
+      blob(g, tx, Y+18+bob, 5, 4, '#d8a84a'); blob(g, tx, Y+18+bob, 3, 2, '#f4e4bc');
+      rect(g, tx-4, Y+16+bob, 1, 1, '#e8eef4'); rect(g, tx+4, Y+16+bob, 1, 1, '#e8eef4');
+      if(Math.floor(ts/1300) % 4 === 0){
+        rect(g, X+1, Y+3, 15, 7, '#ffe9a8'); rect(g, X+4, Y+10, 2, 2, '#ffe9a8');
+        ktext(g, X+2, Y+4, '가자!', '#3a1030', 4);
+      }
+    }
+  }
+
+  /* ---------- 누렁이 (강아지 NPC) : 꼬리 흔들림 — 2×2칸의 1/4(16×16) 크기로 축소 ---------- */
+  var _dogBufCv = null, _dogBufG = null;
   function drawNpcDog(g, X, Y, ts){
+    /* 원래 32×32 박스에 그리던 그림을 오프스크린에 그린 뒤 0.5배로 줄여 같은 칸 중심에 그린다. */
+    if(!_dogBufCv){
+      _dogBufCv = document.createElement('canvas');
+      _dogBufCv.width = 32; _dogBufCv.height = 32;
+      _dogBufG = _dogBufCv.getContext('2d');
+      _dogBufG.imageSmoothingEnabled = false;
+    }
+    var d = _dogBufG;
+    d.clearRect(0, 0, 32, 32);
     var fr = Math.floor(ts/160) % 2;
     var wag = fr ? 3 : 0;
     var b = Math.floor(ts/520) % 2;
-    g.globalAlpha = 0.26; g.fillStyle = '#1a1408';
-    g.fillRect(X+4, Y+27, 22, 3);
-    g.globalAlpha = 1;
-    rect(g, X+23+wag, Y+14+b, 4, 3, '#d89a3a'); rect(g, X+26+wag, Y+11+b, 3, 4, '#e0a84a'); rect(g, X+27+wag, Y+9+b, 2, 2, '#f0c070');
-    blob(g, X+13, Y+20+b, 8, 7, '#d89a3a'); rect(g, X+7, Y+14+b, 12, 11, '#e0a84a');
-    rect(g, X+10, Y+19+b, 8, 8, '#f4d488');
-    rect(g, X+8, Y+24+b, 4, 4, '#e0a84a'); rect(g, X+15, Y+24+b, 4, 4, '#e0a84a');
-    rect(g, X+8, Y+27+b, 4, 1, '#b07a2a'); rect(g, X+15, Y+27+b, 4, 1, '#b07a2a');
-    rect(g, X+8, Y+15+b, 11, 2, '#d8302a'); rect(g, X+11, Y+17+b, 2, 2, '#ffd23e');
-    blob(g, X+13, Y+9+b, 7, 5, '#e0a84a'); rect(g, X+7, Y+6+b, 12, 8, '#e0a84a');
-    rect(g, X+9, Y+12+b, 8, 3, '#f4d488');
-    rect(g, X+5, Y+5+b, 4, 6, '#b07a2a'); rect(g, X+4, Y+8+b, 3, 4, '#9a6a24');
-    rect(g, X+17, Y+5+b, 4, 6, '#b07a2a'); rect(g, X+18, Y+8+b, 3, 4, '#9a6a24');
-    rect(g, X+10, Y+9+b, 2, 2, '#2a1a10'); rect(g, X+15, Y+9+b, 2, 2, '#2a1a10');
-    rect(g, X+10, Y+9+b, 1, 1, '#ffffff'); rect(g, X+15, Y+9+b, 1, 1, '#ffffff');
-    rect(g, X+12, Y+11+b, 3, 2, '#2a1a10');
-    if(fr) rect(g, X+13, Y+13+b, 2, 2, '#ff7a8a');
+    d.globalAlpha = 0.26; d.fillStyle = '#1a1408';
+    d.fillRect(4, 27, 22, 3);
+    d.globalAlpha = 1;
+    rect(d, 23+wag, 14+b, 4, 3, '#d89a3a'); rect(d, 26+wag, 11+b, 3, 4, '#e0a84a'); rect(d, 27+wag, 9+b, 2, 2, '#f0c070');
+    blob(d, 13, 20+b, 8, 7, '#d89a3a'); rect(d, 7, 14+b, 12, 11, '#e0a84a');
+    rect(d, 10, 19+b, 8, 8, '#f4d488');
+    rect(d, 8, 24+b, 4, 4, '#e0a84a'); rect(d, 15, 24+b, 4, 4, '#e0a84a');
+    rect(d, 8, 27+b, 4, 1, '#b07a2a'); rect(d, 15, 27+b, 4, 1, '#b07a2a');
+    rect(d, 8, 15+b, 11, 2, '#d8302a'); rect(d, 11, 17+b, 2, 2, '#ffd23e');
+    blob(d, 13, 9+b, 7, 5, '#e0a84a'); rect(d, 7, 6+b, 12, 8, '#e0a84a');
+    rect(d, 9, 12+b, 8, 3, '#f4d488');
+    rect(d, 5, 5+b, 4, 6, '#b07a2a'); rect(d, 4, 8+b, 3, 4, '#9a6a24');
+    rect(d, 17, 5+b, 4, 6, '#b07a2a'); rect(d, 18, 8+b, 3, 4, '#9a6a24');
+    rect(d, 10, 9+b, 2, 2, '#2a1a10'); rect(d, 15, 9+b, 2, 2, '#2a1a10');
+    rect(d, 10, 9+b, 1, 1, '#ffffff'); rect(d, 15, 9+b, 1, 1, '#ffffff');
+    rect(d, 12, 11+b, 3, 2, '#2a1a10');
+    if(fr) rect(d, 13, 13+b, 2, 2, '#ff7a8a');
+    g.save();
+    g.imageSmoothingEnabled = false;
+    g.drawImage(_dogBufCv, X + 8, Y + 8, 16, 16);
+    g.restore();
   }
 
   /* ---------- 장소별 미세 애니메이션 (잠자리·불·별·DDR) ---------- */
@@ -3993,6 +4220,32 @@
           R2(g, X3+22, Y3+18+((ph+2)%4), 4, 2, cols[(ph+2)%4]);
           g.globalAlpha = 1;
         }
+      }
+    } else if(k === 'karaoke'){
+      /* 미러볼 반짝임 + 떠오르는 음표 + 네온 깜박임 */
+      for(i=0;i<10;i++){
+        var kang = ts/900 + i*0.63;
+        var kfx = 120 + Math.cos(kang)*(18 + (i%3)*8);
+        var kfy = 42 + Math.sin(kang*1.3)*(10 + (i%2)*6);
+        if(Math.sin(ts/200 + i*1.7) > 0.2){
+          g.globalAlpha = .8;
+          R2(g, kfx-1, kfy, 3, 1, i%2 ? '#ffd0f0' : '#c8f4ff');
+          R2(g, kfx, kfy-1, 1, 3, i%2 ? '#ffd0f0' : '#c8f4ff');
+          g.globalAlpha = 1;
+        }
+      }
+      for(i=0;i<4;i++){
+        var kny = 74 - ((ts/26 + i*34) % 46);
+        var knx = 34 + i*56 + Math.sin(ts/520 + i)*6;
+        g.globalAlpha = .75;
+        R2(g, knx, kny, 4, 3, i%2 ? '#ff8fd8' : '#7fe4ff');
+        R2(g, knx+4, kny-5, 1, 6, i%2 ? '#ff8fd8' : '#7fe4ff');
+        g.globalAlpha = 1;
+      }
+      if((Math.floor(ts/430) % 2) === 0){
+        g.globalAlpha = .55;
+        R2(g, 0, 0, CW, 1, '#ff9ad8'); R2(g, 0, 30, CW, 1, '#9ae8ff');
+        g.globalAlpha = 1;
       }
     }
   }
@@ -4099,7 +4352,9 @@
   var K_META = 'tr.meta', K_ALBUM = 'tr.album', K_MEMO = 'tr.memo.';
   var META = {
     titles: [], pager: [], posters: [], notes: [], stamps: [],
-    savings: 0, drawCount: 0, rpsWins: 0, skipTries: 0, circusBest: 0, typingBest: 0
+    savings: 0, drawCount: 0, rpsWins: 0, skipTries: 0, circusBest: 0, typingBest: 0,
+    ddakjiWins: 0, ddakjiStreak: 0, ddakjiBest: 0, ddakjiPlays: 0,
+    songCorrect: 0, songStreak: 0, songBest: 0, songPlays: 0
   };
   function loadMeta(){
     try{
@@ -4140,6 +4395,41 @@
   }
   loadMeta(); loadAlbum(); loadMemos();
 
+  /* =========================================================
+     내 방 꾸미기 — 저장 키: tr.room.bg / tr.room.slot.<n>
+     (기존 tr.* 키는 건드리지 않고 새 접두어만 쓴다)
+  ========================================================= */
+  var K_ROOM = 'tr.room.';
+  var ROOM_BGS = [
+    {id:'basic', name:'보라 벽지', wall:'#3a2b58', wall2:'#33254e', stripe:'#4a3a70', base:'#241838', floor:'#4a3a66', floor2:'#43345e', line:'#5a4a7a', door:'#2a1c40'},
+    {id:'hanok', name:'한지벽·장판', wall:'#ecdfc2', wall2:'#e2d4b2', stripe:'#d2c29c', base:'#8a623c', floor:'#e9c95f', floor2:'#e2bf55', line:'#cfaa42', door:'#7a5530'},
+    {id:'night', name:'밤하늘 벽지', wall:'#162252', wall2:'#101842', stripe:'#2a3a78', base:'#0a1030', floor:'#2f4a44', floor2:'#2a433e', line:'#3a5a52', door:'#4a5670'},
+    {id:'neon', name:'노래방 네온', wall:'#2a1440', wall2:'#221038', stripe:'#ff4fb8', base:'#140a24', floor:'#2a2048', floor2:'#251c40', line:'#4fd6ff', door:'#3a2060'},
+    {id:'mint', name:'민트 벽지', wall:'#cfe8dc', wall2:'#bfdccf', stripe:'#a8cfc0', base:'#5f8a78', floor:'#b8c4a8', floor2:'#a9b698', line:'#8aa088', door:'#2f7a4a'}
+  ];
+  var ROOM_BG_BY = {};
+  for(var rbi=0; rbi<ROOM_BGS.length; rbi++) ROOM_BG_BY[ROOM_BGS[rbi].id] = ROOM_BGS[rbi];
+  var ROOM_SLOTS = [
+    {n:0, name:'벽 왼쪽',   x:76,  y:34, kind:'wall'},
+    {n:1, name:'벽 가운데', x:128, y:34, kind:'wall'},
+    {n:2, name:'벽 오른쪽', x:186, y:34, kind:'wall'},
+    {n:3, name:'바닥 왼쪽', x:56,  y:106, kind:'floor'},
+    {n:4, name:'바닥 가운데', x:120, y:106, kind:'floor'},
+    {n:5, name:'바닥 오른쪽', x:184, y:106, kind:'floor'}
+  ];
+  var ROOM_DECO = { bg:'basic', slots:{} };
+  function loadRoomDeco(){
+    try{
+      var bg = lsGet(K_ROOM + 'bg');
+      if(bg && ROOM_BG_BY[bg]) ROOM_DECO.bg = bg;
+      for(var i=0;i<ROOM_SLOTS.length;i++){
+        var id = parseInt(lsGet(K_ROOM + 'slot.' + i) || '', 10);
+        if(id >= 1 && id <= 9999 && COLLECTED.has(id) && ITEMS[id-1]) ROOM_DECO.slots[i] = id;
+      }
+    }catch(e){}
+  }
+  loadRoomDeco();
+
   var TITLES = [
     {n:'문방구 VIP', e:'🎫', hint:'뽑기 5번 도전'},
     {n:'딱지왕', e:'👑', hint:'짱깸뽀 3승'},
@@ -4148,7 +4438,9 @@
     {n:'서커스 챔피언', e:'🎪', hint:'서커스 점프 500점'},
     {n:'전설의 콜렉터', e:'📚', hint:'1,000개 수집'},
     {n:'타자왕', e:'⌨️', hint:'산성비 15점'},
-    {n:'여름방학 모범생', e:'📔', hint:'스탬프 5개'}
+    {n:'여름방학 모범생', e:'📔', hint:'스탬프 5개'},
+    {n:'골목불패', e:'🃏', hint:'딱지 2연승'},
+    {n:'노래방 18번', e:'🎤', hint:'3초 노래 5연속 정답'}
   ];
   function titleOf(name){ for(var i=0;i<TITLES.length;i++) if(TITLES[i].n===name) return TITLES[i]; return {n:name, e:'🏅', hint:''}; }
   function hasTitle(name){ return META.titles.indexOf(name) >= 0; }
@@ -5403,7 +5695,7 @@
      장소별 배경/바닥/벽(하늘) 렌더
   ========================================================= */
   /* =========================================================
-     3차 : 17개 장소 전용 배경 — 장소마다 벽·바닥·하늘 구조가 다르다
+     3차 : 18개 장소 전용 배경 — 장소마다 벽·바닥·하늘 구조가 다르다
   ========================================================= */
   function ktext(g, x, y, str, color, px, opt){
     opt = opt || {};
@@ -6158,6 +6450,69 @@
     R2(g, R.doorX*TILE-2, 32, 36, 2, '#7a8a96');
   }
 
+  /* ---------- 18. 노래방 : 네온 벽·미러볼·음수대 바·반짝이는 타일 ---------- */
+  function bdKaraoke(g, th, R){
+    var fy, fx, i, alt, x;
+    R2(g, 0, 0, CW, 32, '#2a1440');
+    R2(g, 0, 0, CW, 2, '#ff4fb8');
+    R2(g, 0, 2, CW, 1, '#7a2a6a');
+    g.globalAlpha = 0.28;
+    for(x=0; x<CW; x+=16) R2(g, x, 3, 1, 25, '#16092a');
+    R2(g, 0, 16, CW, 1, '#16092a');
+    g.globalAlpha = 1;
+    R2(g, 0, 29, CW, 3, '#4fd6ff');
+    R2(g, 0, 31, CW, 1, '#1a5a7a');
+    var ksegs = wallSlots(R.doorX);
+    var big = biggestSlot(ksegs);
+    if(big && big.w >= 60){
+      var kw = Math.min(84, big.w - 12), kx = big.x + Math.floor((big.w - kw)/2);
+      R2(g, kx-2, 5, kw+4, 15, '#140a24');
+      R2(g, kx-2, 5, kw+4, 1, '#ff4fb8'); R2(g, kx-2, 19, kw+4, 1, '#ff4fb8');
+      R2(g, kx-2, 5, 1, 15, '#4fd6ff'); R2(g, kx+kw+1, 5, 1, 15, '#4fd6ff');
+      ktext(g, kx + Math.floor(kw/2), 6, '노래방', '#ffe06a', 9, {align:'center', bold:true});
+    } else if(big && big.w >= 30){
+      R2(g, big.x+4, 6, big.w-8, 13, '#140a24');
+      R2(g, big.x+4, 6, big.w-8, 1, '#ff4fb8');
+      ktext(g, big.x + Math.floor(big.w/2), 8, '노래방', '#ffe06a', 7, {align:'center', bold:true});
+    }
+    /* 천장에 매단 미러볼 */
+    var mbx = 120;
+    if(big && big.w >= 60 && big.x < mbx+9 && big.x + big.w > mbx-9) mbx = (big.x > 120) ? 96 : 168;
+    R2(g, mbx, 0, 1, 5, '#8a94b8');
+    blob(g, mbx, 12, 7, 6, '#c8d4ff'); blob(g, mbx-2, 10, 4, 3, '#ffffff');
+    for(i=0;i<10;i++){
+      var msx = mbx - 6 + (i*7)%13, msy = 8 + (i*3)%9;
+      R2(g, msx, msy, 1, 1, i%2 ? '#ff9ad8' : '#9ae8ff');
+    }
+    /* 옆 벽면 네온 이퀄라이저·별 */
+    for(i=0; i<ksegs.length; i++){
+      var sg = ksegs[i];
+      if(sg === big) continue;
+      if(sg.w >= 24){
+        for(var kb=0; kb<5; kb++){
+          var kh = 4 + ((kb*5+3)%9);
+          R2(g, sg.x+4+kb*4, 25-kh, 3, kh, kb%2 ? '#4fd6ff' : '#ff4fb8');
+        }
+        R2(g, sg.x+2, 26, 22, 1, '#ffe06a');
+      } else if(sg.w >= 10){
+        R2(g, sg.x+3, 8, 3, 3, '#ffe06a'); R2(g, sg.x+2, 9, 5, 1, '#ffe06a');
+        R2(g, sg.x+3, 14, 1, 4, '#ff4fb8');
+      }
+    }
+    /* 공연장 타일 바닥 */
+    for(fy=WALL_ROWS; fy<ROWS; fy++) for(fx=0; fx<COLS; fx++){
+      alt = ((fx+fy)&1)===0;
+      R2(g, fx*TILE, fy*TILE, TILE, TILE, alt ? '#2a2048' : '#251c40');
+      R2(g, fx*TILE, fy*TILE, TILE, 1, '#34285a');
+      var kpt = (fx*7 + fy*11) % 7;
+      if(kpt===0) R2(g, fx*TILE+6, fy*TILE+8, 2, 2, '#ff4fb8');
+      else if(kpt===3) R2(g, fx*TILE+9, fy*TILE+10, 2, 2, '#4fd6ff');
+      else if(kpt===5) R2(g, fx*TILE+4, fy*TILE+11, 1, 1, '#ffe06a');
+    }
+    g.globalAlpha = .16; R2(g, 0, 32, CW, 6, '#ff4fb8'); g.globalAlpha = 1;
+    R2(g, 0, 32, CW, 2, '#1a1030');
+  }
+
   /* ---------- 기본(예비) : 벽지 + 마루 ---------- */
   function bdGeneric(g, th, R){
     var fy, fx, alt;
@@ -6197,6 +6552,7 @@
       case 'schoolyard': bdSchoolyard(g, th, R); break;
       case 'classroom': bdClassroom(g, th, R); break;
       case 'comlab': bdComlab(g, th, R); break;
+      case 'karaoke': bdKaraoke(g, th, R); break;
       default: bdGeneric(g, th, R); break;
     }
   }
@@ -6511,6 +6867,16 @@
       '우유팩을 든 애들이 서로 흔들며 장난친다. “우유 터졌어! 야, 문방구 갈래?”',
       '“빨대 불어서 우유 멀리 보내기, 내가 이겼다!” 애들이 쪽지를 접어 건넨다.',
       '애들은 빈 우유팩을 접어 딱지처럼 가지고 놀고 있다. “내일 준비물 뭐냐?”'
+    ],
+    npc_guest: [
+      '술취한 손님이 “사장님~ 18번! 남행열차 한 곡만!” 하며 손을 흔든다. 알바 때도 늘 그 노래부터였다.',
+      '“야, 탬버린 좀 쳐 줘!” 손님이 테이블을 두드리며 따라 부른다. 목소리가 점점 커진다.',
+      '“새벽 정산 전엔 마이크 안 놔 주는 거 알아!” 손님이 웃으며 말한다. 알바 때 단골이던 분이다.'
+    ],
+    npc_guest2: [
+      '탬버린 든 손님이 신나게 박자를 맞춘다. “짤랑짤랑— 이거 내 노래야!”',
+      '“다음 곡은 내 거야!” 손님이 마이크를 잡으려다 살짝 기운다. 알바 때도 늘 이 손님이었다.',
+      '“사장님, 우리 여기 새벽까지 있을 거야~” 손님이 탬버린을 머리 위로 흔든다.'
     ]
   };
   var ROLLING_NOTES = [
@@ -6553,10 +6919,22 @@
       if(f.key === 'teacherdesk' && knd === 'comlab'){ openTypingGame(f); return; }
       if(f.key === 'puzzleposter' && knd === 'video'){ openPosterPuzzle(f); return; }
       if(f.key === 'circus' && knd === 'arcade'){ openCircusGame(f); return; }
+      if(f.key === 'ddakjiGame' && knd === 'alley'){ openDdakjiGame(f); return; }
+      if(f.key === 'karaoke' && knd === 'karaoke'){ openKaraokeGame(f); return; }
       if(f.key === 'teacherdesk' && tname === '교실 뒤편'){ openSkipClass(f); return; }
     }
     normalFurnSearch(f);
   }
+
+  /* 노래방 알바 서사 — 가구를 뒤지면 한 줄씩 곁들인다 */
+  var FURN_FLAVOR = {
+    karaoke: '새벽 정산 전, 나는 이 기계 앞에서 “남행열차”를 몇 번이고 눌렀다. 사장님은 늘 18번부터 틀라고 하셨다.',
+    kcounter: '사장님이 늘 앉아 계시던 카운터. 새벽 정산은 늘 계산기 소리와 탬버린 소리와 함께였다.',
+    tambourine: '손님이 노래할 때마다 흔들어 주던 탬버린. 알바 초반엔 내가 제일 많이 흔들었다.',
+    mic: '알바하던 그 시절, 손님 노래가 끝나면 나도 살짝 잡아 봤던 마이크.',
+    ktable: '손님들이 소주잔을 기울이던 테이블. 새벽 정산이 다가오면 빈 병이 수북했다.',
+    kstool: '알바 때 발목이 아프도록 서서 기다리던 스툴. 그때가 꽤 그립다.'
+  };
 
   function normalFurnSearch(f){
     var key = String(f.i);
@@ -6613,6 +6991,7 @@
     S.stats.searched++;
     var name = f.name || FURN_NAME[f.key] || '가구';
     var open = '“' + josa(name, '을/를') + ' 뒤적인다...”';
+    if(knd === 'karaoke' && FURN_FLAVOR[f.key]) open = FURN_FLAVOR[f.key] + '\n' + open;
     if(Math.random() < (f.key === 'box' ? 0.12 : 0.2)){
       save();
       beep(180, 0.07, 'triangle');
@@ -6847,6 +7226,7 @@
       ['방 바닥에서 반짝이는 칸 위에 서서 [줍기].',
        '가구 앞에 서서 그쪽을 바라보고 [줍기] — 서랍·책장·옷장은 3번까지 뒤질 수 있어요.',
        '골목의 애들·1541 공중전화·운동장 친구들·마당의 누렁이 앞에서 [줍기] — 말을 걸거나 이야기를 들어 보세요.',
+       '골목의 딱지판 앞에서 [줍기] — 딱지 뒤집기, 노래방 기계 앞에서 [줍기] — 3초 노래 맞히기. 메뉴의 [내 방 꾸미기]로 모은 보물을 방에 붙일 수 있어요.',
        '문 앞(위쪽 벽)에서 위로 걸어가면 다음 방으로. 방이 바뀌면 배치도 새로 생겨요.',
        '유독 따뜻하게 반짝이는 칸은 「가족의 흔적」 — 주우면 가족 앨범에 기억이 한 편 담겨요.',
        '가끔은 먼지만 풀풀 날립니다. 그게 이 게임의 맛.'].forEach(function(t){
@@ -7176,6 +7556,7 @@
       w.appendChild(btn('아이템 박스', null, function(){ closeAll(); openBox(); }));
       w.appendChild(btn('📖 레트로 앨범', null, function(){ closeAll(); openAlbum(0); }));
       w.appendChild(btn('👨‍👩‍👧‍👦 가족 앨범', null, function(){ closeAll(); openFamilyAlbum(); }));
+      w.appendChild(btn('🛏 내 방 꾸미기', null, function(){ closeAll(); openRoomDeco(); }));
       w.appendChild(btn('📔 스탬프 · 롤링페이퍼 · 칭호', null, function(){ closeAll(); openCollectionView(); }));
       w.appendChild(btn('소리 ' + (S.sound ? '끄기' : '켜기'), null, function(){
         S.sound = !S.sound; save(); closeAll(); openMenu();
@@ -7983,6 +8364,8 @@
 
   /* ---------------- 서커스 불꽃 링 점프 ---------------- */
   var CIRCUS_DBG = null;
+  var DDAKJI_DBG = null;
+  var KARAOKE_DBG = null;
   function openCircusGame(f){
     openView(function(){
       var w = el('div');
@@ -8155,6 +8538,388 @@
         }
       }
       drawGame();
+    });
+  }
+
+  /* =========================================================
+     미니게임: 딱지 뒤집기 (동네 골목 · 딱지판)
+     - 움직이는 게이지를 탭/스페이스로 멈춰 초록 칸에 맞히면 상대 딱지가 뒤집힌다
+     - 3판 2선승 · 연승 기록은 tr.meta(ddakji*)에 저장 · 2연승이면 「골목불패」
+  ========================================================= */
+  function openDdakjiGame(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','🃏 골목 딱지판 앞에 마주 앉았다. 게이지가 움직인다 — 초록 칸에서 멈추면 상대 딱지가 뒤집힌다! 3판 2선승.\n알바 가기 전 아저씨들이 늘 하던 한 판이다.'));
+      var st = el('div','gamestage');
+      var cv = document.createElement('canvas'); cv.width = 240; cv.height = 120; cv.className = 'px';
+      st.appendChild(cv); w.appendChild(st);
+      var bar = el('div','circbar');
+      var stL = el('span');
+      var streakL = el('span', null, '연승 ' + (META.ddakjiStreak||0) + ' · 최고 ' + (META.ddakjiBest||0));
+      bar.appendChild(stL); bar.appendChild(streakL); w.appendChild(bar);
+      var res = el('p','minires','아래 [딱지 치기!] 버튼을 누르거나 스페이스로 게이지를 멈춘다.');
+      w.appendChild(res);
+      var tapBtn = btn('▶ 딱지 치기 시작!', 'tapbtn', function(){ tap(); });
+      tapBtn.id = 'ddakji-tap';
+      w.appendChild(tapBtn);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('다시 한 판', null, function(){ startMatch(); }));
+      acts.appendChild(btn('그냥 딱지판을 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🃏 딱지 뒤집기', w);
+
+      var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+      var TRACK_X = 20, TRACK_W = 200, ZW = 36;
+      var game = { state:'ready', round:1, mine:0, foe:0, ptr:TRACK_X, dir:1, zone:100, t:0,
+                   flipT:-1, flipWho:0, msg:'' };
+      var rafId = 0, lastTs = 0;
+
+      function setZone(){ game.zone = TRACK_X + Math.random()*(TRACK_W - ZW); }
+      function updHud(){
+        stL.innerHTML = '승 <b>' + game.mine + '</b> · 패 <b>' + game.foe + '</b> · ' + game.round + '판';
+        streakL.textContent = '연승 ' + (META.ddakjiStreak||0) + ' · 최고 ' + (META.ddakjiBest||0);
+      }
+      function startMatch(){
+        game.round = 1; game.mine = 0; game.foe = 0; game.ptr = TRACK_X; game.dir = 1;
+        game.flipT = -1; game.flipWho = 0; game.msg = ''; setZone();
+        game.state = 'aim'; lastTs = 0;
+        res.textContent = '빨간 표시가 초록 칸에 올 때 멈춰라!';
+        tapBtn.textContent = '🃏 딱지 치기!'; tapBtn.disabled = false;
+        updHud();
+        if(rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      }
+      function nextRound(){
+        if(game.mine >= 2 || game.foe >= 2){ endMatch(); return; }
+        game.round++; setZone();
+        game.state = 'aim'; game.ptr = TRACK_X; game.dir = 1; game.flipT = -1; game.flipWho = 0; game.msg = '';
+        res.textContent = game.round + '판째! 초록 칸에 맞춰라.';
+        tapBtn.disabled = false; updHud();
+      }
+      function tap(){
+        if(game.state === 'ready' || game.state === 'over'){ startMatch(); return; }
+        if(game.state !== 'aim') return;
+        if(game.ptr >= game.zone && game.ptr <= game.zone + ZW){
+          game.state = 'flip'; game.flipT = 0; game.flipWho = 1; game.mine++;
+          beep(660, 0.06, 'square'); setTimeout(function(){ beep(880, 0.09, 'square'); }, 70);
+          game.msg = '뒤집혔다!';
+          res.textContent = '🃏 초록 칸에 맞혔다! 상대 딱지가 뒤집혔다!';
+          tapBtn.disabled = true; updHud();
+        } else {
+          game.state = 'result'; game.flipWho = 0; game.flipT = 0; game.foe++;
+          beep(180, 0.09, 'triangle');
+          game.msg = '빗나갔다...';
+          res.textContent = '😣 게이지가 초록 칸을 벗어났다. 이번 판은 상대가 가져간다.';
+          tapBtn.disabled = true; updHud();
+          if(game.foe >= 2){ mAfter(endMatch, 1100); return; }
+          mAfter(function(){ if(game.state === 'result') nextRound(); }, 1100);
+        }
+      }
+      function endMatch(){
+        var won = game.mine > game.foe;
+        game.state = 'over';
+        tapBtn.disabled = false;
+        tapBtn.textContent = '🔄 다시 한 판';
+        META.ddakjiPlays = (META.ddakjiPlays||0) + 1;
+        if(won){
+          META.ddakjiWins = (META.ddakjiWins||0) + 1;
+          META.ddakjiStreak = (META.ddakjiStreak||0) + 1;
+          if(META.ddakjiStreak > (META.ddakjiBest||0)) META.ddakjiBest = META.ddakjiStreak;
+          saveMeta();
+          var msg = '🏆 ' + game.mine + ' : ' + game.foe + ' 승리! ' + META.ddakjiStreak + '연승!';
+          if(META.ddakjiStreak >= 2) grantTitle('골목불패');
+          var it = rollBonusItem();
+          grant(it, true);
+          msg += ' 보너스로 ' + josa(it.name,'을/를') + ' 얻었다!';
+          res.textContent = msg;
+          game.msg = '승리! ' + game.mine + ' : ' + game.foe;
+          beep(880, 0.08, 'square'); setTimeout(function(){ beep(1100, 0.1, 'square'); }, 90);
+        } else {
+          META.ddakjiStreak = 0;
+          saveMeta();
+          res.textContent = '😣 ' + game.mine + ' : ' + game.foe + ' 패배... 연승이 끊겼다. 다시 한 판!';
+          game.msg = '아쉽다... ' + game.mine + ' : ' + game.foe;
+          beep(160, 0.12, 'triangle');
+        }
+        updHud(); drawGame();
+      }
+      function loop(ts){
+        if(game.state === 'over'){ rafId = 0; return; }
+        if(!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs)/1000); lastTs = ts;
+        game.t += dt;
+        if(game.state === 'aim'){
+          var speed = 250;
+          game.ptr += game.dir * speed * dt;
+          if(game.ptr >= TRACK_X + TRACK_W){ game.ptr = TRACK_X + TRACK_W; game.dir = -1; }
+          else if(game.ptr <= TRACK_X){ game.ptr = TRACK_X; game.dir = 1; }
+        } else if(game.state === 'flip'){
+          game.flipT += dt;
+          if(game.flipT >= 0.6){
+            if(game.mine >= 2) endMatch(); else nextRound();
+          }
+        }
+        drawGame();
+        if(game.state !== 'over') rafId = requestAnimationFrame(loop); else rafId = 0;
+      }
+      function drawDdakjiFig(ctx, cx, cy, s, c1, c2, flip){
+        var sy = 1, back = false;
+        if(flip > 0){
+          var ang = flip * Math.PI;
+          sy = Math.max(0.08, Math.abs(Math.cos(ang)));
+          back = ang > Math.PI/2;
+        }
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.fillRect(-s, s*0.5, s*2, s*0.26);
+        ctx.scale(1, sy);
+        ctx.fillStyle = '#2a1a14'; ctx.fillRect(-s-1, -s*0.7-1, s*2+2, s*1.4+2);
+        ctx.fillStyle = back ? c2 : c1; ctx.fillRect(-s, -s*0.7, s*2, s*1.4);
+        ctx.fillStyle = back ? c1 : c2; ctx.fillRect(-s*0.5, -s*0.36, s, s*0.72);
+        ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(-s, -1, s*2, 2);
+        ctx.restore();
+      }
+      function drawGame(){
+        /* 골목 바닥 */
+        g.fillStyle = '#8a8f8c'; g.fillRect(0, 0, 240, 26);
+        g.fillStyle = '#a8614c'; g.fillRect(0, 26, 240, 10);
+        g.fillStyle = '#d8d2c4'; g.fillRect(0, 26, 240, 2);
+        g.fillStyle = '#9a9f9c'; g.fillRect(0, 36, 240, 56);
+        for(var i=0;i<24;i++){ g.fillStyle = (i%2) ? '#8f9491' : '#939893'; g.fillRect(i*10, 36 + (i%3)*20, 10, 20); }
+        /* 내 딱지 · 상대 딱지 */
+        drawDdakjiFig(g, 66, 70, 21, '#e8404a', '#ffd23e', 0);
+        var fl = 0;
+        if(game.flipWho === 1 && game.flipT >= 0) fl = Math.min(1, game.flipT / 0.5);
+        drawDdakjiFig(g, 170, 70, 21, '#3f7fd0', '#fff3c4', fl);
+        g.fillStyle = '#ffe06a'; g.font = 'bold 9px "Galmuri11","Malgun Gothic",sans-serif';
+        g.fillText('나', 58, 58); g.fillStyle = '#9fe8ff'; g.fillText('상대', 158, 58);
+        /* 게이지 바 */
+        g.fillStyle = '#0c0816'; g.fillRect(TRACK_X-4, 98, TRACK_W+8, 20);
+        g.fillStyle = '#241736'; g.fillRect(TRACK_X, 102, TRACK_W, 12);
+        g.fillStyle = '#2f8a4a'; g.fillRect(game.zone, 102, ZW, 12);
+        g.fillStyle = '#7fe0b0'; g.fillRect(game.zone, 102, ZW, 2);
+        g.fillStyle = '#ffe06a'; g.fillRect(game.zone, 112, ZW, 2);
+        if(game.state === 'aim' || game.state === 'flip' || game.state === 'result'){
+          g.fillStyle = '#ffffff'; g.fillRect(game.ptr-1, 98, 3, 20);
+          g.fillStyle = '#ff4fb8'; g.fillRect(game.ptr, 98, 1, 20);
+        }
+        if(game.msg){
+          g.fillStyle = 'rgba(12,8,22,.78)'; g.fillRect(24, 44, 192, 18);
+          g.fillStyle = '#ffe06a'; g.textAlign = 'center';
+          g.font = 'bold 11px "Galmuri11","Malgun Gothic",sans-serif';
+          g.fillText(game.msg, 120, 48);
+          g.textAlign = 'left';
+        }
+        if(game.state === 'ready'){
+          g.fillStyle = 'rgba(12,8,22,.72)'; g.fillRect(0, 0, 240, 120);
+          g.fillStyle = '#ffd05e'; g.textAlign = 'center';
+          g.font = 'bold 14px "Galmuri11","Malgun Gothic",sans-serif';
+          g.fillText('딱지 뒤집기', 120, 46);
+          g.fillStyle = '#fff3c4'; g.font = 'bold 10px "Galmuri11","Malgun Gothic",sans-serif';
+          g.fillText('버튼 / 스페이스 = 멈추기', 120, 68);
+          g.textAlign = 'left';
+        }
+      }
+      function keyH(e){
+        if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); if(!e.repeat) tap(); }
+      }
+      window.addEventListener('keydown', keyH);
+      mOnClose(function(){ window.removeEventListener('keydown', keyH); if(rafId) cancelAnimationFrame(rafId); DDAKJI_DBG = null; });
+      DDAKJI_DBG = { game: game, start: startMatch, tap: tap, endMatch: endMatch };
+      updHud(); drawGame();
+    });
+  }
+
+  /* =========================================================
+     미니게임: 3초 노래 맞히기 (노래방 · 노래방 기계)
+     - 8비트 멜로디를 3초만 들려주고 4지선다 (모티프는 전부 오리지널)
+     - 연속 정답 기록은 tr.meta(song*)에 저장 · 5연속이면 「노래방 18번」
+  ========================================================= */
+  var KFREQ = {
+    'G4':392.00,'A4':440.00,'B4':493.88,'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,'A5':880.00,'B5':987.77,
+    'C6':1046.50,'D6':1174.66
+  };
+  var KARAOKE_SONGS = [
+    {title:'남행열차', notes:[['A4',.5],['C5',.5],['D5',.5],['C5',.25],['A4',.25],['G4',.5],['A4',.5]]},
+    {title:'잊혀진 계절', notes:[['E5',.25],['D5',.25],['C5',.5],['D5',.25],['E5',.25],['G5',.5],['E5',.25],['D5',.25],['C5',.5]]},
+    {title:'여행', notes:[['G5',.25],['E5',.25],['G5',.25],['A5',.25],['G5',.5],['E5',.25],['D5',.25],['E5',.25],['C5',.75]]},
+    {title:'보라빛 엽서', notes:[['C5',.25],['C5',.25],['D5',.25],['E5',.25],['E5',.5],['D5',.25],['C5',.25],['D5',.25],['E5',.25],['D5',.25],['C5',.25]]},
+    {title:'천년의 사랑', notes:[['E5',.5],['D5',.25],['C5',.25],['B4',.5],['C5',.25],['D5',.25],['E5',.5],['G5',.25],['A5',.25]]},
+    {title:'초혼', notes:[['A5',.25],['G5',.25],['E5',.25],['G5',.25],['A5',.25],['G5',.25],['E5',.5],['D5',.25],['E5',.25],['G5',.5]]},
+    {title:'애모', notes:[['D5',.5],['F5',.5],['G5',.5],['F5',.25],['D5',.25],['C5',.5],['D5',.5]]},
+    {title:'이 밤의 끝을 잡고', notes:[['C5',.25],['E5',.25],['G5',.25],['B5',.25],['A5',.5],['G5',.25],['E5',.25],['G5',.25],['A5',.25],['G5',.5]]}
+  ];
+  var karaokeOscs = [], karaokeStopTimer = null;
+  function songDurationMs(song){
+    var t = 0; for(var i=0;i<song.notes.length;i++) t += song.notes[i][1]; return t*1000;
+  }
+  function stopKaraokeMelody(){
+    if(karaokeStopTimer){ clearTimeout(karaokeStopTimer); karaokeStopTimer = null; }
+    for(var i=0;i<karaokeOscs.length;i++){ try{ karaokeOscs[i].stop(0); }catch(e){} try{ karaokeOscs[i].disconnect(); }catch(e){} }
+    karaokeOscs = [];
+  }
+  function playKaraokeMelody(song, onEnd){
+    stopKaraokeMelody();
+    if(!S.sound){ if(onEnd) onEnd(); return; }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){ if(onEnd) onEnd(); return; }
+    try{
+      if(!actx) actx = new AC();
+      if(actx.state === 'suspended' && actx.resume) actx.resume();
+    }catch(e){ if(onEnd) onEnd(); return; }
+    var t0 = actx.currentTime + 0.03, t = t0;
+    for(var i=0;i<song.notes.length;i++){
+      var nt = song.notes[i];
+      var f = KFREQ[nt[0]] || 0, dur = nt[1];
+      if(f){
+        try{
+          var o = actx.createOscillator(), ga = actx.createGain();
+          o.type = 'square'; o.frequency.value = f;
+          ga.gain.setValueAtTime(0.0001, t);
+          ga.gain.exponentialRampToValueAtTime(0.055, t + 0.015);
+          ga.gain.setValueAtTime(0.055, Math.max(t + 0.02, t + dur - 0.04));
+          ga.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(ga); ga.connect(actx.destination);
+          o.start(t); o.stop(t + dur + 0.02);
+          karaokeOscs.push(o);
+        }catch(e){}
+      }
+      t += dur;
+    }
+    karaokeStopTimer = setTimeout(function(){ karaokeStopTimer = null; if(onEnd) onEnd(); }, songDurationMs(song) + 60);
+  }
+  function rollBonusItem(){
+    if(WARM_IDS.length && Math.random() < 0.4){
+      var miss = [];
+      for(var i=0;i<WARM_IDS.length;i++) if(!COLLECTED.has(WARM_IDS[i])) miss.push(WARM_IDS[i]);
+      if(miss.length) return ITEMS[miss[Math.floor(Math.random()*miss.length)]-1];
+    }
+    return rollItem();
+  }
+  function openKaraokeGame(f){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','🎤 3초 노래 맞히기! 8비트 멜로디를 3초만 듣고 곡명을 맞혀 보세요.\n알바하던 새벽, 노래방 기계에 늘 걸려 있던 노래들이다.'));
+      var bar = el('div','circbar');
+      var scoreL = el('span'); bar.appendChild(scoreL);
+      var statL = el('span', null, ''); bar.appendChild(statL);
+      w.appendChild(bar);
+      var led = el('div','karaokeled');
+      var ledL = el('span', null, '♪ 3초 멜로디');
+      var track = el('div','karaokebar'); var fill = el('div','karaokefill'); track.appendChild(fill);
+      led.appendChild(ledL); led.appendChild(track); w.appendChild(led);
+      var playBtn = btn('▶ 3초 듣기', 'tapbtn', function(){ playCurrent(); });
+      playBtn.id = 'song-play';
+      w.appendChild(playBtn);
+      var res = el('p','minires','▶ 3초 듣기를 누르면 멜로디가 흐른다. 곡명을 골라 보자!');
+      w.appendChild(res);
+      var optWrap = el('div','optgrid'); w.appendChild(optWrap);
+      var nextBtn = btn('다음 곡 ▶', 'tapbtn', function(){ newQuestion(); });
+      nextBtn.id = 'song-next'; nextBtn.hidden = true; nextBtn.style.display = 'none';
+      w.appendChild(nextBtn);
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('그냥 노래방 기계를 뒤진다', null, function(){ closeAll(); normalFurnSearch(f); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🎤 3초 노래 맞히기', w);
+
+      var q = { target:null, choices:[], answered:false, correct:0, total:0, score:0, lastTitle:'', playing:false, t0:0, dur:3000 };
+      var optBtns = [];
+
+      function updStat(){
+        scoreL.innerHTML = '점수 <b>' + q.score + '</b> · 정답 ' + q.correct + '/' + q.total;
+        statL.textContent = '연속 ' + (META.songStreak||0) + ' · 최고 ' + (META.songBest||0);
+      }
+      function stopPlayUi(){
+        q.playing = false; fill.style.width = '0%'; ledL.textContent = '♪ 3초 멜로디';
+      }
+      function playCurrent(){
+        if(!q.target || q.answered) return;
+        stopKaraokeMelody(); stopPlayUi();
+        if(!S.sound){ res.textContent = '🔇 소리가 꺼져 있어요. 메뉴에서 소리를 켜 주세요.'; return; }
+        q.playing = true; q.t0 = performance.now(); q.dur = songDurationMs(q.target);
+        ledL.textContent = '♫ 재생 중...';
+        res.textContent = '쉿— 3초만 듣고 곡명을 골라!';
+        playKaraokeMelody(q.target, function(){ stopPlayUi(); if(!q.answered && q.target) res.textContent = '멜로디 끝! 4개 중 곡명을 골라 보자.'; });
+      }
+      mEvery(function(){
+        if(!q.playing) return;
+        var p = Math.min(1, (performance.now() - q.t0)/q.dur);
+        fill.style.width = (p*100).toFixed(1) + '%';
+        if(p >= 1){ q.playing = false; }
+      }, 60);
+
+      function newQuestion(){
+        stopKaraokeMelody(); stopPlayUi();
+        var pool = KARAOKE_SONGS.slice();
+        var target = pool[Math.floor(Math.random()*pool.length)];
+        if(pool.length > 1 && target.title === q.lastTitle){
+          var others = pool.filter(function(s){ return s.title !== q.lastTitle; });
+          target = others[Math.floor(Math.random()*others.length)];
+        }
+        var distract = pool.filter(function(s){ return s.title !== target.title; });
+        for(var i=distract.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=distract[i]; distract[i]=distract[j]; distract[j]=tmp; }
+        var choices = [target, distract[0], distract[1], distract[2]];
+        for(var k=choices.length-1;k>0;k--){ var m=Math.floor(Math.random()*(k+1)); var tc=choices[k]; choices[k]=choices[m]; choices[m]=tc; }
+        q.target = target; q.choices = choices; q.answered = false; q.lastTitle = target.title;
+        optWrap.replaceChildren(); optBtns = [];
+        for(var c=0;c<choices.length;c++){
+          (function(idx){
+            var b = btn((idx+1) + '. ' + choices[idx].title, null, function(){ answer(idx); });
+            b.id = 'song-opt-' + idx;
+            optBtns.push(b); optWrap.appendChild(b);
+          })(c);
+        }
+        nextBtn.hidden = true; nextBtn.style.display = 'none';
+        playBtn.disabled = false;
+        res.textContent = '▶ 3초 듣기를 누르면 멜로디가 흐른다. 곡명을 골라 보자!';
+        updStat();
+        mAfter(function(){ if(!q.answered) playCurrent(); }, 320);
+      }
+      function answer(idx){
+        if(q.answered || !q.target) return;
+        q.answered = true; q.total++;
+        stopKaraokeMelody(); stopPlayUi();
+        playBtn.disabled = true;
+        var ok = q.choices[idx].title === q.target.title;
+        for(var i=0;i<optBtns.length;i++){
+          optBtns[i].disabled = true;
+          if(q.choices[i].title === q.target.title) optBtns[i].classList.add('right');
+          else if(i === idx) optBtns[i].classList.add('wrong');
+        }
+        var msg;
+        if(ok){
+          q.correct++; q.score += 100;
+          META.songCorrect = (META.songCorrect||0) + 1;
+          META.songStreak = (META.songStreak||0) + 1;
+          if(META.songStreak > (META.songBest||0)) META.songBest = META.songStreak;
+          saveMeta();
+          msg = '🎤 정답! 「' + q.target.title + '」 (' + META.songStreak + '연속)';
+          beep(760, 0.07, 'square'); setTimeout(function(){ beep(980, 0.1, 'square'); }, 80);
+          if(META.songStreak >= 5) grantTitle('노래방 18번');
+          if(q.correct % 3 === 0){
+            var it = rollBonusItem();
+            grant(it, true);
+            msg += '\n🎁 3곡 정답 보너스: ' + josa(it.name,'을/를') + ' 얻었다!';
+          }
+        } else {
+          META.songStreak = 0; saveMeta();
+          msg = '😵 아쉽다! 정답은 「' + q.target.title + '」. 연속 정답이 끊겼다.';
+          beep(180, 0.1, 'triangle');
+        }
+        res.textContent = msg;
+        nextBtn.hidden = false; nextBtn.style.display = '';
+        updStat();
+      }
+      function keyH(e){
+        if(e.key >= '1' && e.key <= '4'){ e.preventDefault(); answer(parseInt(e.key, 10) - 1); }
+        else if(e.key === ' '){ e.preventDefault(); if(!e.repeat && !q.answered) playCurrent(); }
+      }
+      window.addEventListener('keydown', keyH);
+      mOnClose(function(){ window.removeEventListener('keydown', keyH); stopKaraokeMelody(); KARAOKE_DBG = null; });
+      KARAOKE_DBG = { q: q, answer: answer, next: newQuestion, play: playCurrent, songs: KARAOKE_SONGS };
+      newQuestion();
     });
   }
 
@@ -8490,6 +9255,188 @@
       acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
       w.appendChild(acts);
       showModal('📔 스탬프 · 롤링페이퍼 · 칭호', w);
+    });
+  }
+
+  /* =========================================================
+     내 방 꾸미기 — 메뉴에서 열기
+     - 도미리보기: 벽지/바닥 테마 + 모은 아이템을 자리(6곳)에 붙이기
+     - 저장: tr.room.bg, tr.room.slot.<n> (아이템 id만 저장, 도감에 있는 것만 허용)
+  ========================================================= */
+  function drawRoomDecoPreview(g, cv, activeSlot){
+    var bg = ROOM_BG_BY[ROOM_DECO.bg] || ROOM_BGS[0];
+    var i, x, y, alt;
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, 240, 144);
+    /* 벽 */
+    g.fillStyle = bg.wall; g.fillRect(0, 0, 240, 64);
+    g.globalAlpha = (bg.id === 'neon') ? 0.55 : 0.28;
+    g.fillStyle = bg.stripe;
+    for(x=0; x<240; x+=12) g.fillRect(x+3, 4, 2, 56);
+    g.globalAlpha = 1;
+    g.fillStyle = bg.base; g.fillRect(0, 58, 240, 6);
+    g.fillStyle = bg.wall2; g.fillRect(0, 60, 240, 1);
+    /* 문 (왼쪽) */
+    g.fillStyle = bg.door; g.fillRect(10, 8, 26, 50);
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(13, 12, 20, 46);
+    g.fillStyle = '#ffd05e'; g.fillRect(30, 32, 2, 3);
+    /* 바닥 */
+    for(y=64; y<144; y+=16) for(x=0; x<240; x+=16){
+      alt = (((x/16) + (y/16)) & 1) === 0;
+      g.fillStyle = alt ? bg.floor : bg.floor2;
+      g.fillRect(x, y, 16, 16);
+      g.globalAlpha = 0.5; g.fillStyle = bg.line; g.fillRect(x, y, 16, 1); g.globalAlpha = 1;
+    }
+    /* 자리 표시 */
+    for(i=0; i<ROOM_SLOTS.length; i++){
+      var sl = ROOM_SLOTS[i];
+      var id = ROOM_DECO.slots[sl.n];
+      var it = id ? ITEMS[id-1] : null;
+      var on = (activeSlot === sl.n);
+      g.globalAlpha = on ? 0.95 : 0.4;
+      g.fillStyle = on ? '#ffe06a' : '#0c0816';
+      g.fillRect(sl.x-16, sl.y-16, 32, 2); g.fillRect(sl.x-16, sl.y+14, 32, 2);
+      g.fillRect(sl.x-16, sl.y-16, 2, 32); g.fillRect(sl.x+14, sl.y-16, 2, 32);
+      g.globalAlpha = 1;
+      if(it){
+        var sz = iconSizeOf(it);
+        var sc = sz <= 12 ? 2 : 1;
+        var wpx = sz * sc, hpx = sz * sc;
+        g.save();
+        g.translate(Math.round(sl.x - wpx/2), Math.round(sl.y - hpx/2));
+        drawIconPixels(g, it, sc);
+        g.restore();
+        if(sl.kind === 'floor'){ g.globalAlpha = 0.35; g.fillStyle = '#000000'; g.fillRect(sl.x-10, sl.y+13, 20, 2); g.globalAlpha = 1; }
+      } else {
+        g.globalAlpha = on ? 0.95 : 0.5;
+        g.fillStyle = on ? '#ffe06a' : '#c8bcd8';
+        g.font = 'bold 16px "Galmuri11","Malgun Gothic",sans-serif';
+        g.textAlign = 'center'; g.fillText('+', sl.x, sl.y - 10);
+        g.textAlign = 'left'; g.globalAlpha = 1;
+      }
+    }
+  }
+
+  function openRoomDeco(){
+    openView(function(){
+      var w = el('div');
+      w.appendChild(el('p','minilead','🛏 내 방을 꾸며 보자. 벽지·바닥을 고르고, 도감에 모은 아이템을 골라 벽과 바닥 자리에 붙일 수 있어요. 붙인 것은 바로 저장된다.'));
+      var stage = el('div','roomstage');
+      var cv = document.createElement('canvas'); cv.width = 240; cv.height = 144; cv.className = 'px';
+      stage.appendChild(cv); w.appendChild(stage);
+      var g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+      var activeSlot = 0, curFilter = 'all';
+      var bgBtns = [], slotBtns = [], itemBtns = [];
+      var listBox = el('div','roomitemgrid');
+      var note = el('p','muted','');
+      var msg = el('p','minires','자리를 고르고, 아래에서 붙일 아이템을 눌러 보세요.');
+      var fAll, fWarm;
+
+      w.appendChild(el('div','roomlabel','🖼 벽지 · 바닥'));
+      var bgRow = el('div','roombgrow');
+      ROOM_BGS.forEach(function(b){ bgBtns.push({el: btn(b.name, null, function(){ setBg(b.id); }), id: b.id}); bgRow.appendChild(bgBtns[bgBtns.length-1].el); });
+      w.appendChild(bgRow);
+
+      w.appendChild(el('div','roomlabel','📍 붙일 자리'));
+      var slotRow = el('div','roomslotrow');
+      ROOM_SLOTS.forEach(function(sl){
+        var sb = btn('', null, function(){ activeSlot = sl.n; refresh(); });
+        slotBtns.push({el: sb, n: sl.n, name: sl.name});
+        slotRow.appendChild(sb);
+      });
+      w.appendChild(slotRow);
+
+      w.appendChild(el('div','roomlabel','🧸 도감에서 고르기 (모은 아이템만)'));
+      var filterRow = el('div','roomfilter');
+      fAll = btn('전체', null, function(){ curFilter = 'all'; buildItems(); refresh(); });
+      fWarm = btn('🧡 추억 조각', null, function(){ curFilter = 'warm'; buildItems(); refresh(); });
+      filterRow.appendChild(fAll); filterRow.appendChild(fWarm);
+      w.appendChild(filterRow);
+      w.appendChild(note);
+      w.appendChild(listBox);
+      w.appendChild(msg);
+
+      var acts = el('div','itemacts'); acts.style.marginTop = '8px';
+      acts.appendChild(btn('이 자리 비우기', null, function(){ clearSlot(); }));
+      acts.appendChild(btn('초기화', 'danger', function(){ resetRoom(); }));
+      acts.appendChild(btn('닫기', null, function(){ closeAll(); }));
+      w.appendChild(acts);
+      showModal('🛏 내 방 꾸미기', w, {tall:true});
+
+      function refresh(){
+        drawRoomDecoPreview(g, cv, activeSlot);
+        bgBtns.forEach(function(b){ b.el.className = (b.id === ROOM_DECO.bg) ? 'on' : ''; });
+        slotBtns.forEach(function(s){
+          var id = ROOM_DECO.slots[s.n];
+          var it = id ? ITEMS[id-1] : null;
+          s.el.textContent = '';
+          s.el.appendChild(el('b', null, s.name));
+          s.el.appendChild(el('small', null, it ? ('#' + pad4(it.id) + ' ' + it.name) : '비어 있음'));
+          s.el.className = (s.n === activeSlot) ? 'on' : '';
+        });
+        itemBtns.forEach(function(b){ b.el.classList.toggle('on', b.id === ROOM_DECO.slots[activeSlot]); });
+        fAll.className = (curFilter === 'all') ? 'on' : '';
+        fWarm.className = (curFilter === 'warm') ? 'on' : '';
+        var curId = ROOM_DECO.slots[activeSlot];
+        note.textContent = '도감 ' + fmt(COLLECTED.size) + '개 중 ' + fmt(itemBtns.length) + '개 표시 · 지금 자리: ' + ROOM_SLOTS[activeSlot].name + (curId ? (' (#' + pad4(curId) + ')') : ' (비어 있음)');
+      }
+      function buildItems(){
+        listBox.replaceChildren(); itemBtns = [];
+        var ids = [];
+        COLLECTED.forEach(function(v, k){ ids.push(k); });
+        ids.sort(function(a, b){
+          var wa = WARM_SET[a] ? 1 : 0, wb = WARM_SET[b] ? 1 : 0;
+          if(wa !== wb) return wb - wa;
+          return b - a;
+        });
+        for(var i=0;i<ids.length;i++){
+          var id = ids[i];
+          if(curFilter === 'warm' && !WARM_SET[id]) continue;
+          var it = ITEMS[id-1]; if(!it) continue;
+          (function(id2){
+            var b = btn('', null, function(){ placeItem(id2); });
+            b.appendChild(iconCanvas(it, 20));
+            b.appendChild(el('span', null, '#' + pad4(it.id) + ' ' + it.name));
+            itemBtns.push({el: b, id: id2});
+            listBox.appendChild(b);
+          })(id);
+        }
+        if(!itemBtns.length){
+          listBox.appendChild(el('p','muted', COLLECTED.size ? '이 분류에 모은 아이템이 없어요.' : '아직 모은 아이템이 없어요. 방 바닥의 반짝이는 곳에서 먼저 보물을 주워 보세요.'));
+        }
+      }
+      function setBg(id){
+        if(!ROOM_BG_BY[id]) return;
+        ROOM_DECO.bg = id; lsSet(K_ROOM + 'bg', id);
+        beep(600, 0.05, 'triangle');
+        msg.textContent = '벽지·바닥을 「' + ROOM_BG_BY[id].name + '」(으)로 바꿨다.';
+        refresh();
+      }
+      function placeItem(id){
+        if(!COLLECTED.has(id) || !ITEMS[id-1]) return;
+        ROOM_DECO.slots[activeSlot] = id;
+        lsSet(K_ROOM + 'slot.' + activeSlot, String(id));
+        beep(660, 0.05, 'triangle');
+        msg.textContent = '📍 ' + ROOM_SLOTS[activeSlot].name + '에 ' + josa(ITEMS[id-1].name, '을/를') + ' 붙였다. (#' + pad4(id) + ')';
+        refresh();
+      }
+      function clearSlot(){
+        if(ROOM_DECO.slots[activeSlot] === undefined){ msg.textContent = '이 자리는 이미 비어 있다.'; return; }
+        delete ROOM_DECO.slots[activeSlot];
+        lsDel(K_ROOM + 'slot.' + activeSlot);
+        msg.textContent = ROOM_SLOTS[activeSlot].name + ' 자리를 비웠다.';
+        refresh();
+      }
+      function resetRoom(){
+        for(var i=0;i<ROOM_SLOTS.length;i++){ delete ROOM_DECO.slots[i]; lsDel(K_ROOM + 'slot.' + i); }
+        ROOM_DECO.bg = 'basic'; lsDel(K_ROOM + 'bg');
+        msg.textContent = '방을 처음 상태로 되돌렸다.';
+        toast('🛏 내 방을 초기화했어요.');
+        refresh();
+      }
+
+      buildItems();
+      refresh();
     });
   }
 
