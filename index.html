@@ -6550,7 +6550,7 @@
       if(f.key === 'gacha' && knd === 'alley'){ openJjan(f); return; }
       if(f.key === 'payphone'){ openPayphoneMenu(f); return; }
       if(f.key === 'tv' && knd === 'living'){ openTvSneak(f); return; }
-      if(f.key === 'comdesk' && knd === 'comlab'){ openTypingGame(f); return; }
+      if(f.key === 'teacherdesk' && knd === 'comlab'){ openTypingGame(f); return; }
       if(f.key === 'puzzleposter' && knd === 'video'){ openPosterPuzzle(f); return; }
       if(f.key === 'circus' && knd === 'arcade'){ openCircusGame(f); return; }
       if(f.key === 'teacherdesk' && tname === '교실 뒤편'){ openSkipClass(f); return; }
@@ -7734,7 +7734,7 @@
   function openTypingGame(f){
     openView(function(){
       var w = el('div');
-      w.appendChild(el('p','minilead','⌨️ 한컴 타자연습 — 산성비! 20초 동안 떨어지는 단어를 입력해서 받아내자.'));
+      w.appendChild(el('p','minilead','⌨️ 선생님 자리 컴퓨터에 한컴 타자연습이 떠 있다 — 산성비! 20초 동안 떨어지는 단어를 입력해서 받아내자.'));
       var bar = el('div','typebar');
       var scL = el('span'); scL.innerHTML = '점수 <b>0</b>';
       var tmL = el('span'); tmL.innerHTML = '남은 시간 <b>20.0</b>초';
