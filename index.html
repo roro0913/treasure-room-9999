@@ -6961,6 +6961,7 @@
   };
 
   function normalFurnSearch(f){
+    var knd = (R && R.theme) ? (R.theme.kind || 'room') : 'room';
     var key = String(f.i);
     var n = S.rs.f[key] || 0;
     if(f.npc){
