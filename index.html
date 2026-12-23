@@ -4967,6 +4967,30 @@
     drawFamPortrait(c.getContext('2d'), f, scale);
     return c;
   }
+  /* 아직 못 만난 가족 — 코난 범인처럼 까만 그림자 실루엣만 */
+  function famSilhouetteCanvas(f, cssSize){
+    var scale = Math.max(1, Math.round((cssSize*2)/16));
+    var c = document.createElement('canvas');
+    c.width = 16*scale; c.height = 16*scale;
+    c.style.width = cssSize+'px'; c.style.height = cssSize+'px';
+    c.className = 'px';
+    var g = c.getContext('2d');
+    var rows = f.rows || [];
+    function on(x, y){
+      if(x < 0 || y < 0 || x > 15 || y > 15) return false;
+      var ch = (rows[y] || '').charAt(x);
+      return ch !== '.' && ch !== ' ';
+    }
+    for(var y=0; y<16; y++){
+      for(var x=0; x<16; x++){
+        if(!on(x, y)) continue;
+        var edge = !on(x-1,y) || !on(x+1,y) || !on(x,y-1) || !on(x,y+1);
+        g.fillStyle = edge ? '#1c1430' : '#06040c';
+        g.fillRect(x*scale, y*scale, scale, scale);
+      }
+    }
+    return c;
+  }
 
   function openFamilyAlbum(focusFid){
     openView(function(){
@@ -4988,7 +5012,7 @@
       FAMILY.forEach(function(fm){
         var cnt = famCount(fm.id);
         var card = btn('', 'famcard' + (cnt === 0 ? ' zero' : ''), function(){ openFamilyMember(fm); });
-        var ph = el('div', 'famphoto'); ph.appendChild(famPortraitCanvas(fm, 64)); card.appendChild(ph);
+        var ph = el('div', 'famphoto'); ph.appendChild(cnt === 0 ? famSilhouetteCanvas(fm, 64) : famPortraitCanvas(fm, 64)); card.appendChild(ph);
         card.appendChild(el('span', 'famname', fm.name));
         card.appendChild(el('span', 'famcount' + (cnt === 0 ? ' none' : ''), cnt === 0 ? '아직 못 만난 기억' : '기억 ' + cnt + ' / ' + fm.memories.length));
         card.appendChild(el('span', 'famrole', fm.intro));
@@ -5023,7 +5047,7 @@
     openView(function(){
       var w = el('div');
       var top = el('div', 'famtop');
-      var ph = el('div', 'famphoto'); ph.appendChild(famPortraitCanvas(fm, 88)); top.appendChild(ph);
+      var ph = el('div', 'famphoto'); ph.appendChild(famCount(fm.id) === 0 ? famSilhouetteCanvas(fm, 88) : famPortraitCanvas(fm, 88)); top.appendChild(ph);
       var info = el('div', 'famtop-info');
       info.appendChild(el('div', 'famtop-name', fm.name));
       info.appendChild(el('div', 'famtop-tag', fm.tag || ''));
